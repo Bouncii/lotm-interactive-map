@@ -11,7 +11,6 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mistTexturePng } from './lib/noise.mjs';
 import { fmt, rng } from './lib/procgen.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -136,7 +135,30 @@ const rivers = ringsPath(geo.rivers);
 const ice = ringsPath(geo.ice);
 const highlands = (geo.terrain ?? []).map((t) => ringsPath(t.rings)).join('');
 
-const MIST_PNG = mistTexturePng().toString('base64');
+/**
+ * Brume : nappes d'ellipses en dégradé radial, découpées à la forme des terres.
+ * Pas de filtre ni de motif : à fort zoom, un motif (pattern) doit être matérialisé
+ * à la résolution de l'écran, ce qui bloquait le rendu des tuiles plusieurs centaines de ms.
+ */
+function mistBanks(kind, seed) {
+  const rings = land(kind).flatMap((l) => l.rings);
+  if (!rings.length) return '';
+  const xs = rings.flat().map((p) => p[0]);
+  const ys = rings.flat().map((p) => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const rand = rng(seed);
+  const n = Math.round(((x1 - x0) * (y1 - y0)) / (260 * 260));
+  const banks = Array.from({ length: n }, () => {
+    const rx = 160 + rand() * 280;
+    const ry = rx * (0.35 + rand() * 0.3);
+    const cx = x0 + rand() * (x1 - x0);
+    const cy = y0 + rand() * (y1 - y0);
+    return `<ellipse cx="${fmt(cx)}" cy="${fmt(cy)}" rx="${fmt(rx)}" ry="${fmt(ry)}" transform="rotate(${fmt((rand() - 0.5) * 30)} ${fmt(cx)} ${fmt(cy)})" fill="url(#mistBank)" opacity="${(0.5 + rand() * 0.5).toFixed(2)}" />`;
+  });
+  return `<clipPath id="mistClip-${kind}"><path d="${rings.map(ringPath).join('')}" /></clipPath>
+  <g clip-path="url(#mistClip-${kind})" class="mist-${kind}">${banks.join('')}</g>`;
+}
+
 const CARTOUCHE = { x: 120, y: 1980, w: 1150, h: 300 };
 
 const svg = `<?xml version="1.0" encoding="UTF-8"?>
@@ -162,10 +184,12 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
       <circle cx="10" cy="10" r="1.4" fill="#e2d5b5" fill-opacity="0.16" />
     </pattern>
     <!-- Brume : texture précalculée (un filtre feTurbulence ferait ramer le zoom). -->
-    <pattern id="mist" width="1400" height="1400" patternUnits="userSpaceOnUse">
-      <image href="data:image/png;base64,${MIST_PNG}" width="1400" height="1400" preserveAspectRatio="none" />
-    </pattern>
-    <clipPath id="landClip"><path d="${allLand}" /></clipPath>
+    <radialGradient id="mistBank">
+      <stop offset="0%" stop-color="#a7acc0" stop-opacity="0.55" />
+      <stop offset="60%" stop-color="#9aa0b4" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#9aa0b4" stop-opacity="0" />
+    </radialGradient>
+        <clipPath id="landClip"><path d="${allLand}" /></clipPath>
   </defs>
 
   <style>
@@ -177,6 +201,8 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     .coast { fill: none; stroke: #c5a059; stroke-width: 2.4; stroke-linejoin: round; }
     .border { fill: none; stroke: #8a1c1c; stroke-width: 2.2; stroke-dasharray: 9 6; stroke-opacity: 0.85; stroke-linejoin: round; }
     .river { fill: #4f6f8f; fill-opacity: 0.9; }
+    .mist-forsaken { opacity: 0.7; }
+    .mist-west { opacity: 1; }
     .peak { fill: #5a4d38; stroke: #e2d5b5; stroke-opacity: 0.55; stroke-width: 1.3; stroke-linejoin: round; }
     .peak-shade { fill: #1b1812; fill-opacity: 0.45; }
     .peak-snow { fill: none; stroke: #f0e8d8; stroke-opacity: 0.6; stroke-width: 1.4; }
@@ -205,8 +231,8 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <path d="${allLand}" fill="url(#hatch)" />
 
   <!-- Brume : Terres Abandonnées des Dieux et Continent Ouest -->
-  ${land('forsaken').map((l) => `<path d="${l.d}" fill="url(#mist)" opacity="0.4" />`).join('')}
-  ${land('west').map((l) => `<path d="${l.d}" fill="url(#mist)" opacity="0.7" />`).join('')}
+  ${mistBanks('forsaken', 71)}
+  ${mistBanks('west', 72)}
 
   <!-- Rivières, frontières, côtes -->
   <path d="${rivers}" class="river" />
