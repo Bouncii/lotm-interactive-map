@@ -86,9 +86,14 @@ ANCHORS = {
 
 # Fleuves de la carte 2 : points de passage relevés à la main (pixels de la carte 2), de la
 # source vers l'aval. Entre deux points, le tracé suit le trait du fleuve sur l'image (plus court
-# chemin sur les pixels sombres ou couleur d'eau). Les traits noirs fins de la chaîne d'Antal
-# forment une boucle fermée : une limite de région, pas un fleuve.
+# chemin sur les pixels sombres ou couleur d'eau).
 RIVERS = {
+    # Empire de Feysac : deux bras descendus de la chaîne d'Antal, puis le long de la frontière
+    # avec l'Intis jusqu'au golfe de Midseashire (trait sombre fin sur la carte 2)
+    'feysac': [(332, 436), (330, 447), (327, 452), (331, 459), (335, 472), (330, 478), (328, 490),
+               (340, 495), (352, 512), (360, 530), (366, 542), (370, 555), (390, 559)],
+    'feysac-centre': [(301, 442), (310, 447), (314, 460), (321, 465), (332, 466)],
+    'feysac-ouest': [(285, 465), (295, 479), (310, 485), (318, 492), (328, 490)],
     # République d'Intis
     'srenzo': [(372, 619), (365, 626), (350, 630), (347, 650), (340, 672), (331, 692)],
     'srenzo-ouest': [(334, 624), (350, 630)],
