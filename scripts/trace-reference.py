@@ -641,6 +641,11 @@ def main(md_path, m2_path, out_path):
         keep_ids = {lab_k[y, x] for x, y in seeds[name]} - {0}
         cls[(lab_k > 0) & ~np.isin(lab_k, list(keep_ids))] = -1
     propagate()
+    # La langue de Feysac qui passe sous la chaîne d'Amantha, entre Amantha et Vark,
+    # jusqu'à la Holy Cathedral : rattachée à Loen.
+    yy, xx = np.mgrid[0 : cls.shape[0], 0 : cls.shape[1]]
+    tongue = (xx >= 555) & (xx < 626) & (yy >= 590) & (yy <= 630)
+    cls[tongue & (cls == names.index('feysac'))] = names.index('loen')
     hk, fk = names.index('highlands'), names.index('feynapotter')
     out['terrain'] = [{'name': 'Hauts Plateaux Centraux', 'kind': 'highlands',
                        'rings': emit_rings(cls == hk, w2, 0.8, 30, sigma=1.5)}]
