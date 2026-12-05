@@ -258,3 +258,31 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, svg);
 console.log(`Carte écrite : ${OUT} (${(svg.length / 1024).toFixed(0)} Ko)`);
+
+// --- Terres cachées par le brouillard anti-spoil (voir src/lib/fog.ts) ---
+// Continent Ouest, Terres Abandonnées et îles voisines, contours grossiers (le brouillard
+// les déborde largement). Les îles proches de la boussole restent visibles.
+const COMPASS = { x: 3500, y: 1830, r: 220 };
+const FOG_X = { left: 1330, right: 3410 };
+const bbox = (ring) => {
+  const xs = ring.map((p) => p[0]);
+  const ys = ring.map((p) => p[1]);
+  return { cx: (Math.min(...xs) + Math.max(...xs)) / 2, cy: (Math.min(...ys) + Math.max(...ys)) / 2 };
+};
+const fogRings = [];
+for (const land of geo.land) {
+  for (const ring of land.rings) {
+    const { cx, cy } = bbox(ring);
+    const hidden =
+      land.kind === 'west' ||
+      land.kind === 'forsaken' ||
+      (land.kind === 'island' && (cx < FOG_X.left || cx > FOG_X.right) && Math.hypot(cx - COMPASS.x, cy - COMPASS.y) > COMPASS.r);
+    if (!hidden) continue;
+    const step = Math.max(1, Math.floor(ring.length / 200));
+    const pts = ring.filter((_, i) => i % step === 0).map(([x, y]) => [Math.round(x), Math.round(y)]);
+    if (pts.length >= 3) fogRings.push(pts);
+  }
+}
+const FOG_OUT = resolve(here, '../src/data/fog-shape.json');
+writeFileSync(FOG_OUT, JSON.stringify({ compass: { x: 3500, y: 1830 }, rings: fogRings }));
+console.log(`Brouillard écrit : ${FOG_OUT} (${fogRings.length} contours)`);

@@ -39,11 +39,11 @@ export default function App() {
   const fog = isFogActive(volume);
   /** Lieux connus au tome choisi : ceux de la carte du monde sous le brouillard sont cachés. */
   const knownLocations = useMemo(
-    () => (fog ? LOTM_LOCATIONS.filter((l) => l.cityId || !isUnderFog(l.coords)) : LOTM_LOCATIONS),
+    () => (fog ? LOTM_LOCATIONS.filter((l) => l.cityId || !isUnderFog(l.coords, WORLD_MAP)) : LOTM_LOCATIONS),
     [fog],
   );
   const worldLabels = useMemo(
-    () => (fog ? REGION_LABELS.filter((r) => r.kind === 'parallel' || !isUnderFog(r.coords)) : REGION_LABELS),
+    () => (fog ? REGION_LABELS.filter((r) => r.kind === 'parallel' || !isUnderFog(r.coords, WORLD_MAP)) : REGION_LABELS),
     [fog],
   );
   const [activeCategories, setActiveCategories] = useState<Set<LocationCategory>>(
