@@ -1,7 +1,7 @@
 /** Numéro de volume du roman (1 = Clown … 8 = Fool). */
 export type VolumeId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
-export type LocationCategory = 'city' | 'occult' | 'sea' | 'organization' | 'event';
+export type LocationCategory = 'city' | 'landmark' | 'occult' | 'sea' | 'organization' | 'event';
 
 /**
  * Coordonnées en pixels sur l'image de la carte : [y, x], origine en HAUT à gauche.
@@ -34,6 +34,12 @@ export interface LotmLocation extends Revealed {
   /** Autres noms (VO, anciens noms…), utilisés par la recherche. */
   aliases?: string[];
   category: LocationCategory;
+  /**
+   * Carte sur laquelle le lieu est placé : absent = carte du monde,
+   * sinon l'`id` d'une ville possédant un plan (voir cityMaps.ts).
+   */
+  cityId?: string;
+  /** Coordonnées sur la carte indiquée par `cityId` (ou sur la carte du monde). */
   coords: MapPoint;
   /** Région ou pays, ex. « Royaume de Loen — comté d'Awwa ». */
   region: string;
@@ -49,7 +55,22 @@ export interface RegionLabel extends Revealed {
   id: string;
   name: string;
   coords: MapPoint;
-  kind: 'continent' | 'country' | 'sea';
+  kind: 'continent' | 'country' | 'sea' | 'district';
+}
+
+/** Image de fond d'une carte (monde ou plan de ville). Dimensions en pixels. */
+export interface MapImage {
+  imageUrl: string;
+  width: number;
+  height: number;
+}
+
+/** Plan d'une ville, accessible en cliquant sur la ville depuis la carte du monde. */
+export interface CityMap extends MapImage {
+  /** `id` du lieu-ville correspondant dans lotmLocations.ts. */
+  cityId: string;
+  /** Quartiers, rues, rivières… affichés comme étiquettes sur le plan. */
+  labels: RegionLabel[];
 }
 
 /** Étape du parcours de Klein. */

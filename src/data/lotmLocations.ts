@@ -8,8 +8,9 @@
  *    {
  *      id: 'mon-lieu',                      // unique, en kebab-case
  *      name: 'Mon Lieu',
- *      category: 'city',                    // city | occult | sea | organization | event
+ *      category: 'city',                    // city | landmark | occult | sea | organization | event
  *      volume: 1,                           // volume de première apparition (anti-spoiler)
+ *      // cityId: 'tingen',                // optionnel : place le lieu sur le plan de cette ville
  *      coords: [520, 480],                  // [y, x] en pixels sur l'image, origine en haut à gauche
  *      region: 'Royaume de Loen',
  *      affiliations: ['Royaume de Loen'],
@@ -40,11 +41,11 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Tingen City', 'Ville de Tingen'],
     category: 'city',
     volume: 1,
-    coords: [520, 480],
+    coords: [330, 1020],
     region: "Royaume de Loen — comté d'Awwa",
     affiliations: ['Royaume de Loen', 'Église de la Déesse de la Nuit Éternelle'],
     description:
-      "Ville universitaire paisible du comté d'Awwa. C'est ici que vit la famille Moretti : Klein, jeune diplômé en histoire de l'Université de Khoy, son frère Benson et sa sœur Melissa. Sous sa surface tranquille, les Nighthawks de l'Église de la Nuit Éternelle y traquent les Beyonders et les phénomènes surnaturels.",
+      "Ville du nord du Royaume de Loen, au climat frais, dans le comté d'Awwa. Deuxième ville universitaire du royaume après la capitale, elle est traversée par la Tussock, qui descend jusqu'à Backlund. C'est ici que vit la famille Moretti : Klein, jeune diplômé en histoire de l'Université de Khoy, son frère Benson et sa sœur Melissa. Sous sa surface tranquille, les Nighthawks de l'Église de la Nuit Éternelle y traquent les Beyonders et les phénomènes surnaturels.",
     characters: [
       { name: 'Klein Moretti', volume: 1 },
       { name: 'Benson Moretti', volume: 1 },
@@ -80,11 +81,12 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Chanis Gate'],
     category: 'occult',
     volume: 1,
-    coords: [478, 528],
-    region: "Royaume de Loen — Tingen",
+    cityId: 'tingen',
+    coords: [600, 720],
+    region: 'Tingen — sous la cathédrale Sainte-Selena',
     affiliations: ['Église de la Déesse de la Nuit Éternelle', 'Nighthawks'],
     description:
-      "Porte gardée par les Nighthawks dans les profondeurs de la cathédrale de Tingen. Derrière elle sont scellés des Artefacts Scellés et des objets trop dangereux pour être laissés au monde. Les Nighthawks s'y relaient pour monter la garde.",
+      "Porte gardée par les Nighthawks sous la cathédrale Sainte-Selena. Chaque grande ville possède la sienne, sous sa cathédrale principale. Derrière elle sont scellés des Artefacts Scellés et des objets trop dangereux pour être laissés au monde. Les Nighthawks s'y relaient pour monter la garde.",
     characters: [{ name: 'Ince Zangwill', volume: 1 }],
     events: [
       {
@@ -101,11 +103,12 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Blackthorn Security Company', 'Nighthawks', 'Rue Zouteland'],
     category: 'organization',
     volume: 1,
-    coords: [470, 432],
-    region: 'Royaume de Loen — Tingen, rue Zouteland',
+    cityId: 'tingen',
+    coords: [480, 800],
+    region: 'Tingen — 36, rue Zouteland (2ᵉ étage)',
     affiliations: ['Nighthawks', 'Église de la Déesse de la Nuit Éternelle'],
     description:
-      "Façade civile de l'équipe des Nighthawks de Tingen. Derrière ce bureau de sécurité ordinaire se trouvent l'armurerie, les archives et l'accès menant à la Porte de Chanis.",
+      "Façade civile de l'équipe des Nighthawks de Tingen, installée au deuxième étage du 36, rue Zouteland, juste en face de la rue de la Lune Rouge où se dresse la cathédrale Sainte-Selena. Derrière ce bureau de sécurité ordinaire se trouvent l'armurerie, les archives et l'accès menant à la Porte de Chanis.",
     characters: [
       { name: 'Dunn Smith', role: 'Capitaine', volume: 1 },
       { name: 'Leonard Mitchell', volume: 1 },
@@ -115,14 +118,15 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
   {
     id: 'klein-awakening',
     name: 'Le Réveil de Klein',
-    aliases: ['Transmigration', 'Zhou Mingrui'],
+    aliases: ['Transmigration', 'Zhou Mingrui', 'Rue de la Croix de Fer', 'Iron Cross Street'],
     category: 'event',
     volume: 1,
-    coords: [572, 452],
-    region: 'Royaume de Loen — Tingen',
+    cityId: 'tingen',
+    coords: [700, 500],
+    region: 'Tingen — rue de la Croix de Fer',
     affiliations: ['Famille Moretti'],
     description:
-      "Un soir, Zhou Mingrui s'éveille dans une chambre inconnue, dans le corps de Klein Moretti. Sur le bureau : un revolver et un vieux carnet ayant appartenu à la famille Antigonus. Le point de départ de toute l'histoire.",
+      "Un soir, Zhou Mingrui s'éveille dans l'appartement des Moretti, rue de la Croix de Fer, dans le corps de Klein Moretti. Sur le bureau : un revolver et un vieux carnet ayant appartenu à la famille Antigonus. Le point de départ de toute l'histoire.",
     characters: [{ name: 'Klein Moretti', volume: 1 }],
   },
   {
@@ -131,11 +135,11 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Enmat Harbor'],
     category: 'city',
     volume: 1,
-    coords: [648, 476],
-    region: 'Royaume de Loen — côte sud',
+    coords: [345, 1210],
+    region: "Royaume de Loen — côte est, à l'est de Tingen",
     affiliations: ['Royaume de Loen'],
     description:
-      "Port marchand du Royaume de Loen. Il apparaît dans le récit d'un marin dont le navire, après des tempêtes et une perte de cap, finit par y accoster.",
+      "Port marchand situé à l'est de Tingen. Une route maritime le relie à Pritz, d'où l'on gagne Backlund. Il apparaît dans le récit d'un marin dont le navire, après des tempêtes et une perte de cap, finit par y accoster.",
   },
   {
     id: 'backlund',
@@ -143,7 +147,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Capitale de Loen'],
     category: 'city',
     volume: 2,
-    coords: [400, 362],
+    coords: [560, 1080],
     region: 'Royaume de Loen — capitale',
     affiliations: [
       'Royaume de Loen',
@@ -152,7 +156,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
       'Église du Dieu de la Vapeur et de la Machinerie',
     ],
     description:
-      "Capitale du Royaume de Loen, traversée par la rivière Tussock. Métropole industrielle noyée de fumée, où se côtoient l'aristocratie des beaux quartiers et la misère des docks et de l'East Borough. Les trois grandes Églises de Loen y ont leurs cathédrales.",
+      "Capitale du Royaume de Loen, sur la Tussock, en aval de Tingen. Métropole industrielle noyée de fumée, où se côtoient l'aristocratie des beaux quartiers et la misère des docks et de l'East Borough. Les trois grandes Églises de Loen y ont leurs cathédrales.",
     characters: [
       { name: 'Audrey Hall', role: 'Justice', volume: 1 },
       { name: 'Sherlock Moriarty', role: 'Identité de Klein', volume: 2 },
@@ -185,8 +189,9 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Great Smog'],
     category: 'event',
     volume: 4,
-    coords: [372, 330],
-    region: 'Royaume de Loen — Backlund',
+    cityId: 'backlund',
+    coords: [560, 1000],
+    region: 'Backlund',
     affiliations: ['Royaume de Loen'],
     description:
       "Un smog d'une ampleur inédite recouvre Backlund et fait un très grand nombre de victimes. Ce qui ressemble à une catastrophe industrielle cache en réalité une affaire bien plus sombre, que Klein, sous l'identité de Dwayne Dantès, cherche à percer.",
@@ -198,11 +203,11 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Pritz Harbor'],
     category: 'city',
     volume: 2,
-    coords: [606, 318],
-    region: 'Royaume de Loen — côte sud',
+    coords: [650, 1175],
+    region: 'Royaume de Loen — côte est',
     affiliations: ['Royaume de Loen', 'Marine royale de Loen'],
     description:
-      'Grand port de la côte de Loen, proche de la capitale et ouvert sur la Mer de Sonia. Navires de guerre et navires marchands en partent vers les colonies du sud.',
+      'Grand port de Loen, proche de la capitale. La base de la Marine royale se trouve sur l’île du Chêne (Oak Island), au large. Navires de guerre et navires marchands en partent vers les colonies d’outre-mer.',
   },
 
   // ───────────────────────── Le reste du Continent Nord ─────────────────────────
@@ -212,11 +217,11 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Capitale d’Intis'],
     category: 'city',
     volume: 1,
-    coords: [520, 900],
+    coords: [420, 430],
     region: "République d'Intis — capitale",
     affiliations: ["République d'Intis", 'Église du Soleil Éternel Flamboyant'],
     description:
-      "Capitale de la République d'Intis, rivale historique de Loen. La ville reste marquée par l'empereur Roselle Gustav, dont les journaux intimes, écrits dans une langue que personne d'autre ne sait lire, intriguent Klein dès le début du récit.",
+      "Capitale de la République d'Intis, à l'ouest du Continent Nord, face à la Mer des Brumes. Intis est la grande rivale de Loen. La ville reste marquée par l'empereur Roselle Gustav, dont les journaux intimes, écrits dans une langue que personne d'autre ne sait lire, intriguent Klein dès le début du récit.",
     characters: [{ name: 'Roselle Gustav', role: 'Empereur d’Intis (défunt)', volume: 1 }],
     events: [
       {
@@ -232,8 +237,8 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Feysac'],
     category: 'city',
     volume: 1,
-    coords: [232, 1060],
-    region: 'Continent Nord — nord-est',
+    coords: [190, 760],
+    region: 'Continent Nord — nord',
     affiliations: ['Empire de Feysac', 'Église du Dieu du Combat'],
     description:
       "Empire septentrional au climat rude, puissance militaire du Continent Nord. Sa religion d'État est celle du Dieu du Combat. Ses rapports avec Loen et Intis oscillent entre rivalité et guerre ouverte.",
@@ -246,11 +251,11 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Sonia Sea'],
     category: 'sea',
     volume: 2,
-    coords: [780, 380],
-    region: 'Entre le Continent Nord et le Continent Sud',
+    coords: [330, 1440],
+    region: 'À l’est du Continent Nord',
     affiliations: ['Royaume de Loen', 'Pirates'],
     description:
-      'Mer qui s’étend au sud de Loen. Routes coloniales, archipels, pirates et chasseurs de primes : c’est la porte des aventures en haute mer.',
+      'Mer qui s’étend à l’est du Continent Nord, au large de Loen. Elle compte l’île de Sonia, Bansy, l’archipel de Rorsted et l’archipel de Gargas, au-delà duquel un gouffre la sépare de la Mer des Ruines.',
   },
   {
     id: 'rorsted-archipelago',
@@ -258,7 +263,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Rorsted Archipelago', 'Île de la Montagne Bleue', 'Blue Mountain Island'],
     category: 'sea',
     volume: 3,
-    coords: [905, 560],
+    coords: [840, 1475],
     region: 'Mer de Sonia',
     affiliations: ['Royaume de Loen'],
     description:
@@ -270,7 +275,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Cité de la Générosité', 'City of Generosity'],
     category: 'city',
     volume: 3,
-    coords: [848, 505],
+    coords: [775, 1420],
     region: 'Mer de Sonia — île de la Montagne Bleue',
     affiliations: ['Royaume de Loen (colonie)'],
     description:
@@ -294,8 +299,8 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Bansy Harbor', 'Binsy'],
     category: 'occult',
     volume: 3,
-    coords: [800, 722],
-    region: 'Mers du sud — île coloniale',
+    coords: [560, 1350],
+    region: 'Mer de Sonia — île coloniale',
     affiliations: ['Église du Seigneur des Tempêtes'],
     description:
       "Petite ville portuaire coloniale aux coutumes étranges : on y ferme portes et volets les nuits de brouillard épais ou de brusque changement de temps. Son nom ancien, Binsy, cache une histoire bien plus vieille que la colonie.",
@@ -321,8 +326,8 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Destruction de Bansy'],
     category: 'event',
     volume: 3,
-    coords: [776, 752],
-    region: 'Mers du sud',
+    coords: [600, 1395],
+    region: 'Mer de Sonia',
     affiliations: ['Église du Seigneur des Tempêtes'],
     description:
       'Après l’incident surnaturel de Bansy, l’Église des Tempêtes a rasé le port. Pirates et marins affirment depuis avoir trouvé des objets de valeur dans les ruines.',
@@ -333,7 +338,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Berserk Sea', 'Mer Furieuse'],
     category: 'sea',
     volume: 3,
-    coords: [800, 1180],
+    coords: [870, 760],
     region: 'Entre le Continent Nord et le Continent Sud',
     affiliations: ['Pirates'],
     description:
@@ -347,7 +352,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Silver City'],
     category: 'city',
     volume: 1,
-    coords: [560, 1680],
+    coords: [560, 1850],
     region: 'Terres Abandonnées des Dieux',
     affiliations: ["Conseil des Six de la Cité d'Argent"],
     description:
@@ -421,5 +426,127 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
         description: 'Klein pénètre dans Calderón et découvre son architecture vertigineuse.',
       },
     ],
+  },
+
+  // ───────────────────────── Plan de Tingen ─────────────────────────
+  {
+    id: 'saint-selena-cathedral',
+    name: 'Cathédrale Sainte-Selena',
+    aliases: ['Saint Selena Cathedral', 'Rue de la Lune Rouge', 'Red Moon Street'],
+    category: 'organization',
+    volume: 1,
+    cityId: 'tingen',
+    coords: [540, 720],
+    region: 'Tingen — rue de la Lune Rouge',
+    affiliations: ['Église de la Déesse de la Nuit Éternelle'],
+    description:
+      "Siège de l'Église de la Déesse de la Nuit Éternelle à Tingen, rue de la Lune Rouge, en face de la rue Zouteland. Sous ses fondations se trouve la Porte de Chanis.",
+  },
+  {
+    id: 'church-river-sea',
+    name: 'Église du Fleuve et de la Mer',
+    aliases: ['Church of River and Sea'],
+    category: 'organization',
+    volume: 1,
+    cityId: 'tingen',
+    coords: [210, 760],
+    region: 'Tingen — quartier Nord',
+    affiliations: ['Église du Seigneur des Tempêtes'],
+    description: "Siège local de l'Église du Seigneur des Tempêtes à Tingen, dans le quartier Nord.",
+  },
+  {
+    id: 'church-of-numbers',
+    name: 'Église des Nombres',
+    aliases: ['Church of Numbers'],
+    category: 'organization',
+    volume: 1,
+    cityId: 'tingen',
+    coords: [960, 1420],
+    region: 'Tingen — faubourgs',
+    affiliations: ['Église du Dieu de la Vapeur et de la Machinerie'],
+    description:
+      "Siège local de l'Église du Dieu de la Vapeur et de la Machinerie, dans les faubourgs de Tingen.",
+  },
+  {
+    id: 'khoy-university',
+    name: 'Université de Khoy',
+    aliases: ['Khoy University'],
+    category: 'landmark',
+    volume: 1,
+    cityId: 'tingen',
+    coords: [860, 300],
+    region: 'Tingen — quartier universitaire',
+    affiliations: [],
+    description:
+      "L'une des deux universités de Tingen, avec l'Université de Tingen. Klein Moretti vient d'y obtenir son diplôme d'histoire au début du récit.",
+    characters: [{ name: 'Klein Moretti', volume: 1 }],
+  },
+  {
+    id: 'tingen-university',
+    name: 'Université de Tingen',
+    aliases: ['Tingen University'],
+    category: 'landmark',
+    volume: 1,
+    cityId: 'tingen',
+    coords: [930, 470],
+    region: 'Tingen — quartier universitaire',
+    affiliations: [],
+    description: "Université de quatre ans de Tingen, voisine de l'Université de Khoy dans le quartier universitaire.",
+  },
+
+  // ───────────────────────── Plan de Backlund ─────────────────────────
+  {
+    id: 'saint-samuel-cathedral',
+    name: 'Cathédrale Saint-Samuel',
+    aliases: ['Saint Samuel Cathedral'],
+    category: 'organization',
+    volume: 2,
+    cityId: 'backlund',
+    coords: [470, 860],
+    region: 'Backlund',
+    affiliations: ['Église de la Déesse de la Nuit Éternelle'],
+    description:
+      "Grande cathédrale de l'Église de la Déesse de la Nuit Éternelle dans la capitale. Comme dans chaque grande ville, une Porte de Chanis est gardée sous la cathédrale principale.",
+  },
+  {
+    id: 'hall-residence',
+    name: 'Résidence des Hall',
+    aliases: ['Hall family', 'Famille Hall', 'Audrey Hall'],
+    category: 'landmark',
+    volume: 1,
+    cityId: 'backlund',
+    coords: [300, 420],
+    region: "Backlund — quartier de l'Impératrice",
+    affiliations: ['Famille Hall', 'Noblesse de Loen'],
+    description:
+      "Demeure de la famille du comte Hall dans le quartier aristocratique de la capitale. C'est là que vit Audrey Hall, « Justice » du Club du Tarot.",
+    characters: [{ name: 'Audrey Hall', role: 'Justice', volume: 1 }],
+  },
+  {
+    id: 'minsk-street',
+    name: '15, rue Minsk',
+    aliases: ['Minsk Street', 'Sherlock Moriarty'],
+    category: 'landmark',
+    volume: 2,
+    cityId: 'backlund',
+    coords: [320, 1300],
+    region: 'Backlund — quartier de Cherwood',
+    affiliations: [],
+    description:
+      'Adresse du cabinet du détective privé Sherlock Moriarty, la première identité de Klein dans la capitale.',
+    characters: [{ name: 'Sherlock Moriarty', role: 'Identité de Klein', volume: 2 }],
+  },
+  {
+    id: 'boklund-street',
+    name: '160, rue Böklund',
+    aliases: ['Böklund Street', 'Dwayne Dantès'],
+    category: 'landmark',
+    volume: 4,
+    cityId: 'backlund',
+    coords: [400, 640],
+    region: 'Backlund',
+    affiliations: [],
+    description: 'Demeure du riche gentilhomme Dwayne Dantès, l’identité de Klein lors de son retour à Backlund.',
+    characters: [{ name: 'Dwayne Dantès', role: 'Identité de Klein', volume: 4 }],
   },
 ];
