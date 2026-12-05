@@ -172,13 +172,16 @@ function FocusController({ focus, image }: { focus: FocusRequest | null; image: 
   return null;
 }
 
-/** Expose le zoom en variable CSS pour adapter la taille des étiquettes de régions. */
+/** Expose le zoom en variables CSS pour adapter la taille des étiquettes et des marqueurs. */
 function LabelScaler() {
   const map = useMap();
   useEffect(() => {
     const update = () => {
-      const scale = Math.min(1.6, Math.max(0.6, 1 + map.getZoom() * 0.3));
-      map.getContainer().style.setProperty('--label-scale', scale.toFixed(2));
+      const z = map.getZoom();
+      const style = map.getContainer().style;
+      style.setProperty('--label-scale', Math.min(1.6, Math.max(0.6, 1 + z * 0.3)).toFixed(2));
+      // Marqueurs plus petits en vue d'ensemble, pour limiter les chevauchements.
+      style.setProperty('--marker-scale', Math.min(1, Math.max(0.5, 1 + z * 0.22)).toFixed(2));
     };
     update();
     map.on('zoom', update);

@@ -421,11 +421,13 @@ button {
 }
 
 .lotm-marker {
+  --s: var(--marker-scale, 1);
   position: relative;
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
+  transform: scale(var(--s));
   transition: transform 0.25s ease;
 }
 
@@ -458,7 +460,7 @@ button {
 }
 
 .lotm-marker:hover {
-  transform: scale(1.15);
+  transform: scale(calc(var(--s) * 1.15));
 }
 
 .lotm-marker:hover .lotm-marker__ring,
@@ -475,7 +477,7 @@ button {
 }
 
 .lotm-marker.is-selected {
-  transform: scale(1.25);
+  transform: scale(calc(var(--s) * 1.25));
 }
 
 .cat-event .lotm-marker__ring {
@@ -489,6 +491,7 @@ button {
 
 /* Brouillard Gris (lieux non révélés) */
 .lotm-fog {
+  transform: scale(var(--marker-scale, 1));
   position: relative;
   display: grid;
   place-items: center;
