@@ -12,85 +12,26 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { closedPath, ellipse, fmt, openPath, roughen, roughenLine } from './lib/procgen.mjs';
 
 const W = 2000;
 const H = 1400;
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '../public/maps/lotm-world.svg');
 
-// --- Générateur pseudo-aléatoire à graine fixe (mulberry32) -----------------
-function rng(seed) {
-  return () => {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** Déplacement du point milieu sur un contour fermé. */
-function roughen(points, seed, depth = 5, rough = 0.32) {
-  const rand = rng(seed);
-  let pts = points.map(([x, y]) => [x, y]);
-  for (let d = 0; d < depth; d++) {
-    const next = [];
-    for (let i = 0; i < pts.length; i++) {
-      const [x1, y1] = pts[i];
-      const [x2, y2] = pts[(i + 1) % pts.length];
-      const len = Math.hypot(x2 - x1, y2 - y1);
-      const nx = -(y2 - y1) / (len || 1);
-      const ny = (x2 - x1) / (len || 1);
-      const off = (rand() - 0.5) * len * rough;
-      next.push([x1, y1], [(x1 + x2) / 2 + nx * off, (y1 + y2) / 2 + ny * off]);
-    }
-    pts = next;
-  }
-  return pts;
-}
-
-/** Même principe, pour une ligne ouverte (rivières, frontières). */
-function roughenLine(points, seed, depth = 4, rough = 0.25) {
-  const rand = rng(seed);
-  let pts = points.map(([x, y]) => [x, y]);
-  for (let d = 0; d < depth; d++) {
-    const next = [];
-    for (let i = 0; i < pts.length - 1; i++) {
-      const [x1, y1] = pts[i];
-      const [x2, y2] = pts[i + 1];
-      const len = Math.hypot(x2 - x1, y2 - y1);
-      const nx = -(y2 - y1) / (len || 1);
-      const ny = (x2 - x1) / (len || 1);
-      const off = (rand() - 0.5) * len * rough;
-      next.push([x1, y1], [(x1 + x2) / 2 + nx * off, (y1 + y2) / 2 + ny * off]);
-    }
-    next.push(pts[pts.length - 1]);
-    pts = next;
-  }
-  return pts;
-}
-
-const fmt = (n) => n.toFixed(1);
-const closedPath = (pts) => `M${pts.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join('L')}Z`;
-const openPath = (pts) => `M${pts.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join('L')}`;
-
-function ellipse(cx, cy, rx, ry, n = 9) {
-  return Array.from({ length: n }, (_, i) => {
-    const a = (i / n) * Math.PI * 2;
-    return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry];
-  });
-}
-
-// --- Géographie (points de contrôle grossiers) -------------------------------
+// --- Géographie (points de contrôle grossiers, en [x, y]) ---------------------
+// Positions relatives d'après les wikis : Loen à l'est du Continent Nord, Intis à
+// l'ouest, Feysac au nord, Feynapotter au sud, mer intérieure au centre ; Mer de
+// Sonia à l'est, Mer des Brumes à l'ouest, Mer de Berserk au sud ; au-delà de Sonia,
+// l'archipel de Gargas, un gouffre, la Mer des Ruines puis les Terres Abandonnées.
 const lands = [
   {
     id: 'north',
     fill: 'url(#land)',
     seed: 11,
     pts: [
-      [140, 260], [230, 170], [380, 140], [520, 90], [700, 110], [860, 70], [1050, 90],
-      [1220, 150], [1300, 260], [1260, 380], [1180, 450], [1120, 560], [1010, 620],
-      [900, 640], [800, 600], [720, 650], [640, 630], [560, 680], [470, 665], [400, 610],
-      [300, 625], [230, 560], [260, 480], [180, 430], [120, 350],
+      [330, 200], [450, 120], [620, 95], [800, 80], [980, 100], [1130, 140], [1230, 230],
+      [1265, 330], [1235, 420], [1255, 520], [1205, 640], [1100, 700], [960, 735], [820, 745],
+      [680, 735], [560, 705], [450, 645], [360, 565], [310, 455], [290, 320],
     ],
   },
   {
@@ -108,9 +49,8 @@ const lands = [
     fill: 'url(#forsaken)',
     seed: 37,
     pts: [
-      [1480, 180], [1640, 120], [1820, 170], [1920, 300], [1900, 520], [1940, 700],
-      [1880, 900], [1760, 1020], [1600, 1000], [1500, 880], [1460, 700], [1430, 500],
-      [1450, 330],
+      [1735, 150], [1850, 110], [1960, 200], [1985, 450], [1970, 700], [1940, 950],
+      [1840, 1040], [1755, 990], [1725, 800], [1745, 600], [1715, 400],
     ],
   },
   {
@@ -121,60 +61,75 @@ const lands = [
   },
 ];
 
+/** Mer intérieure au cœur du Continent Nord (dessinée par-dessus les terres). */
+const inlandSea = { pts: [[650, 380], [700, 320], [790, 305], [860, 340], [875, 410], [830, 465], [740, 475], [670, 445]], seed: 51 };
+
 const islands = [
-  // Archipel de Rorsted (île de la Montagne Bleue + îlots)
-  { c: [505, 850], r: [55, 38], seed: 101 },
-  { c: [430, 805], r: [18, 12], seed: 102 },
-  { c: [580, 905], r: [22, 14], seed: 103 },
-  { c: [455, 900], r: [14, 10], seed: 104 },
-  // Île de Bansy
-  { c: [725, 800], r: [32, 22], seed: 105 },
-  // Îles de la Mer de Berserk
-  { c: [1110, 760], r: [26, 18], seed: 106 },
-  { c: [1210, 860], r: [20, 14], seed: 107 },
-  { c: [1300, 720], r: [16, 12], seed: 108 },
-  { c: [1040, 900], r: [14, 10], seed: 109 },
-  // Sonia, au large
-  { c: [300, 760], r: [16, 11], seed: 110 },
-  { c: [880, 760], r: [18, 12], seed: 111 },
+  // Île de Sonia
+  { c: [1440, 330], r: [30, 20], seed: 101 },
+  // Bansy
+  { c: [1350, 560], r: [28, 19], seed: 102 },
+  // Archipel de Rorsted : île de la Montagne Bleue + îlots
+  { c: [1420, 778], r: [55, 38], seed: 103 },
+  { c: [1490, 840], r: [20, 13], seed: 104 },
+  { c: [1505, 745], r: [16, 11], seed: 105 },
+  { c: [1360, 830], r: [15, 10], seed: 106 },
+  // Archipel de Gargas
+  { c: [1570, 270], r: [16, 11], seed: 107 },
+  { c: [1600, 310], r: [12, 9], seed: 108 },
+  { c: [1585, 355], r: [14, 10], seed: 109 },
+  { c: [1620, 250], r: [10, 7], seed: 110 },
+  // Île du Chêne, au large de Pritz
+  { c: [1225, 690], r: [14, 9], seed: 111 },
+  // Mer de Berserk
+  { c: [520, 880], r: [22, 15], seed: 112 },
+  { c: [880, 900], r: [20, 13], seed: 113 },
+  { c: [1120, 860], r: [16, 11], seed: 114 },
 ];
 
 const borders = [
-  { pts: [[575, 105], [600, 300], [570, 500], [562, 675]], seed: 201 }, // Loen | Petits États
-  { pts: [[700, 110], [720, 330], [705, 645]], seed: 202 }, // Petits États | Intis / Feysac
-  { pts: [[720, 380], [1000, 400], [1255, 330]], seed: 203 }, // Feysac | Intis
-  { pts: [[700, 1000], [760, 1180], [800, 1380]], seed: 204 }, // Balam Est | Ouest
+  { pts: [[300, 290], [480, 300], [655, 370]], seed: 201 }, // Feysac | Intis
+  { pts: [[870, 370], [960, 290], [1060, 220], [1185, 175]], seed: 202 }, // Feysac | Loen (Hornacis)
+  { pts: [[450, 640], [560, 560], [675, 445]], seed: 203 }, // Intis | Feynapotter
+  { pts: [[840, 465], [870, 600], [900, 740]], seed: 204 }, // Loen | Feynapotter
+  { pts: [[540, 700], [575, 600], [610, 530]], seed: 205 }, // petits États
+  { pts: [[700, 1000], [760, 1180], [800, 1380]], seed: 206 }, // Balam
 ];
 
 const rivers = [
-  { pts: [[470, 240], [400, 330], [360, 400], [330, 500], [305, 618]], seed: 301 }, // Tussock
-  { pts: [[560, 380], [510, 470], [480, 520], [470, 655]], seed: 302 },
-  { pts: [[1000, 250], [930, 420], [900, 520], [880, 630]], seed: 303 },
+  { pts: [[990, 235], [1020, 330], [1050, 450], [1080, 560], [1150, 625], [1185, 655]], seed: 301 }, // Tussock
+  { pts: [[400, 240], [430, 420], [370, 560]], seed: 302 },
+  { pts: [[760, 475], [740, 600], [720, 735]], seed: 303 },
   { pts: [[900, 1080], [860, 1200], [900, 1370]], seed: 304 },
-  { pts: [[1700, 260], [1680, 450], [1680, 560]], seed: 305 },
+  { pts: [[1870, 260], [1850, 450], [1850, 560]], seed: 305 },
 ];
 
 const mountains = [
-  // Chaîne de Hornacis (frontière Loen / Feysac au nord)
-  ...[[600, 170], [640, 200], [680, 165], [720, 210], [760, 180], [800, 215], [840, 190]],
+  // Monts Hornacis, entre Loen et Feysac
+  ...[[905, 330], [945, 300], [985, 270], [1025, 250], [1065, 230], [1105, 210], [1145, 195]],
   // Feysac
-  ...[[1050, 180], [1100, 220], [1150, 200], [980, 230]],
+  ...[[560, 170], [610, 150], [660, 175], [760, 150]],
   // Continent Sud
   ...[[450, 1180], [490, 1210], [530, 1170], [1050, 1150], [1100, 1190], [1140, 1150]],
   // Terres Abandonnées
-  ...[[1580, 300], [1630, 330], [1780, 380], [1820, 420], [1560, 800], [1600, 840], [1800, 780]],
+  ...[[1800, 300], [1850, 340], [1900, 380], [1820, 820], [1880, 860]],
 ];
 
 const forests = [
-  [260, 380], [290, 420], [240, 440], [520, 560], [550, 590], [500, 600],
-  [820, 470], [860, 500], [790, 520], [380, 1100], [420, 1130], [960, 1260], [1000, 1290],
+  [1100, 450], [1130, 480], [1070, 640], [1160, 540], [420, 480], [470, 520], [440, 380],
+  [650, 680], [700, 700], [380, 1100], [420, 1130], [960, 1260], [1000, 1290],
 ];
+
+/** Gouffre séparant la Mer de Sonia de la Mer des Ruines. */
+const chasm = { pts: [[1655, 90], [1640, 400], [1665, 700], [1645, 1060]], seed: 61 };
 
 // --- Construction du SVG -----------------------------------------------------
 const landPaths = lands.map((l) => ({ ...l, d: closedPath(roughen(l.pts, l.seed)) }));
 const islandPaths = islands.map((i) => closedPath(roughen(ellipse(i.c[0], i.c[1], i.r[0], i.r[1]), i.seed, 4, 0.4)));
 const borderPaths = borders.map((b) => openPath(roughenLine(b.pts, b.seed)));
 const riverPaths = rivers.map((r) => openPath(roughenLine(r.pts, r.seed, 4, 0.35)));
+const inlandPath = closedPath(roughen(inlandSea.pts, inlandSea.seed, 4, 0.3));
+const chasmPath = openPath(roughenLine(chasm.pts, chasm.seed, 5, 0.3));
 
 const mountain = ([x, y]) =>
   `<path d="M${x - 16},${y + 10} L${x},${y - 14} L${x + 16},${y + 10}" />` +
@@ -281,6 +236,14 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   ${landPaths.map((l) => `<path id="land-${l.id}" d="${l.d}" fill="${l.fill}" class="coast" />`).join('\n  ')}
   ${landPaths.map((l) => `<path d="${l.d}" fill="url(#hatch)" />`).join('\n  ')}
   ${islandPaths.map((d) => `<path d="${d}" class="island" />`).join('\n  ')}
+  <path d="${inlandPath}" fill="url(#ocean)" class="coast" />
+  <path d="${inlandPath}" fill="url(#waves)" />
+
+  <!-- Gouffre et Mer des Ruines -->
+  <path d="${chasmPath}" fill="none" stroke="#8a1c1c" stroke-width="14" stroke-opacity="0.25" filter="url(#glow)" />
+  <path d="${chasmPath}" fill="none" stroke="#050608" stroke-width="5" />
+  <path d="${chasmPath}" fill="none" stroke="#8a1c1c" stroke-width="1.2" stroke-dasharray="2 4" />
+  <rect x="1668" y="80" width="50" height="980" fill="url(#hatch)" opacity="0.8" />
 
   <!-- Brume sur les Terres Abandonnées des Dieux et le Continent Ouest -->
   <path d="${landPaths[2].d}" fill="#9aa0b4" filter="url(#mist)" opacity="0.55" />
@@ -305,7 +268,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   </g>
 
   <!-- Rose des vents -->
-  ${compass(1380, 1180, 70)}
+  ${compass(1440, 1100, 60)}
 
   <!-- Cartouche -->
   <g transform="translate(60 1230)">
