@@ -138,7 +138,7 @@ const allLand = lands.map((l) => l.d).join('');
 const countries = geo.countries.map((c) => ({ ...c, d: ringsPath(c.rings) }));
 
 /**
- * Frontières communes, tracées une seule fois. Avant, chaque pays traçait son contour en
+ * Frontières communes, tracées une seule fois (trait rouge continu). Avant, chaque pays traçait son contour en
  * pointillés : une frontière partagée était dessinée deux fois, avec des tirets décalés qui
  * formaient une ligne pleine. On garde ici les tronçons du contour d'un pays qui longent le
  * contour d'un pays suivant (tolérance BORDER_TOL) ; les côtes ne sont pas tracées.
@@ -273,7 +273,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     .parallel.equator { stroke: #c5a059; stroke-opacity: 0.35; stroke-dasharray: none; }
     .shelf { fill: none; stroke: #c5a059; stroke-linejoin: round; }
     .coast { fill: none; stroke: #c5a059; stroke-width: 2.4; stroke-linejoin: round; }
-    .border { fill: none; stroke: #8a1c1c; stroke-width: 2.2; stroke-dasharray: 9 6; stroke-opacity: 0.85; stroke-linejoin: round; }
+    .border { fill: none; stroke: #8a1c1c; stroke-width: 2.2; stroke-opacity: 0.85; stroke-linejoin: round; stroke-linecap: round; }
     .river { fill: none; stroke: #5b84ad; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
     .river-bank { fill: none; stroke: #1b2a3a; stroke-opacity: 0.5; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
     .mist-forsaken { opacity: 0.7; }
