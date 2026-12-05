@@ -72,6 +72,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
   {
     id: 'azshara',
     name: 'Azshara',
+    aliases: ['Aisara'],
     category: 'capital',
     coords: [745, 2465],
     region: 'Lenburg — capital',
@@ -474,11 +475,11 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
   {
     id: 'great-twilight-hall',
     name: 'Great Twilight Hall',
-    aliases: ['Church of Combat'],
+    aliases: ['Church of the God of Combat'],
     category: 'church',
     coords: [438, 2375],
     region: 'Feysac Empire — St. Millom',
-    description: 'Headquarters of the Church of Combat, beside St. Millom, the capital of the Feysac Empire.',
+    description: 'Headquarters of the Church of the God of Combat, just outside St. Millom, the capital of the Feysac Empire.',
   },
   {
     id: 'cathedral-of-serenity',
@@ -488,26 +489,55 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     coords: [610, 2614],
     region: 'Loen Kingdom — Winter County',
     description:
-      'Headquarters of the Church of the Evernight Goddess, in Winter County in northern Loen, at the foot of the Amantha Mountains.',
+      'Headquarters of the Church of the Evernight Goddess, in the Amantha mountain range, in Winter County in northern Loen.',
   },
   {
     id: 'holy-temple-of-knowledge',
     name: 'Holy Temple of Knowledge',
     aliases: ['Church of the God of Knowledge and Wisdom'],
     category: 'church',
-    coords: [798, 2335],
-    region: 'North Continent — between Intis and Feynapotter',
-    description:
-      'Headquarters of the Church of the God of Knowledge and Wisdom. World map 2.1 places it in Masin; the detailed map draws it next to Azshara, the capital of Lenburg.',
+    coords: [760, 2481],
+    region: 'Lenburg — Azshara',
+    description: 'Headquarters of the Church of the God of Knowledge and Wisdom, in Azshara (Aisara), the capital of Lenburg.',
   },
   {
     id: 'chasm-of-storm',
-    name: 'Chasm of Storm',
-    aliases: ['Pasu Island', 'Church of the Lord of Storms', 'Holy Altar'],
+    name: 'Chasm of Storms Cathedral',
+    aliases: ['Chasm of Storms', 'Pasu Island', 'Church of the Lord of Storms', 'Holy Altar'],
     category: 'church',
     coords: [786, 2852],
     region: 'Sonia Sea — Pasu Island',
-    description: 'Headquarters of the Church of the Lord of Storms, on Pasu Island in the Sonia Sea, east of Backlund.',
+    description:
+      'Headquarters of the Church of the Lord of Storms, on Pasu Island in the Sonia Sea, east of Backlund. The church was originally headquartered in Backlund.',
+  },
+
+  {
+    id: 'patriarchal-cathedral',
+    name: 'Patriarchal Cathedral',
+    aliases: ['Church of the God of Steam and Machinery'],
+    category: 'church',
+    coords: [721, 2261],
+    region: 'Intis Republic — Trier',
+    description: 'Headquarters of the Church of the God of Steam and Machinery, in Trier, the capital of the Intis Republic.',
+  },
+  {
+    id: 'saint-vieve-cathedral',
+    name: 'Saint Viève Cathedral',
+    aliases: ['Saint Vieve Cathedral', 'Church of the Eternal Blazing Sun'],
+    category: 'church',
+    coords: [721, 2292],
+    region: 'Intis Republic — Trier',
+    description: 'Headquarters of the Church of the Eternal Blazing Sun, in Trier, the capital of the Intis Republic.',
+  },
+  {
+    id: 'fools-cathedral',
+    name: "The Fool's Cathedral",
+    aliases: ['New City of Silver', 'Church of the Fool'],
+    category: 'church',
+    coords: [1013, 2978],
+    region: 'Rorsted Archipelago — New City of Silver, Blue Mountain Island',
+    description:
+      'Headquarters of the Church of the Fool, founded later in the Fifth Epoch, in the New City of Silver on Blue Mountain Island, the same island as Bayam.',
   },
 
   // ───────────────────────── Points d'intérêt ─────────────────────────
