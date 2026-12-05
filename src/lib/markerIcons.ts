@@ -1,21 +1,28 @@
 import L from 'leaflet';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { categoryById } from '../data/categories';
+import { flushSync } from 'react-dom';
+import { createRoot } from 'react-dom/client';
+import { CATEGORIES } from '../data/categories';
 import type { LocationCategory } from '../data/types';
 
-const glyphCache = new Map<LocationCategory, string>();
-
-function glyph(category: LocationCategory) {
-  let svg = glyphCache.get(category);
-  if (!svg) {
-    svg = renderToStaticMarkup(
-      createElement(categoryById[category].icon, { size: 18, strokeWidth: 1.75 }),
-    );
-    glyphCache.set(category, svg);
+/**
+ * SVG des icônes lucide, pré-rendus une seule fois au chargement du module,
+ * avant le premier rendu React (flushSync est interdit pendant un rendu).
+ * Ce rendu synchrone dans un nœud détaché évite d'embarquer react-dom/server.
+ */
+const GLYPHS = (() => {
+  const host = document.createElement('div');
+  const root = createRoot(host);
+  const out = {} as Record<LocationCategory, string>;
+  for (const c of CATEGORIES) {
+    flushSync(() => root.render(createElement(c.icon, { size: 18, strokeWidth: 1.75 })));
+    out[c.id] = host.innerHTML;
   }
-  return svg;
-}
+  root.unmount();
+  return out;
+})();
+
+const glyph = (category: LocationCategory) => GLYPHS[category];
 
 const iconCache = new Map<string, L.DivIcon>();
 
