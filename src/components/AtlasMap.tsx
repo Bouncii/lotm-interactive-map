@@ -1,8 +1,9 @@
 import L from 'leaflet';
 import { useEffect } from 'react';
-import { MapContainer, Marker, Tooltip, ZoomControl, useMap, useMapEvents } from 'react-leaflet';
+import { MapContainer, Marker, Polygon, Tooltip, ZoomControl, useMap, useMapEvents } from 'react-leaflet';
 import { WORLD_ATTRIBUTION, WORLD_MAP, ZOOM } from '../config/map';
 import { categoryById } from '../data/categories';
+import { countryById } from '../data/countries';
 import type { LocationCategory, LotmLocation, MapImage, MapPoint, RegionLabel } from '../data/types';
 import { boundsOf, toLatLng, toMapPoint } from '../lib/coords';
 import { locationIcon, regionIcon } from '../lib/markerIcons';
@@ -29,6 +30,10 @@ interface Props {
   /** Brouillard anti-spoil sur la carte du monde. */
   fog: boolean;
   onSelect: (location: LotmLocation) => void;
+  /** Contours des pays cliquables ([x, y] en pixels), sur la carte du monde seulement. */
+  countries?: { id: string; rings: [number, number][][] }[];
+  selectedCountryId: string | null;
+  onSelectCountry: (id: string) => void;
 }
 
 export function AtlasMap({
@@ -41,6 +46,9 @@ export function AtlasMap({
   focus,
   fog,
   onSelect,
+  countries,
+  selectedCountryId,
+  onSelectCountry,
 }: Props) {
   const bounds = boundsOf(image);
   const filtered = locations.filter((l) => activeCategories.has(l.category));
@@ -64,6 +72,24 @@ export function AtlasMap({
       <LabelDeclutter deps={[labels, filtered.length, selectedId]} />
       <FocusController focus={focus} image={image} />
       {import.meta.env.DEV && <CoordinatePicker image={image} />}
+
+      {countries?.map((c) => (
+        <Polygon
+          key={c.id}
+          positions={c.rings.map((ring) => ring.map(([x, y]) => toLatLng([y, x], image)))}
+          pathOptions={c.id === selectedCountryId ? COUNTRY_STYLE.selected : COUNTRY_STYLE.idle}
+          eventHandlers={{
+            click: () => onSelectCountry(c.id),
+            mouseover: (e) => c.id !== selectedCountryId && e.target.setStyle(COUNTRY_STYLE.hover),
+            mouseout: (e) => c.id !== selectedCountryId && e.target.setStyle(COUNTRY_STYLE.idle),
+          }}
+        >
+          <Tooltip sticky direction="top" offset={[0, -12]} className="lotm-tooltip">
+            <strong>{countryById.get(c.id)?.name ?? c.id}</strong>
+            <em>Country</em>
+          </Tooltip>
+        </Polygon>
+      ))}
 
       {labels.map((r) => (
         <Marker
@@ -95,6 +121,13 @@ export function AtlasMap({
     </MapContainer>
   );
 }
+
+/** Pays cliquables : invisibles au repos, éclairés au survol et quand ils sont sélectionnés. */
+const COUNTRY_STYLE = {
+  idle: { stroke: false, fillColor: '#e2d5b5', fillOpacity: 0 },
+  hover: { stroke: false, fillColor: '#e2d5b5', fillOpacity: 0.08 },
+  selected: { stroke: true, color: '#c5a059', weight: 2, opacity: 0.7, fillColor: '#e2d5b5', fillOpacity: 0.12 },
+} satisfies Record<string, L.PathOptions>;
 
 /** Fond de carte : le SVG découpé en tuiles raster (voir svgTileLayer.ts). */
 function SvgTiles({ image, fog }: { image: MapImage; fog: boolean }) {

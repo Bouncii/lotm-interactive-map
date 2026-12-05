@@ -30,6 +30,7 @@
   --cat-port: #5f8fb8;
   --cat-church: #b48ee0;
   --cat-poi: #6fc29a;
+  --cat-country: #c5a059;
   --cat-organization: var(--crimson-bright);
   --cat-event: #d9822b;
 
@@ -76,6 +77,7 @@ button {
 .cat-port { --cat: var(--cat-port); }
 .cat-church { --cat: var(--cat-church); }
 .cat-poi { --cat: var(--cat-poi); }
+.cat-country { --cat: var(--cat-country); }
 .cat-organization { --cat: var(--cat-organization); }
 .cat-event { --cat: var(--cat-event); }
 
@@ -1063,4 +1065,9 @@ button {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Pays cliquables : pas de cadre de focus du navigateur autour du tracé. */
+.world-map path.leaflet-interactive:focus {
+  outline: none;
 }

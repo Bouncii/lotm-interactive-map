@@ -356,3 +356,15 @@ for (const land of geo.land) {
 const FOG_OUT = resolve(here, '../src/data/fog-shape.json');
 writeFileSync(FOG_OUT, JSON.stringify({ compass: { x: 3500, y: 1830 }, rings: fogRings }));
 console.log(`Brouillard écrit : ${FOG_OUT} (${fogRings.length} contours)`);
+
+// --- Contours des pays, pour les rendre cliquables (voir src/data/countries.ts) ---
+const COUNTRY_OUT = resolve(here, '../src/data/country-shapes.json');
+const countryShapes = geo.countries.map((c) => ({
+  id: c.id,
+  rings: c.rings.map((ring) => {
+    const step = Math.max(1, Math.floor(ring.length / 300));
+    return ring.filter((_, i) => i % step === 0).map(([x, y]) => [Math.round(x), Math.round(y)]);
+  }),
+}));
+writeFileSync(COUNTRY_OUT, JSON.stringify(countryShapes));
+console.log(`Pays écrits : ${COUNTRY_OUT} (${countryShapes.length} pays)`);

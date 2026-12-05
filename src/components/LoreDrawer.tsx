@@ -1,34 +1,82 @@
-import { ExternalLink, Map as MapIcon, MapPin, X } from 'lucide-react';
+import { ExternalLink, Flag, Landmark, Map as MapIcon, MapPin, X, type LucideIcon } from 'lucide-react';
 import { useEffect } from 'react';
 import { categoryById } from '../data/categories';
+import type { CountryInfo } from '../data/countries';
 import type { LotmLocation } from '../data/types';
 
 interface Props {
   location: LotmLocation | null;
+  country: CountryInfo | null;
   onClose: () => void;
   /** Présent si le lieu est une ville dont on peut ouvrir le plan. */
   onOpenCity?: () => void;
 }
 
-export function LoreDrawer({ location, onClose, onOpenCity }: Props) {
+/** Ce que le dossier affiche, qu'il s'agisse d'un lieu ou d'un pays. */
+interface Entry {
+  key: string;
+  name: string;
+  aliases?: string[];
+  badge: { label: string; icon: LucideIcon; className: string };
+  facts: { label: string; icon: LucideIcon; value: string }[];
+  wiki?: string;
+  description: string;
+}
+
+const fromLocation = (l: LotmLocation): Entry => {
+  const category = categoryById[l.category];
+  return {
+    key: l.id,
+    name: l.name,
+    aliases: l.aliases,
+    badge: { label: category.singular, icon: category.icon, className: `cat-${l.category}` },
+    facts: [{ label: 'Region', icon: MapPin, value: l.region }],
+    wiki: l.wiki,
+    description: l.description,
+  };
+};
+
+const fromCountry = (c: CountryInfo): Entry => ({
+  key: `country-${c.id}`,
+  name: c.name,
+  aliases: c.aliases,
+  badge: { label: 'Country', icon: Flag, className: 'cat-country' },
+  facts: [
+    ...(c.capital ? [{ label: 'Capital', icon: Landmark, value: c.capital }] : []),
+    { label: 'Continent', icon: MapPin, value: 'Northern Continent' },
+  ],
+  wiki: c.wiki,
+  description: c.description,
+});
+
+const wikiUrl = (page: string) =>
+  `https://lordofthemysteries.fandom.com/wiki/${encodeURIComponent(page.replace(/ /g, '_')).replace(/%2F/g, '/')}`;
+
+export function LoreDrawer({ location, country, onClose, onOpenCity }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
+  const entry = location ? fromLocation(location) : country ? fromCountry(country) : null;
+
   return (
-    <aside className={`drawer${location ? ' is-open' : ''}`} aria-hidden={!location} aria-label="Location file">
-      {location && <DrawerContent key={location.id} location={location} onClose={onClose} onOpenCity={onOpenCity} />}
+    <aside className={`drawer${entry ? ' is-open' : ''}`} aria-hidden={!entry} aria-label="File">
+      {entry && (
+        <DrawerContent
+          key={entry.key}
+          entry={entry}
+          onClose={onClose}
+          onOpenCity={location ? onOpenCity : undefined}
+        />
+      )}
     </aside>
   );
 }
 
-const wikiUrl = (page: string) =>
-  `https://lordofthemysteries.fandom.com/wiki/${encodeURIComponent(page.replace(/ /g, '_')).replace(/%2F/g, '/')}`;
-
-function DrawerContent({ location, onClose, onOpenCity }: Omit<Props, 'location'> & { location: LotmLocation }) {
-  const category = categoryById[location.category];
+function DrawerContent({ entry, onClose, onOpenCity }: { entry: Entry; onClose: () => void; onOpenCity?: () => void }) {
+  const Badge = entry.badge.icon;
 
   return (
     <div className="dossier">
@@ -37,41 +85,41 @@ function DrawerContent({ location, onClose, onOpenCity }: Omit<Props, 'location'
       </button>
 
       <header className="dossier__header">
-        <span className="dossier__stamp">File: {location.name}</span>
-        <span className={`dossier__category cat-${location.category}`}>
-          <category.icon size={14} /> {category.singular}
+        <span className="dossier__stamp">File: {entry.name}</span>
+        <span className={`dossier__category ${entry.badge.className}`}>
+          <Badge size={14} /> {entry.badge.label}
         </span>
-        <h2 className="dossier__title">{location.name}</h2>
-        {location.aliases && location.aliases.length > 0 && (
-          <p className="dossier__aliases">{location.aliases.join(' · ')}</p>
-        )}
+        <h2 className="dossier__title">{entry.name}</h2>
+        {entry.aliases && entry.aliases.length > 0 && <p className="dossier__aliases">{entry.aliases.join(' · ')}</p>}
       </header>
 
       <dl className="dossier__facts">
-        <div>
-          <dt>
-            <MapPin size={13} /> Region
-          </dt>
-          <dd>{location.region}</dd>
-        </div>
+        {entry.facts.map(({ label, icon: Icon, value }) => (
+          <div key={label}>
+            <dt>
+              <Icon size={13} /> {label}
+            </dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
       </dl>
 
       {onOpenCity && (
         <button type="button" className="dossier__open-city" onClick={onOpenCity}>
-          <MapIcon size={16} /> Open the {location.name} city map
+          <MapIcon size={16} /> Open the {entry.name} city map
         </button>
       )}
 
       <section className="dossier__section">
-        {location.description.split('\n\n').map((para, i) => (
+        {entry.description.split('\n\n').map((para, i) => (
           <p key={i} className="dossier__description">
             {para}
           </p>
         ))}
-        {location.wiki && (
-          <a className="dossier__wiki" href={wikiUrl(location.wiki)} target="_blank" rel="noopener noreferrer">
+        {entry.wiki && (
+          <a className="dossier__wiki" href={wikiUrl(entry.wiki)} target="_blank" rel="noopener noreferrer">
             <ExternalLink size={14} /> More on the LotM Wiki
-            {location.wiki !== location.name && <span className="dossier__wiki-page">{location.wiki}</span>}
+            {entry.wiki !== entry.name && <span className="dossier__wiki-page">{entry.wiki}</span>}
           </a>
         )}
       </section>

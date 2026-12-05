@@ -8,6 +8,7 @@ import { VolumeSelector } from './components/VolumeSelector';
 import { WORLD_MAP, ZOOM } from './config/map';
 import { CATEGORIES } from './data/categories';
 import { CITY_MAPS, cityMapById } from './data/cityMaps';
+import { COUNTRY_SHAPES, countryById } from './data/countries';
 import { LOTM_LOCATIONS } from './data/lotmLocations';
 import { REGION_LABELS } from './data/regions';
 import type { LocationCategory, LotmLocation, VolumeId } from './data/types';
@@ -73,6 +74,11 @@ export default function App() {
 
   const selectedLoc = selectedId ? locationById.get(selectedId) : undefined;
   const selected = selectedLoc && knownLocations.includes(selectedLoc) ? selectedLoc : null;
+  /** Un pays sélectionné est noté « country:<id> » dans selectedId. */
+  const selectedCountry = selectedId?.startsWith('country:')
+    ? (countryById.get(selectedId.slice('country:'.length)) ?? null)
+    : null;
+  const selectCountry = useCallback((id: string) => setSelectedId(`country:${id}`), []);
 
   const toggleCategory = useCallback((c: LocationCategory) => {
     setActiveCategories((prev) => {
@@ -119,7 +125,7 @@ export default function App() {
   const closeDrawer = useCallback(() => setSelectedId(null), []);
 
   return (
-    <div className={`app${selected ? ' has-drawer' : ''}`}>
+    <div className={`app${selected || selectedCountry ? ' has-drawer' : ''}`}>
       <header className="topbar">
         <div className="brand">
           <span className="brand__sigil" aria-hidden>
@@ -147,6 +153,9 @@ export default function App() {
           focus={focus && focus.view === (city?.plan.cityId ?? null) ? focus.focus : null}
           fog={fog}
           onSelect={handleSelect}
+          countries={city ? undefined : COUNTRY_SHAPES}
+          selectedCountryId={selectedCountry?.id ?? null}
+          onSelectCountry={selectCountry}
         />
         <div className="vignette" aria-hidden />
         {city && <Breadcrumb cityName={city.loc.name} onBack={backToWorld} />}
@@ -157,6 +166,7 @@ export default function App() {
         />
         <LoreDrawer
           location={selected}
+          country={selectedCountry}
           onClose={closeDrawer}
           onOpenCity={
             selected && citiesWithPlan.has(selected.id) && city?.plan.cityId !== selected.id
