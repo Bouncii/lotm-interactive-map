@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mistTexturePng } from './lib/noise.mjs';
 import { fmt, rng } from './lib/procgen.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -135,6 +136,7 @@ const rivers = ringsPath(geo.rivers);
 const ice = ringsPath(geo.ice);
 const highlands = (geo.terrain ?? []).map((t) => ringsPath(t.rings)).join('');
 
+const MIST_PNG = mistTexturePng().toString('base64');
 const CARTOUCHE = { x: 120, y: 1980, w: 1150, h: 300 };
 
 const svg = `<?xml version="1.0" encoding="UTF-8"?>
@@ -159,11 +161,10 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
       <circle cx="3" cy="3" r="1.4" fill="#e2d5b5" fill-opacity="0.16" />
       <circle cx="10" cy="10" r="1.4" fill="#e2d5b5" fill-opacity="0.16" />
     </pattern>
-    <filter id="mist" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="3" seed="7" />
-      <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.55  0 0 0 0 0.6  0 0 0 0.6 -0.15" />
-      <feComposite in2="SourceGraphic" operator="in" />
-    </filter>
+    <!-- Brume : texture précalculée (un filtre feTurbulence ferait ramer le zoom). -->
+    <pattern id="mist" width="1400" height="1400" patternUnits="userSpaceOnUse">
+      <image href="data:image/png;base64,${MIST_PNG}" width="1400" height="1400" preserveAspectRatio="none" />
+    </pattern>
     <clipPath id="landClip"><path d="${allLand}" /></clipPath>
   </defs>
 
@@ -204,8 +205,8 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <path d="${allLand}" fill="url(#hatch)" />
 
   <!-- Brume : Terres Abandonnées des Dieux et Continent Ouest -->
-  ${land('forsaken').map((l) => `<path d="${l.d}" fill="#9aa0b4" filter="url(#mist)" opacity="0.45" />`).join('')}
-  ${land('west').map((l) => `<path d="${l.d}" fill="#9aa0b4" filter="url(#mist)" opacity="0.75" />`).join('')}
+  ${land('forsaken').map((l) => `<path d="${l.d}" fill="url(#mist)" opacity="0.4" />`).join('')}
+  ${land('west').map((l) => `<path d="${l.d}" fill="url(#mist)" opacity="0.7" />`).join('')}
 
   <!-- Rivières, frontières, côtes -->
   <path d="${rivers}" class="river" />
