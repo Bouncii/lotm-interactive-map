@@ -51,6 +51,22 @@ Autres données :
 2. Modifier `imageUrl`, `width` et `height` de `WORLD_MAP` dans [`src/config/map.ts`](src/config/map.ts).
 3. Repositionner les lieux si les dimensions changent.
 
-La carte fournie (`public/maps/lotm-world.svg`) est générée par `npm run generate:map` à partir de [`scripts/generate-map.mjs`](scripts/generate-map.mjs). Les plans de Tingen et Backlund sont générés par `npm run generate:cities`.
+## Carte du monde et crédits
 
-Les positions relatives (Loen à l'est, Intis à l'ouest, Sonia à l'est…) suivent les wikis, mais les contours restent stylisés. Pour obtenir les formes exactes, il suffit de remplacer l'image par une carte de référence et de recaler les coordonnées avec Alt+clic.
+La carte du monde (`public/maps/lotm-world.svg`) est tracée d'après deux cartes de fans :
+
+- *Map of the Lord of Mysteries World* : cartographe 阿憾空城, nettoyage et mise en page SooVouna ;
+- *诡秘之主世界地图 2.1* : auteur 阙憾空梦, traduction aptop6.
+
+Pour régénérer la carte :
+
+```bash
+# 1. Extraire la géométrie des cartes de référence (Python 3 + numpy + Pillow)
+python scripts/trace-reference.py <World_Map.webp> <Map_of_World_2.1.webp> scripts/data/world-geometry.json
+# 2. Produire le SVG à partir de la géométrie
+npm run generate:map
+```
+
+Les images de référence ne sont pas versionnées, seule la géométrie extraite l'est. Les côtes, pays, rivières et la banquise sont extraits automatiquement. Les chaînes de montagnes et les points nommés sont définis en tête de `trace-reference.py`.
+
+Les plans de Tingen et Backlund (`npm run generate:cities`) restent schématiques.
