@@ -84,7 +84,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     coords: [434, 2399],
     region: 'Empire de Feysac — capitale',
     description:
-      "Capitale de l'Empire de Feysac, au nord du Continent Nord. L'empire, au climat rude, s'étend des monts Amul à l'ouest jusqu'aux Plaines de la Nuit Éternelle au nord, et borde le golfe de Midseashire au sud.",
+      "Capitale de l'Empire de Feysac, au nord du Continent Nord. L'empire, au climat rude, s'étend des monts Antal à l'ouest jusqu'aux Plaines de la Nuit Éternelle au nord, et borde le golfe de Midseashire au sud.",
   },
   {
     id: 'feynapotter-city',
