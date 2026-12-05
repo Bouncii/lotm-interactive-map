@@ -18,7 +18,7 @@ export function LoreDrawer({ location, onClose, onOpenCity }: Props) {
   }, [onClose]);
 
   return (
-    <aside className={`drawer${location ? ' is-open' : ''}`} aria-hidden={!location} aria-label="Location dossier">
+    <aside className={`drawer${location ? ' is-open' : ''}`} aria-hidden={!location} aria-label="Location file">
       {location && <DrawerContent key={location.id} location={location} onClose={onClose} onOpenCity={onOpenCity} />}
     </aside>
   );
@@ -29,12 +29,12 @@ function DrawerContent({ location, onClose, onOpenCity }: Omit<Props, 'location'
 
   return (
     <div className="dossier">
-      <button type="button" className="dossier__close" onClick={onClose} aria-label="Close dossier">
+      <button type="button" className="dossier__close" onClick={onClose} aria-label="Close file">
         <X size={18} />
       </button>
 
       <header className="dossier__header">
-        <span className="dossier__stamp">Dossier: {location.name}</span>
+        <span className="dossier__stamp">File: {location.name}</span>
         <span className={`dossier__category cat-${location.category}`}>
           <category.icon size={14} /> {category.singular}
         </span>
