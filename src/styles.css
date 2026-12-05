@@ -414,6 +414,15 @@ button {
   right: var(--drawer-w);
 }
 
+/*
+ * Chaque marqueur et étiquette sur son propre calque GPU : pendant un zoom, Leaflet
+ * les déplace par transform, qui devient alors un simple déplacement de calque au lieu
+ * d'un re-dessin des textes et de leurs ombres à chaque image.
+ */
+.leaflet-marker-icon {
+  will-change: transform;
+}
+
 /* Marqueurs */
 .lotm-marker-wrapper {
   background: none;
@@ -450,7 +459,6 @@ button {
   border: 1px dashed var(--cat);
   opacity: 0;
   transition: opacity 0.3s ease;
-  animation: sigil-spin 12s linear infinite;
 }
 
 .lotm-marker__glyph {
@@ -473,6 +481,8 @@ button {
 
 .lotm-marker:hover .lotm-marker__ring::after,
 .lotm-marker.is-selected .lotm-marker__ring::after {
+  /* Animée seulement quand visible : 15 animations permanentes pèsent sur chaque image. */
+  animation: sigil-spin 12s linear infinite;
   opacity: 0.8;
 }
 
@@ -657,8 +667,7 @@ button {
   left: 16px;
   width: 250px;
   padding: 14px;
-  background: rgba(18, 23, 34, 0.92);
-  backdrop-filter: blur(6px);
+  background: rgba(18, 23, 34, 0.94);
   border: 1px solid var(--gold-dim);
   border-radius: var(--radius);
   box-shadow: var(--shadow), inset 0 0 0 4px rgba(11, 14, 20, 0.6), inset 0 0 0 5px rgba(197, 160, 89, 0.18);
