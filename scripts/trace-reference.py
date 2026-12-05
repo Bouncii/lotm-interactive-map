@@ -2,10 +2,10 @@
 Trace la géométrie du monde à partir de deux cartes de référence de fans :
 
   - la carte détaillée « Map of the Mysterious Planet World » (cartographe : 阿憾空城,
-    4950 × 2542 px) : fleuves, Terres Abandonnées des Dieux, Continent Ouest, banquise
+    4950 × 2542 px) : Terres Abandonnées des Dieux, Continent Ouest, banquise
     et îles hors des continents centraux ;
   - « 诡秘之主世界地图 2.1 » (auteur : 阙憾空梦, traduction : aptop6) : forme des
-    continents Nord et Sud, de leurs îles et de leurs pays.
+    continents Nord et Sud, de leurs îles, de leurs pays et de leurs fleuves.
 
 Usage (nécessite Python 3, numpy et Pillow) :
 
@@ -16,13 +16,12 @@ générateur SVG (scripts/generate-map.mjs) la lit.
 
 Principe :
   - masque terre/mer par couleur, ouverture et fermeture morphologiques, bouchage des trous ;
-  - recalage de la carte détaillée sur le monde : similitude pour les terres lointaines,
-    spline à plaques minces (villes communes + points extrêmes) pour les fleuves des
-    continents centraux, dont les proportions diffèrent d'une carte à l'autre ;
+  - recalage de la carte détaillée sur le monde : similitude sur les Terres Abandonnées ;
   - contours par marching squares sur un masque flouté, puis simplification
     Douglas-Peucker ;
   - pays de la carte 2 par classification de couleur (avec graines par pays) ;
-  - fleuves : traits bleus des terres de la carte détaillée, squelettisés en polylignes ;
+  - fleuves de la carte 2 : plus court chemin sur les pixels d'eau entre des points de
+    passage relevés à la main (RIVERS) ;
   - relief et points nommés : coordonnées saisies à la main (en tête de fichier).
 
 Le repère du monde (5000 × 2570) est celui d'une ancienne carte de référence à
