@@ -511,6 +511,10 @@ button {
   pointer-events: none;
 }
 
+.region-label.is-hidden {
+  visibility: hidden;
+}
+
 .region-label span {
   position: absolute;
   transform: translate(-50%, -50%);

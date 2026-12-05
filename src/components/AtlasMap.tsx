@@ -57,6 +57,7 @@ export function AtlasMap({
       <SvgTiles image={image} />
       <ZoomControl position="bottomright" />
       <LabelScaler />
+      <LabelDeclutter deps={[labels, filtered.length, selectedId]} />
       <FocusController focus={focus} image={image} />
       {import.meta.env.DEV && <CoordinatePicker image={image} />}
 
@@ -135,6 +136,57 @@ function LabelScaler() {
       map.off('zoomend', update);
     };
   }, [map]);
+  return null;
+}
+
+/** Ordre de priorité des étiquettes : les premières sont placées d'abord et gardées. */
+const LABEL_PRIORITY = ['continent', 'country', 'sea', 'mountain', 'district', 'parallel'];
+/** Marge autour de chaque étiquette, en pixels écran. */
+const LABEL_GAP = 4;
+
+/**
+ * Masque les étiquettes qui en chevauchent une plus importante, ou un marqueur de lieu.
+ * Les positions relatives ne changent qu'avec le zoom : on recalcule en fin de zoom
+ * (après la mise à jour de --label-scale) et quand les éléments affichés changent.
+ */
+function LabelDeclutter({ deps }: { deps: unknown[] }) {
+  const map = useMap();
+  useEffect(() => {
+    let frame = 0;
+    const run = () => {
+      cancelAnimationFrame(frame);
+      // Image suivante : la taille du texte (--label-scale) et les marqueurs sont alors à jour.
+      frame = requestAnimationFrame(() => {
+        const root = map.getContainer();
+        const placed: DOMRect[] = [];
+        root.querySelectorAll('.lotm-marker').forEach((m) => placed.push(m.getBoundingClientRect()));
+        const labels = [...root.querySelectorAll<HTMLElement>('.region-label')];
+        const rank = (el: HTMLElement) =>
+          LABEL_PRIORITY.findIndex((k) => el.classList.contains(`region-label--${k}`));
+        labels.sort((a, b) => rank(a) - rank(b)); // tri stable : l'ordre des données départage
+        for (const el of labels) {
+          const span = el.firstElementChild;
+          if (!span) continue;
+          const r = span.getBoundingClientRect();
+          const hit = placed.some(
+            (p) =>
+              r.left - LABEL_GAP < p.right &&
+              r.right + LABEL_GAP > p.left &&
+              r.top - LABEL_GAP < p.bottom &&
+              r.bottom + LABEL_GAP > p.top,
+          );
+          el.classList.toggle('is-hidden', hit);
+          if (!hit) placed.push(r);
+        }
+      });
+    };
+    run();
+    map.on('zoomend', run);
+    return () => {
+      cancelAnimationFrame(frame);
+      map.off('zoomend', run);
+    };
+  }, [map, ...deps]);
   return null;
 }
 
