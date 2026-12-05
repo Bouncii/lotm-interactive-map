@@ -17,7 +17,7 @@ export const REGION_LABELS: RegionLabel[] = [
   { id: 'lenburg', name: 'Lenburg', kind: 'country', coords: [772, 2470] },
   { id: 'central-highlands', name: 'Hauts Plateaux Centraux', kind: 'district', coords: [772, 2405] },
   { id: 'antal', name: 'Monts Antal', kind: 'mountain', coords: [425, 2215] },
-  { id: 'herancis', name: 'Monts Herancis', kind: 'mountain', coords: [690, 2470] },
+  { id: 'hornacis', name: 'Monts Hornacis', kind: 'mountain', coords: [690, 2470] },
   { id: 'amantha', name: "Chaîne d'Amantha", kind: 'mountain', coords: [575, 2620] },
   { id: 'vark', name: 'Mont Vark', kind: 'mountain', coords: [660, 2668] },
   { id: 'midseashire', name: 'Midseashire', kind: 'sea', coords: [580, 2480] },
@@ -39,6 +39,9 @@ export const REGION_LABELS: RegionLabel[] = [
   { id: 'beluga', name: 'Mer des Bélugas', kind: 'sea', coords: [880, 3300] },
   { id: 'gargas', name: 'Archipel de Gargas', kind: 'sea', coords: [745, 3230] },
   { id: 'aurak', name: "Archipel d'Aurak", kind: 'sea', coords: [960, 1925] },
+  { id: 'sonia-sea', name: 'Mer de Sonia', kind: 'sea', coords: [662, 3146] },
+  { id: 'berserk-sea', name: 'Mer de Berserk', kind: 'sea', coords: [1237, 2572] },
+  { id: 'rorsted', name: 'Archipel de Rorsted', kind: 'sea', coords: [950, 2950] },
   // Terres Abandonnées des Dieux
   { id: 'forsaken-land', name: 'Terres Abandonnées des Dieux', kind: 'continent', coords: [900, 4350] },
   { id: 'nation-gold', name: "Nation de l'Or", kind: 'country', coords: [640, 3960] },

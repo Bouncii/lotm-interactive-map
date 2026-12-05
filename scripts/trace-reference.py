@@ -40,7 +40,7 @@ WORLD_SCALE = 5
 # chaînes nommées de la carte 2. 'src' indique la carte des coordonnées.
 MOUNTAINS = [
     {'name': 'Monts Antal', 'kind': 'range', 'src': 2, 'pts': [(270, 480), (292, 458), (318, 437), (346, 414)]},
-    {'name': 'Monts Herancis', 'kind': 'range', 'src': 2,
+    {'name': 'Monts Hornacis', 'kind': 'range', 'src': 2,
      'pts': [(432, 655), (445, 670), (458, 686), (470, 702)]},
     {'name': "Chaîne d'Amantha", 'kind': 'range', 'src': 2, 'pts': [(552, 578), (575, 582), (600, 588), (630, 598)]},
     {'name': 'Mont Vark', 'kind': 'range', 'src': 2, 'pts': [(598, 625), (622, 626), (648, 628)]},
@@ -98,7 +98,7 @@ RIVERS = {
     'srenzo': [(372, 619), (365, 626), (350, 630), (347, 650), (340, 672), (331, 692)],
     'srenzo-ouest': [(334, 624), (350, 630)],
     'srenzo-est': [(382, 622), (365, 626)],
-    'herancis': [(455, 680), (440, 671), (420, 664), (402, 661), (390, 670), (375, 685), (355, 692), (335, 694)],
+    'hornacis': [(455, 680), (440, 671), (420, 664), (402, 661), (390, 670), (375, 685), (355, 692), (335, 694)],
     'ryan': [(330, 695), (322, 715), (310, 737), (298, 749), (285, 750), (278, 743), (274, 748),
              (277, 756), (275, 770), (262, 777), (254, 784)],
     # Royaume de Loen : la Khoy descend des monts Vark jusqu'à Tingen, puis la Tussock jusqu'à la mer

@@ -27,7 +27,7 @@
   --cat-city: var(--gold);
   --cat-landmark: #c9b48a;
   --cat-occult: #9b7fd1;
-  --cat-sea: #5f8fb8;
+  --cat-port: #5f8fb8;
   --cat-organization: var(--crimson-bright);
   --cat-event: #d9822b;
 
@@ -71,7 +71,7 @@ button {
 .cat-city { --cat: var(--cat-city); }
 .cat-landmark { --cat: var(--cat-landmark); }
 .cat-occult { --cat: var(--cat-occult); }
-.cat-sea { --cat: var(--cat-sea); }
+.cat-port { --cat: var(--cat-port); }
 .cat-organization { --cat: var(--cat-organization); }
 .cat-event { --cat: var(--cat-event); }
 

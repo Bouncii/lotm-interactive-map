@@ -29,7 +29,7 @@ export function SearchBar({ locations, onPick }: Props) {
       <input
         type="search"
         className="search__input"
-        placeholder="Ville, mer, île…"
+        placeholder="Ville, port, île…"
         value={query}
         role="combobox"
         aria-expanded={open && hits.length > 0}
