@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
     "preview": "vite preview",
-    "generate:map": "node scripts/generate-map.mjs"
+    "generate:map": "node scripts/generate-map.mjs",
+    "generate:cities": "node scripts/generate-city-maps.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
