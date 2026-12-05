@@ -12,6 +12,7 @@ import { LOTM_LOCATIONS } from './data/lotmLocations';
 import { REGION_LABELS } from './data/regions';
 import type { LocationCategory, LotmLocation, VolumeId } from './data/types';
 import { MAX_VOLUME } from './data/volumes';
+import { isFogActive, isUnderFog } from './lib/fog';
 import { useCityRoute } from './lib/useCityRoute';
 import { usePersistentState } from './lib/usePersistentState';
 
@@ -33,8 +34,18 @@ if (import.meta.env.DEV) {
 }
 
 export default function App() {
-  // Progression de lecture : mémorisée, mais reliée à rien pour l'instant.
+  // Progression de lecture : elle lève le brouillard anti-spoil (voir src/lib/fog.ts).
   const [volume, setVolume] = usePersistentState<VolumeId>('lotm.volume', 1, isVolume);
+  const fog = isFogActive(volume);
+  /** Lieux connus au tome choisi : ceux de la carte du monde sous le brouillard sont cachés. */
+  const knownLocations = useMemo(
+    () => (fog ? LOTM_LOCATIONS.filter((l) => l.cityId || !isUnderFog(l.coords)) : LOTM_LOCATIONS),
+    [fog],
+  );
+  const worldLabels = useMemo(
+    () => (fog ? REGION_LABELS.filter((r) => r.kind === 'parallel' || !isUnderFog(r.coords)) : REGION_LABELS),
+    [fog],
+  );
   const [activeCategories, setActiveCategories] = useState<Set<LocationCategory>>(
     () => new Set(CATEGORIES.map((c) => c.id)),
   );
@@ -54,11 +65,12 @@ export default function App() {
   }, [routeCityId, city, navigate]);
 
   const viewLocations = useMemo(
-    () => LOTM_LOCATIONS.filter((l) => (l.cityId ?? null) === (city?.plan.cityId ?? null)),
-    [city],
+    () => knownLocations.filter((l) => (l.cityId ?? null) === (city?.plan.cityId ?? null)),
+    [city, knownLocations],
   );
 
-  const selected = selectedId ? (locationById.get(selectedId) ?? null) : null;
+  const selectedLoc = selectedId ? locationById.get(selectedId) : undefined;
+  const selected = selectedLoc && knownLocations.includes(selectedLoc) ? selectedLoc : null;
 
   const toggleCategory = useCallback((c: LocationCategory) => {
     setActiveCategories((prev) => {
@@ -117,7 +129,7 @@ export default function App() {
           </div>
         </div>
         <VolumeSelector volume={volume} onChange={setVolume} />
-        <SearchBar locations={LOTM_LOCATIONS} onPick={focusLocation} />
+        <SearchBar locations={knownLocations} onPick={focusLocation} />
       </header>
 
       <main className="stage">
@@ -126,11 +138,12 @@ export default function App() {
           key={city?.plan.cityId ?? 'world'}
           image={city?.plan ?? WORLD_MAP}
           locations={viewLocations}
-          labels={city?.plan.labels ?? REGION_LABELS}
+          labels={city?.plan.labels ?? worldLabels}
           activeCategories={activeCategories}
           selectedId={selected?.id ?? null}
           citiesWithPlan={citiesWithPlan}
           focus={focus && focus.view === (city?.plan.cityId ?? null) ? focus.focus : null}
+          fog={fog}
           onSelect={handleSelect}
         />
         <div className="vignette" aria-hidden />

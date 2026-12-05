@@ -11,7 +11,12 @@ import { toMapPoint } from './coords';
  * une seule fois, à la résolution de son niveau de zoom, puis Leaflet ne fait que
  * l'agrandir ou la réduire pendant les animations.
  */
-export function createSvgTileLayer(image: MapImage, bounds: L.LatLngBoundsExpression) {
+export function createSvgTileLayer(
+  image: MapImage,
+  bounds: L.LatLngBoundsExpression,
+  /** Calque dessiné par-dessus, à la taille de l'image (ex. le brouillard anti-spoil). */
+  overlay: HTMLCanvasElement | null = null,
+) {
   const svg = new Image();
   svg.src = image.imageUrl;
   const ready = svg.decode();
@@ -60,6 +65,7 @@ export function createSvgTileLayer(image: MapImage, bounds: L.LatLngBoundsExpres
             const scale = canvas.width / (x1 - x0);
             ctx.setTransform(scale, 0, 0, scale, -x0 * scale, -y0 * scale);
             ctx.drawImage(svg, 0, 0, image.width, image.height);
+            if (overlay) ctx.drawImage(overlay, 0, 0, image.width, image.height);
           }
           done(undefined, canvas);
         }),

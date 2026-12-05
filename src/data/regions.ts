@@ -35,7 +35,7 @@ export const REGION_LABELS: RegionLabel[] = [
   { id: 'north-sea', name: 'North Sea', kind: 'sea', coords: [300, 3125] },
   { id: 'fog-sea', name: 'Fog Sea', kind: 'sea', coords: [1225, 1625] },
   { id: 'polar-sea', name: 'Polar Sea', kind: 'sea', coords: [2050, 2850] },
-  { id: 'ruins-sea', name: 'Sea of Ruins', kind: 'sea', coords: [1125, 3480] },
+  { id: 'ruins-sea', name: 'Sea of Ruins', kind: 'sea', coords: [1150, 3300] },
   { id: 'beluga', name: 'Sea of Beluga Whales', kind: 'sea', coords: [880, 3300] },
   { id: 'gargas', name: 'Gargas Archipelago', kind: 'sea', coords: [745, 3230] },
   { id: 'aurak', name: 'Aurak Archipelago', kind: 'sea', coords: [960, 1925] },
@@ -48,9 +48,9 @@ export const REGION_LABELS: RegionLabel[] = [
   { id: 'kingdom-silver', name: 'Kingdom of Silver', kind: 'country', coords: [721, 3996] },
   { id: 'west-continent', name: 'Western Continent', kind: 'continent', coords: [625, 375] },
   // Parallèles (les lignes sont dessinées dans la carte, voir scripts/generate-map.mjs)
-  { id: 'arctic-circle', name: 'Arctic Circle', kind: 'parallel', coords: [356, 470] },
-  { id: 'tropic-cancer', name: 'Tropic of Cancer', kind: 'parallel', coords: [942, 470] },
-  { id: 'equator', name: 'Equator', kind: 'parallel', coords: [1257, 470] },
-  { id: 'tropic-capricorn', name: 'Tropic of Capricorn', kind: 'parallel', coords: [1570, 470] },
-  { id: 'antarctic-circle', name: 'Antarctic Circle', kind: 'parallel', coords: [2162, 470] },
+  { id: 'arctic-circle', name: 'Arctic Circle', kind: 'parallel', coords: [356, 1560] },
+  { id: 'tropic-cancer', name: 'Tropic of Cancer', kind: 'parallel', coords: [942, 1560] },
+  { id: 'equator', name: 'Equator', kind: 'parallel', coords: [1257, 1560] },
+  { id: 'tropic-capricorn', name: 'Tropic of Capricorn', kind: 'parallel', coords: [1570, 1560] },
+  { id: 'antarctic-circle', name: 'Antarctic Circle', kind: 'parallel', coords: [2162, 1560] },
 ];

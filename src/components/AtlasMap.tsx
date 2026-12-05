@@ -6,6 +6,7 @@ import { categoryById } from '../data/categories';
 import type { LocationCategory, LotmLocation, MapImage, MapPoint, RegionLabel } from '../data/types';
 import { boundsOf, toLatLng, toMapPoint } from '../lib/coords';
 import { locationIcon, regionIcon } from '../lib/markerIcons';
+import { fogCanvas } from '../lib/fog';
 import { createSvgTileLayer } from '../lib/svgTileLayer';
 
 export interface FocusRequest {
@@ -25,6 +26,8 @@ interface Props {
   /** Villes disposant d'un plan (badge et clic d'entrée). */
   citiesWithPlan: Set<string>;
   focus: FocusRequest | null;
+  /** Brouillard anti-spoil sur la carte du monde. */
+  fog: boolean;
   onSelect: (location: LotmLocation) => void;
 }
 
@@ -36,6 +39,7 @@ export function AtlasMap({
   selectedId,
   citiesWithPlan,
   focus,
+  fog,
   onSelect,
 }: Props) {
   const bounds = boundsOf(image);
@@ -54,7 +58,7 @@ export function AtlasMap({
       wheelPxPerZoomLevel={120}
       zoomControl={false}
     >
-      <SvgTiles image={image} />
+      <SvgTiles image={image} fog={fog} />
       <ZoomControl position="bottomright" />
       <LabelScaler />
       <LabelDeclutter deps={[labels, filtered.length, selectedId]} />
@@ -93,10 +97,11 @@ export function AtlasMap({
 }
 
 /** Fond de carte : le SVG découpé en tuiles raster (voir svgTileLayer.ts). */
-function SvgTiles({ image }: { image: MapImage }) {
+function SvgTiles({ image, fog }: { image: MapImage; fog: boolean }) {
   const map = useMap();
   useEffect(() => {
-    const layer = createSvgTileLayer(image, boundsOf(image)).addTo(map);
+    const overlay = fog && image === WORLD_MAP ? fogCanvas(image) : null;
+    const layer = createSvgTileLayer(image, boundsOf(image), overlay).addTo(map);
     const credits = image === WORLD_MAP ? WORLD_ATTRIBUTION : null;
     map.attributionControl?.setPrefix(false);
     if (credits) map.attributionControl?.addAttribution(credits);
@@ -104,7 +109,7 @@ function SvgTiles({ image }: { image: MapImage }) {
       layer.remove();
       if (credits) map.attributionControl?.removeAttribution(credits);
     };
-  }, [image, map]);
+  }, [image, map, fog]);
   return null;
 }
 
