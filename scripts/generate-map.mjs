@@ -136,7 +136,8 @@ const lands = geo.land.map((l) => ({ ...l, d: ringsPath(l.rings) }));
 const land = (kind) => lands.filter((l) => l.kind === kind);
 const allLand = lands.map((l) => l.d).join('');
 const countries = geo.countries.map((c) => ({ ...c, d: ringsPath(c.rings) }));
-const rivers = ringsPath(geo.rivers);
+// Fleuves : polylignes (ligne centrale des cours d'eau de la carte détaillée).
+const rivers = geo.rivers.map((line) => `M${line.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join('L')}`).join('');
 const ice = ringsPath(geo.ice);
 const highlands = (geo.terrain ?? []).map((t) => ringsPath(t.rings)).join('');
 
@@ -203,7 +204,8 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     .shelf { fill: none; stroke: #c5a059; stroke-linejoin: round; }
     .coast { fill: none; stroke: #c5a059; stroke-width: 2.4; stroke-linejoin: round; }
     .border { fill: none; stroke: #8a1c1c; stroke-width: 2.2; stroke-dasharray: 9 6; stroke-opacity: 0.85; stroke-linejoin: round; }
-    .river { fill: #4f6f8f; fill-opacity: 0.9; }
+    .river { fill: none; stroke: #5b84ad; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .river-bank { fill: none; stroke: #1b2a3a; stroke-opacity: 0.5; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
     .mist-forsaken { opacity: 0.7; }
     .mist-west { opacity: 1; }
     .peak { fill: #5a4d38; stroke: #e2d5b5; stroke-opacity: 0.55; stroke-width: 1.3; stroke-linejoin: round; }
@@ -234,7 +236,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   ${mistBanks('west', 72)}
 
   <!-- Rivières, frontières, côtes -->
-  <path d="${rivers}" class="river" />
+  <g clip-path="url(#landClip)"><path d="${rivers}" class="river-bank" /><path d="${rivers}" class="river" /></g>
   ${countries.map((c) => `<path d="${c.d}" class="border" clip-path="url(#landClip)" />`).join('\n  ')}
   <path d="${allLand}" class="coast" />
 

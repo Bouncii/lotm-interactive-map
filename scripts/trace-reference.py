@@ -1,29 +1,32 @@
 """
 Trace la géométrie du monde à partir de deux cartes de référence de fans :
 
-  1. « Map of the Lord of Mysteries World » (cartographe : 阿憾空城, nettoyage et
-     mise en page : SooVouna). Vue du monde entier, avec le relief.
-  2. « 诡秘之主世界地图 2.1 » (auteur : 阙憾空梦, traduction : aptop6). Continents
-     Nord et Sud, pays, rivières, archipels.
+  - la carte détaillée « Map of the Mysterious Planet World » (cartographe : 阿憾空城,
+    4950 × 2542 px) : fleuves, Terres Abandonnées des Dieux, Continent Ouest, banquise
+    et îles hors des continents centraux ;
+  - « 诡秘之主世界地图 2.1 » (auteur : 阙憾空梦, traduction : aptop6) : forme des
+    continents Nord et Sud, de leurs îles et de leurs pays.
 
 Usage (nécessite Python 3, numpy et Pillow) :
 
-  python scripts/trace-reference.py <World_Map.webp> <Map_of_World_2.1.webp> scripts/data/world-geometry.json
+  python -I scripts/trace-reference.py <map.png> <Map_of_World_2.1_translated.webp> scripts/data/world-geometry.json
 
 Les images ne sont pas versionnées. Seule la géométrie extraite l'est, et le
 générateur SVG (scripts/generate-map.mjs) la lit.
 
 Principe :
   - masque terre/mer par couleur, ouverture et fermeture morphologiques, bouchage des trous ;
-  - recalage affine de la carte 2 sur la carte 1, calculé à partir des boîtes
-    englobantes des continents Nord et Sud ;
+  - recalage de la carte détaillée sur le monde : similitude pour les terres lointaines,
+    spline à plaques minces (villes communes + points extrêmes) pour les fleuves des
+    continents centraux, dont les proportions diffèrent d'une carte à l'autre ;
   - contours par marching squares sur un masque flouté, puis simplification
     Douglas-Peucker ;
   - pays de la carte 2 par classification de couleur (avec graines par pays) ;
-  - rivières : traits bleus à l'intérieur des terres de la carte 2 ;
-  - relief : zones claires ou enneigées des terres de la carte 1.
+  - fleuves : traits bleus des terres de la carte détaillée, squelettisés en polylignes ;
+  - relief et points nommés : coordonnées saisies à la main (en tête de fichier).
 
-Le monde final est la carte 1 à l'échelle WORLD_SCALE.
+Le repère du monde (5000 × 2570) est celui d'une ancienne carte de référence à
+l'échelle WORLD_SCALE ; les coordonnées « src 1 » ci-dessous s'y rapportent.
 """
 import json
 import sys
@@ -78,6 +81,24 @@ ANCHORS = {
         'silver-city': (783, 151), 'l-nation-gold': (790, 128), 'l-kingdom-silver': (828, 147),
         'l-forsaken': (870, 178), 'l-west': (75, 125), 'l-ruins-sea': (700, 220), 'l-polar-sea': (550, 410),
         'primitive-island': (282, 148),
+    },
+}
+
+
+# Villes repérées sur la carte détaillée (pixels pleine résolution), mêmes noms que ANCHORS[2].
+# Elles servent de points de contrôle pour déformer les fleuves de la carte détaillée sur les
+# continents de la carte 2, qui n'ont pas les mêmes proportions. Bayman est écarté : les deux
+# cartes ne le placent pas au même endroit par rapport à Trier.
+DETAIL_ANCHORS = {
+    'north': {
+        'trier': (2157, 697), 'elena': (2156, 768), 'feynapotter-city': (2325, 828), 'seville': (2373, 902),
+        'conant': (2505, 849), 'constant': (2562, 652), 'tingen': (2653, 675), 'stoen': (2702, 657),
+        'enmat': (2737, 683), 'backlund': (2683, 741), 'pritz': (2695, 758), 'holy-cathedral': (2659, 613),
+        'st-millom': (2450, 503), 'indaw': (2489, 518), 'rolls': (2760, 562), 'eskelson': (2478, 951),
+    },
+    'south': {
+        'behrens': (2715, 1237), 'kolain': (2906, 1227), 'ttniks': (2943, 1251), 'cookawa': (2668, 1290),
+        'caesar': (2772, 1298), 'alethe': (3066, 1281),
     },
 }
 
@@ -239,6 +260,149 @@ def ring_area(r):
     return abs(sum(r[k][0] * r[k - 1][1] - r[k - 1][0] * r[k][1] for k in range(len(r)))) / 2
 
 
+# ───────────────────────────── squelette et polylignes ─────────────────────────────
+def thin(mask):
+    """Squelette d'un masque (Zhang-Suen), vectorisé."""
+    img = np.pad(mask, 1).astype(np.uint8)
+    while True:
+        changed = False
+        for step in (0, 1):
+            p = img
+            n = [np.roll(np.roll(p, dy, 0), dx, 1) for dy, dx in
+                 ((1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1), (0, 1), (1, 1))]
+            # voisins P2..P9 dans l'ordre horaire à partir du nord
+            P2, P3, P4, P5, P6, P7, P8, P9 = n
+            B = sum(n)
+            seq = [P2, P3, P4, P5, P6, P7, P8, P9, P2]
+            A = sum(((seq[k] == 0) & (seq[k + 1] == 1)).astype(np.uint8) for k in range(8))
+            if step == 0:
+                c = (P2 * P4 * P6 == 0) & (P4 * P6 * P8 == 0)
+            else:
+                c = (P2 * P4 * P8 == 0) & (P2 * P6 * P8 == 0)
+            rm = (p == 1) & (B >= 2) & (B <= 6) & (A == 1) & c
+            if rm.any():
+                img = img.copy()
+                img[rm] = 0
+                changed = True
+        if not changed:
+            return img[1:-1, 1:-1].astype(bool)
+
+
+def trace_lines(skel):
+    """Découpe un squelette en polylignes (liste de [(x, y), ...]) entre extrémités et embranchements."""
+    ys, xs = np.nonzero(skel)
+    pix = set(zip(xs.tolist(), ys.tolist()))
+    nb = {}
+    for x, y in pix:
+        # Connexité mixte : une liaison diagonale n'existe que si aucun voisin direct ne relie déjà
+        # les deux pixels ; sinon chaque marche d'escalier compterait comme un embranchement.
+        ortho = [(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (x + dx, y + dy) in pix]
+        diag = [(x + dx, y + dy) for dx, dy in ((1, 1), (1, -1), (-1, 1), (-1, -1))
+                if (x + dx, y + dy) in pix and (x + dx, y) not in pix and (x, y + dy) not in pix]
+        nb[(x, y)] = ortho + diag
+    nodes = {q for q, n in nb.items() if len(n) != 2}
+    seen_edges = set()
+    lines = []
+
+    def walk(start, first):
+        line = [start, first]
+        prev, cur = start, first
+        seen_edges.add((start, first))
+        seen_edges.add((first, start))
+        while cur not in nodes:
+            nxt = [n for n in nb[cur] if n != prev and (cur, n) not in seen_edges]
+            if not nxt:
+                break
+            prev, cur = cur, nxt[0]
+            seen_edges.add((prev, cur))
+            seen_edges.add((cur, prev))
+            line.append(cur)
+            if cur == start:
+                break
+        return line
+
+    for q in nodes:
+        for n in nb[q]:
+            if (q, n) not in seen_edges:
+                lines.append(walk(q, n))
+    # boucles sans nœud
+    for q in pix:
+        for n in nb[q]:
+            if (q, n) not in seen_edges:
+                lines.append(walk(q, n))
+    return lines
+
+
+def simplify_line(p, tol):
+    if len(p) < 3:
+        return p
+    (x1, y1), (x2, y2) = p[0], p[-1]
+    dx, dy = x2 - x1, y2 - y1
+    n = (dx * dx + dy * dy) ** 0.5 or 1e-9
+    dmax, idx = 0, 0
+    for k in range(1, len(p) - 1):
+        d = abs(dy * p[k][0] - dx * p[k][1] + x2 * y1 - y2 * x1) / n
+        if d > dmax:
+            dmax, idx = d, k
+    if dmax > tol:
+        return simplify_line(p[: idx + 1], tol)[:-1] + simplify_line(p[idx:], tol)
+    return [p[0], p[-1]]
+
+
+def line_length(p):
+    return sum(((p[k][0] - p[k - 1][0]) ** 2 + (p[k][1] - p[k - 1][1]) ** 2) ** 0.5 for k in range(1, len(p)))
+
+
+def tps_fit(src, dst, smooth=2e4):
+    """Spline à plaques minces src → dst (tableaux n×2). Retourne une fonction (x, y) → (x', y')."""
+    src, dst = np.asarray(src, float), np.asarray(dst, float)
+    n = len(src)
+
+    def U(r2):
+        with np.errstate(divide='ignore', invalid='ignore'):
+            return np.where(r2 > 0, r2 * np.log(r2) / 2, 0.0)
+
+    K = U(((src[:, None, :] - src[None, :, :]) ** 2).sum(-1)) + smooth * np.eye(n)
+    P = np.hstack([np.ones((n, 1)), src])
+    L = np.zeros((n + 3, n + 3))
+    L[:n, :n], L[:n, n:], L[n:, :n] = K, P, P.T
+    coef = np.linalg.solve(L, np.vstack([dst, np.zeros((3, 2))]))
+    w, a = coef[:n], coef[n:]
+
+    def f(x, y):
+        u = U((x - src[:, 0]) ** 2 + (y - src[:, 1]) ** 2)
+        return tuple(a[0] + a[1] * x + a[2] * y + u @ w)
+
+    return f
+
+
+def extremes(mask, k=1):
+    """Points extrêmes (ouest, est, nord, sud) d'un masque, en pixels × k."""
+    ys, xs = np.nonzero(mask)
+    pts = []
+    for sel in (xs == xs.min(), xs == xs.max(), ys == ys.min(), ys == ys.max()):
+        pts.append((xs[sel].mean() * k, ys[sel].mean() * k))
+    return pts
+
+
+def fit_box(src, dst):
+    """Transformation alignant exactement une boîte sur une autre : (sx, sy, tx, ty)."""
+    sx = (dst[2] - dst[0]) / (src[2] - src[0])
+    sy = (dst[3] - dst[1]) / (src[3] - src[1])
+    return sx, sy, dst[0] - src[0] * sx, dst[1] - src[1] * sy
+
+
+def fit_similarity(pairs):
+    """Échelle uniforme + translation aux moindres carrés, à partir de paires de boîtes (src, dst)."""
+    rows, rhs = [], []
+    for src, dst in pairs:
+        for k in range(4):
+            rows.append([src[k], 1, 0] if k % 2 == 0 else [src[k], 0, 1])
+            rhs.append(dst[k])
+    (scale, tx, ty), *_ = np.linalg.lstsq(np.array(rows, float), np.array(rhs, float), rcond=None)
+    return scale, tx, ty
+
+
 # ───────────────────────────── masques ─────────────────────────────
 def channels(a):
     r, g, b = (a[..., i].astype(int) for i in range(3))
@@ -254,9 +418,22 @@ def map2_land(a):
     return (sea_d > 45) & ~neutral & ~bluish
 
 
-def map1_land(a):
+def detail_masks(a):
+    """Carte détaillée : terres colorées (hors textes, étoiles, lignes), zones blanches, fleuves."""
     r, g, b, mx, mn, lum = channels(a)
-    return ((r + g) / 2 > b + 8) & ~((mx - mn < 30) & (lum > 170))
+    bluish = (b > r + 20) & (b >= g)                      # mer, textes de mer, fleuves
+    white = (lum > 205) & (mx - mn < 40)                   # banquise, Continent Ouest, neige
+    dark = (lum < 80) & (mx - mn < 20)                     # textes noirs, cadre (gris neutres seulement)
+    red = (r > g + 70) & (r > 140)                          # étoiles, points de villes
+    yellow = (r > 190) & (g > 175) & (b < 120)              # noms de villes en jaune
+    colored = ~bluish & ~white & ~dark & ~red & ~yellow
+    # Fleuves : nettement plus bleus que rouges et verts. Sur les terres (verts, bruns), même un pixel
+    # de bord mélangé ressort ; à ne chercher que sur les terres, car la mer passe aussi ce test.
+    sea = (np.abs(r - 65) < 14) & (np.abs(g - 87) < 14) & (np.abs(b - 118) < 16)
+    # Loin de la mer : les pixels de côte (mélange terre/mer) passeraient aussi le test. La mer est
+    # d'abord ouverte (érosion puis dilatation) pour ne pas garder les bords fins des fleuves eux-mêmes.
+    river = (b - (r + g) / 2 > 18) & (lum < 170) & ~dilate(dilate(erode(sea, 2), 2), 3)
+    return colored, white, river
 
 
 def clean(land, op=1, cl=2):
@@ -266,53 +443,112 @@ def clean(land, op=1, cl=2):
 
 
 # ───────────────────────────── programme ─────────────────────────────
-def main(m1_path, m2_path, out_path):
-    a1 = np.asarray(Image.open(m1_path).convert('RGB'))
-    a2 = np.asarray(Image.open(m2_path).convert('RGB'))
-    H1, W1 = a1.shape[:2]
+# Recalage de la carte 2 dans le repère du monde (= ancienne carte 1 × WORLD_SCALE), conservé
+# tel quel pour que les coordonnées des lieux (src/data) ne bougent pas.
+MAP2_TO_MAP1 = (0.2610765579003611, 368.11990264939203, -34.61372288439998)
+WORLD_W, WORLD_H = 1000 * WORLD_SCALE, 514 * WORLD_SCALE
+# Carte détaillée : cadre intérieur, et lignes séparant la banquise du reste (pixels pleine résolution).
+DETAIL_FRAME = (70, 70, 4880, 2472)
+DETAIL_ICE_ROWS = (265, 2190)
+DETAIL_HALF = 2  # les terres sont analysées à demi-résolution
+DETAIL_CARTOUCHE = (3700, 1760, 4850, 2180)
+# Les Terres Abandonnées dans le repère du monde (tracé initial). La carte détaillée est une version
+# haute résolution de cette carte : elle y est recalée par une similitude sur cette boîte.
+FORSAKEN_WORLD_BBOX = (3558, 284, 4872, 1464)
 
-    land1 = clean(map1_land(a1))
+
+def main(md_path, m2_path, out_path):
+    imd = Image.open(md_path).convert('RGB')
+    ad_full = np.asarray(imd)
+    ad = np.asarray(imd.reduce(DETAIL_HALF))
+    a2 = np.asarray(Image.open(m2_path).convert('RGB'))
+    h2, w2_ = a2.shape[:2]
+
+    # --- Carte 2 ---
     land2 = clean(map2_land(a2))
-    lab1, comps1 = label(land1)
     lab2, comps2 = label(land2)
 
     def comp_at(lab, comps, x, y):
         i = lab[y, x]
         return next(c for c in comps if c['id'] == i)
 
-    # Recalage carte 2 → carte 1 à partir des boîtes des deux continents.
     n2, s2 = comp_at(lab2, comps2, 500, 700), comp_at(lab2, comps2, 750, 1350)
-    n1, s1 = comp_at(lab1, comps1, 450, 150), comp_at(lab1, comps1, 560, 300)
+    sx, tx, ty = MAP2_TO_MAP1
+    sy = sx
 
-    # Échelle uniforme (préserve les formes de la carte 2) + translations, aux moindres carrés.
-    rows, rhs = [], []
-    for c2, c1 in ((n2, n1), (s2, s1)):
-        for k in range(4):
-            v2, v1 = c2['bbox'][k], c1['bbox'][k]
-            rows.append([v2, 1, 0] if k % 2 == 0 else [v2, 0, 1])
-            rhs.append(v1)
-    (scale, tx, ty), *_ = np.linalg.lstsq(np.array(rows, float), np.array(rhs, float), rcond=None)
-    sx = sy = scale
-    print(f'recalage carte2 vers carte1 : *{sx:.4f}, +({tx:.1f}, {ty:.1f})', file=sys.stderr)
-
-    def w1(p):  # carte 1 → monde
+    def w1(p):  # ancienne carte 1 → monde (points nommés et reliefs placés à la main)
         return (round(p[0] * WORLD_SCALE, 1), round(p[1] * WORLD_SCALE, 1))
 
     def w2(p):  # carte 2 → monde
         return w1((p[0] * sx + tx, p[1] * sy + ty))
 
-    # Zone couverte par la carte 2, en coordonnées carte 1.
-    h2, w2_ = a2.shape[:2]
-    cover = (tx, ty, w2_ * sx + tx, h2 * sy + ty)
+    def box_w2(bb):
+        (x0, y0), (x1, y1) = w2(bb[:2]), w2(bb[2:])
+        return (x0, y0, x1, y1)
+
+    # Zone couverte par la carte 2, dans le repère du monde.
+    cover = box_w2((0, 0, w2_, h2))
 
     def in_cover(c):
         return cover[0] <= c[0] <= cover[2] and cover[1] <= c[1] <= cover[3]
 
+    # --- Carte détaillée : masques à demi-résolution ---
+    colored, white, _ = detail_masks(ad)
+    fx0, fy0, fx1, fy1 = (v // DETAIL_HALF for v in DETAIL_FRAME)
+    inside = np.zeros(colored.shape, bool)
+    inside[fy0:fy1, fx0:fx1] = True
+    landd = clean(colored & inside, op=1, cl=1)
+    # Pictogrammes rouges (triangle de l'Île Primitive, points de villes) : terre s'ils sont
+    # surtout entourés de terre. Ceux posés en pleine mer (étoile de l'entrée de l'Abysse)
+    # restent exclus, pour ne pas inventer d'îles.
+    r_, g_, _, _, _, _ = channels(ad)
+    labr, compsr = label((r_ > g_ + 70) & (r_ > 140) & inside)
+    for c in compsr:
+        x0_, y0_, x1_, y1_ = c['bbox']
+        x0_, y0_ = max(x0_ - 3, 0), max(y0_ - 3, 0)
+        sub = labr[y0_ : y1_ + 4, x0_ : x1_ + 4] == c['id']
+        ring = dilate(sub, 2) & ~sub
+        if landd[y0_ : y1_ + 4, x0_ : x1_ + 4][ring].mean() >= 0.5:
+            landd[y0_ : y1_ + 4, x0_ : x1_ + 4] |= sub
+    labd, compsd = label(landd)
+
+    def detail_comp(x, y):  # coordonnées pleine résolution
+        return comp_at(labd, compsd, x // DETAIL_HALF, y // DETAIL_HALF)
+
+    nd, sd, fd = detail_comp(2210, 480), detail_comp(2786, 1537), detail_comp(4131, 961)
+
+    def full_bbox(c):
+        return tuple(v * DETAIL_HALF for v in c['bbox'])
+
+    # Recalage carte détaillée → monde :
+    #  - 'outer' (Terres Abandonnées, îles du large, banquise) : similitude sur les Terres Abandonnées ;
+    #  - 'north' / 'south' (fleuves) : boîte du continent alignée sur celle de la carte 2, car les deux
+    #    cartes ne dessinent pas les continents aux mêmes proportions.
+    sc, a_, b_ = fit_similarity([(full_bbox(fd), FORSAKEN_WORLD_BBOX)])
+    fits = {
+        'outer': (sc, sc, a_, b_),
+        'north': fit_box(full_bbox(nd), box_w2(n2['bbox'])),
+        'south': fit_box(full_bbox(sd), box_w2(s2['bbox'])),
+    }
+    for k, (fx, fy, a_, b_) in fits.items():
+        print(f'recalage carte detaillee ({k}) : x*{fx:.4f} y*{fy:.4f} +({a_:.1f}, {b_:.1f})', file=sys.stderr)
+
+    # Déformation des fleuves : villes communes + points extrêmes de chaque continent.
+    warps = {}
+    for name, cd, c2 in (('north', nd, n2), ('south', sd, s2)):
+        pairs = [(xy, ANCHORS[2][k]) for k, xy in DETAIL_ANCHORS[name].items()]
+        pairs += list(zip(extremes(labd == cd['id'], DETAIL_HALF), extremes(lab2 == c2['id'])))
+        warps[name] = tps_fit([p for p, _ in pairs], [q for _, q in pairs])
+
+    def wd(p, fit='outer', k=1):  # carte détaillée (pixels à l'échelle 1/k) → monde
+        fx, fy, a_, b_ = fits[fit]
+        return (round(p[0] * k * fx + a_, 1), round(p[1] * k * fy + b_, 1))
+
     out = {
-        'width': W1 * WORLD_SCALE,
-        'height': H1 * WORLD_SCALE,
+        'width': WORLD_W,
+        'height': WORLD_H,
         'credits': [
-            'Map of the Lord of Mysteries World — cartographe 阿憾空城, mise en page SooVouna',
+            'Map of the Mysterious Planet World — cartographe 阿憾空城',
             '诡秘之主世界地图 2.1 — 阙憾空梦, traduction aptop6',
         ],
         'land': [],
@@ -321,7 +557,8 @@ def main(m1_path, m2_path, out_path):
         'relief': [],
         'anchors': {},
         'ice': [],
-        'transform': {'sx': sx, 'tx': tx, 'sy': sy, 'ty': ty, 'scale': WORLD_SCALE},
+        'transform': {'map2': {'s': sx, 'tx': tx, 'ty': ty, 'scale': WORLD_SCALE},
+                      'detail': {k: list(v) for k, v in fits.items()}},
     }
 
     def emit_rings(mask, conv, tol, min_area, sigma=1.0):
@@ -332,12 +569,17 @@ def main(m1_path, m2_path, out_path):
                 rings.append([conv(p) for p in s])
         return rings
 
-    # --- Terres de la carte 2 (continents Nord, Sud, îles de Sonia et Berserk) ---
+    half = lambda p: wd(p, 'outer', DETAIL_HALF)
+
+    # --- Terres de la carte 2 : continents Nord et Sud, îles de leurs mers ---
     cartouche2 = (0, 1380, 380, h2)
+    compass2 = (960, 30, 1160, 220)
     keep2 = np.zeros_like(land2)
     for c in comps2:
         x0, y0, x1, y1 = c['bbox']
         if x1 <= cartouche2[2] and y0 >= cartouche2[1]:
+            continue
+        if x0 >= compass2[0] and x1 <= compass2[2] and y0 >= compass2[1] and y1 <= compass2[3]:
             continue
         if c['area'] < 6:
             continue
@@ -347,50 +589,43 @@ def main(m1_path, m2_path, out_path):
     islands2 = keep2 & (lab2 != n2['id']) & (lab2 != s2['id'])
     out['land'].append({'kind': 'island', 'rings': emit_rings(islands2, w2, 0.6, 2, sigma=0.8)})
 
-    # --- Terres de la carte 1 hors zone couverte (Terres Abandonnées, Continent Ouest, îles) ---
-    cartouche1 = (740, 365, W1, H1)
-    west = np.zeros_like(land1)
-    forsaken = np.zeros_like(land1)
-    other = np.zeros_like(land1)
-    r1, g1, b1, _, _, lum1 = channels(a1)
-    dark1 = blur((lum1 < 62).astype(float), 1.5) > 0.5   # Continent Ouest (zone inexplorée, sombre)
-    for c in comps1:
-        x0, y0, x1, y1 = c['bbox']
-        if in_cover(c['c']) or c['area'] < 12:
+    # --- Carte détaillée hors zone couverte : Terres Abandonnées des Dieux et îles ---
+    out['land'].append({'kind': 'forsaken', 'rings': emit_rings(labd == fd['id'], half, 0.6, 4)})
+    # Zones blanches : Continent Ouest (inexploré, aux deux bords de la carte) et banquise.
+    iy0, iy1 = (v // DETAIL_HALF for v in DETAIL_ICE_ROWS)
+    rows = np.arange(white.shape[0])[:, None]
+    cols = np.arange(white.shape[1])[None, :]
+    wmask = white & inside
+    west = wmask & (rows > iy0) & (rows < iy1) & ((cols < 2500 // DETAIL_HALF) | (cols > 4600 // DETAIL_HALF))
+    k0, k1, k2, k3 = (v // DETAIL_HALF for v in DETAIL_CARTOUCHE)
+    west[k1:k3, k0:k2] = False  # le parchemin du cartouche est clair, lui aussi
+    west = clean(west, op=2, cl=2)
+    labw, compsw = label(west)
+    west = np.isin(labw, [c['id'] for c in compsw if c['area'] > 2000])
+    west = fill_holes(west)  # le texte « (Unknown Area) » posé dessus n'est pas une île
+    others = np.zeros_like(landd)
+    for c in compsd:
+        if c['id'] in (nd['id'], sd['id'], fd['id']) or c['area'] < 8:
             continue
-        if x0 >= cartouche1[0] and y0 >= cartouche1[1]:
+        cx0, cy0, cx1, cy1 = full_bbox(c)
+        k0, k1, k2, k3 = DETAIL_CARTOUCHE
+        if cx0 >= k0 and cy0 >= k1 and cx1 <= k2 and cy1 <= k3:
             continue
-        if y1 < 50 or y0 > 460:  # bandes de banquise
+        if in_cover(half(c['c'])):
             continue
-        m = lab1 == c['id']
-        # Étiquettes de texte (jaunes ou rouges) prises pour des îles
-        if lum1[m].mean() > 150 or (r1[m] - g1[m]).mean() > 50:
+        if west[labd == c['id']].mean() > 0.5:
             continue
-        if c['area'] > 5000:
-            west |= m & dark1
-            forsaken |= m & ~dark1
-        elif x0 <= 20:
-            west |= m
-        else:
-            other |= m
-    west = fill_holes(erode(dilate(west, 1), 1))
-    forsaken = fill_holes(dilate(erode(forsaken, 1), 1))
-    out['land'].append({'kind': 'forsaken', 'rings': emit_rings(forsaken, w1, 0.5, 2)})
-    out['land'].append({'kind': 'west', 'rings': emit_rings(west, w1, 0.5, 2)})
-    out['land'].append({'kind': 'island', 'rings': emit_rings(other, w1, 0.4, 1, sigma=0.7)})
+        others |= labd == c['id']
+    # Les pictogrammes posés sur une île (triangle rouge de l'Île Primitive…) y laissent un trou.
+    others = fill_holes(others)
+    out['land'].append({'kind': 'island', 'rings': emit_rings(others, half, 0.5, 2, sigma=0.8)})
 
-    # --- Banquise (carte 1) ---
-    r, g, b, mx, mn, lum = channels(a1)
-    ice = (lum > 190) & (mx - mn < 40)
-    ice[60:455, :] = False
-    ice[:, :15] = False
-    ice[:, W1 - 15 :] = False
-    ice[:9, :] = False
-    ice[H1 - 9 :, :] = False
-    ice = erode(dilate(ice, 2), 2)
-    out['ice'] = emit_rings(ice, w1, 0.6, 20)
+    out['land'].append({'kind': 'west', 'rings': emit_rings(west, half, 0.6, 4)})
+    ice = wmask & ((rows <= iy0) | (rows >= iy1))
+    ice = clean(ice, op=1, cl=2)
+    out['ice'] = emit_rings(ice, half, 0.6, 20)
 
-    # Grille de la carte 2 (lignes régulières plus sombres) et traits sombres (rivières).
+    # --- Pays (carte 2, continent Nord) par classification de couleur ---
     r, g, b, mx, mn, lum = channels(a2)
     sea2 = ~land2
     dark_sea = (sea2 & (lum < 55)).astype(float)
@@ -402,8 +637,6 @@ def main(m1_path, m2_path, out_path):
     for rr in grows:
         grid2[max(0, rr - 2) : rr + 3, :] = True
     dark_lines2 = dilate((lum < blur(lum.astype(float), 4) - 28), 1)
-
-    # --- Pays (carte 2, continent Nord) par classification de couleur ---
     seeds = {
         'feysac': [(500, 420), (540, 350), (450, 520), (640, 540), (420, 380), (600, 560)],
         'intis': [(255, 660), (230, 600), (300, 720), (380, 640), (200, 720)],
@@ -483,23 +716,40 @@ def main(m1_path, m2_path, out_path):
                 big |= lab_k == c['id']
         out['countries'].append({'id': name, 'rings': emit_rings(big, w2, 0.8, 30, sigma=1.2)})
 
-    # --- Rivières (carte 2) : traits sombres bleutés à l'intérieur des terres ---
-    raw = map2_land(a2)
-    grid = grid2
-    inner = erode(north | (lab2 == s2['id']), 3)
-    # Trait plus sombre que le terrain alentour, ni noir (texte) ni sur la grille.
-    local = blur(np.where(raw, lum, np.nan_to_num(lum)).astype(float), 4)
-    black_text = (mx - mn < 30) & (lum < 45)
-    river = inner & ~grid & ~black_text & (lum < local - 28) & (b >= r - 5)
-    river |= inner & ~raw & ~grid & (b >= r + 10) & (g >= r + 5) & (lum > 25) & (lum < 120)
-    lab_r, comps_r = label(dilate(river, 1))
-    rv = np.zeros_like(river)
-    for c in comps_r:
-        x0, y0, x1, y1 = c['bbox']
-        ext = max(x1 - x0, y1 - y0)
-        if ext >= 18 and c['area'] / ext < 7:  # long et fin : rivière, pas chenal ni lettre
-            rv |= lab_r == c['id']
-    out['rivers'] = emit_rings(rv, w2, 0.5, 2, sigma=0.6)
+    # --- Fleuves (carte détaillée, pleine résolution) : traits bleus réduits à leur ligne centrale ---
+    _, _, river = detail_masks(ad_full)
+    # Terres refermées largement : un fleuve qui se jette dans la mer ouvre un chenal dans le masque.
+    on_land = fill_holes(erode(dilate(landd, 3), 3))
+    on_land = np.repeat(np.repeat(on_land, DETAIL_HALF, 0), DETAIL_HALF, 1)
+    river &= on_land[: river.shape[0], : river.shape[1]]
+    river = dilate(river, 3)  # referme les coupures (bords adoucis, textes posés sur le fleuve)
+    skel = thin(river)
+    which = {nd['id']: 'north', sd['id']: 'south'}
+    # Extrémités proches de la mer = embouchures, raccourcies par le filtrage des côtes : on les
+    # prolonge dans leur direction, le générateur découpe ensuite les fleuves au trait de côte.
+    near_sea = dilate(~landd, 10 // DETAIL_HALF)
+
+    def extend(pts, at_end):
+        a, b = (pts[-1], pts[-4 if len(pts) > 3 else 0]) if at_end else (pts[0], pts[min(3, len(pts) - 1)])
+        dx, dy = a[0] - b[0], a[1] - b[1]
+        n = (dx * dx + dy * dy) ** 0.5
+        if n == 0 or not near_sea[int(a[1]) // DETAIL_HALF, int(a[0]) // DETAIL_HALF]:
+            return pts
+        tip = (a[0] + dx / n * 30, a[1] + dy / n * 30)
+        return pts + [tip] if at_end else [tip] + pts
+
+    lines = []
+    for line in trace_lines(skel):
+        if line_length(line) < 30:
+            continue
+        mx_, my_ = line[len(line) // 2]
+        fit = which.get(labd[my_ // DETAIL_HALF, mx_ // DETAIL_HALF], 'outer')
+        simple = extend(extend(simplify_line(line, 1.2), False), True)
+        if fit in warps:
+            lines.append([w2(warps[fit](*p)) for p in simple])
+        else:
+            lines.append([wd(p, fit) for p in simple])
+    out['rivers'] = lines
 
     # --- Reliefs manuels et points nommés ---
     conv = {1: w1, 2: w2}
@@ -515,7 +765,7 @@ def main(m1_path, m2_path, out_path):
         json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
     print(
         f"ecrit {out_path} : {sum(len(l['rings']) for l in out['land'])} contours de terres, "
-        f"{len(out['countries'])} pays, {len(out['rivers'])} rivieres",
+        f"{len(out['countries'])} pays, {len(out['rivers'])} troncons de fleuves",
         file=sys.stderr,
     )
 

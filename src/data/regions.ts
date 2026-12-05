@@ -39,6 +39,7 @@ export const REGION_LABELS: RegionLabel[] = [
   { id: 'beluga', name: 'Mer des Bélugas', kind: 'sea', coords: [880, 3300] },
   { id: 'gargas', name: 'Archipel de Gargas', kind: 'sea', coords: [745, 3230] },
   { id: 'aurak', name: "Archipel d'Aurak", kind: 'sea', coords: [960, 1925] },
+  { id: 'primitive-island', name: 'Île Primitive', kind: 'sea', coords: [905, 1393] },
   // Terres Abandonnées des Dieux
   { id: 'forsaken-land', name: 'Terres Abandonnées des Dieux', kind: 'continent', coords: [900, 4350] },
   { id: 'nation-gold', name: "Nation de l'Or", kind: 'country', coords: [640, 3960] },
