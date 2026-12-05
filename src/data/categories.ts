@@ -1,4 +1,4 @@
-import { Anchor, Castle, type LucideIcon } from 'lucide-react';
+import { Anchor, Castle, Crown, type LucideIcon } from 'lucide-react';
 import type { LocationCategory } from './types';
 
 export interface CategoryInfo {
@@ -8,6 +8,7 @@ export interface CategoryInfo {
 }
 
 export const CATEGORIES: CategoryInfo[] = [
+  { id: 'capital', label: 'Capitales', icon: Crown },
   { id: 'city', label: 'Villes & Ports', icon: Castle },
   { id: 'sea', label: 'Mers & Îles', icon: Anchor },
 ];

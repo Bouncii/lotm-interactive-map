@@ -23,6 +23,7 @@
   --shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
 
   /* Couleurs par catégorie */
+  --cat-capital: #e0574a;
   --cat-city: var(--gold);
   --cat-landmark: #c9b48a;
   --cat-occult: #9b7fd1;
@@ -66,6 +67,7 @@ button {
   outline-offset: 2px;
 }
 
+.cat-capital { --cat: var(--cat-capital); }
 .cat-city { --cat: var(--cat-city); }
 .cat-landmark { --cat: var(--cat-landmark); }
 .cat-occult { --cat: var(--cat-occult); }
