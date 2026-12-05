@@ -18,7 +18,7 @@ const OUT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../public/maps
 const CITIES = {
   tingen: {
     title: 'TINGEN',
-    subtitle: "Comté d'Awwa — Royaume de Loen",
+    subtitle: 'Awwa County — Loen Kingdom',
     width: 1600,
     height: 1100,
     seed: 1000,
@@ -44,7 +44,7 @@ const CITIES = {
   },
   backlund: {
     title: 'BACKLUND',
-    subtitle: 'Capitale du Royaume de Loen',
+    subtitle: 'Capital of the Loen Kingdom',
     width: 1800,
     height: 1200,
     seed: 2000,
@@ -209,7 +209,7 @@ function citySvg(id, c) {
     <rect x="7" y="7" width="386" height="91" fill="none" stroke="#c5a059" stroke-opacity="0.45" />
     <text x="200" y="48" text-anchor="middle" class="title">${c.title}</text>
     <text x="200" y="74" text-anchor="middle" class="subtitle">${c.subtitle}</text>
-    <text x="200" y="92" text-anchor="middle" class="note">Plan schématique</text>
+    <text x="200" y="92" text-anchor="middle" class="note">Schematic map</text>
   </g>
 
   <rect x="5" y="5" width="${c.width - 10}" height="${c.height - 10}" fill="none" stroke="#c5a059" stroke-width="3" />

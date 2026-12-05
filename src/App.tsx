@@ -23,12 +23,12 @@ const citiesWithPlan = new Set(CITY_MAPS.map((c) => c.cityId));
 if (import.meta.env.DEV) {
   const ids = LOTM_LOCATIONS.map((l) => l.id);
   const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
-  if (dupes.length) console.error('Identifiants de lieux en double :', dupes);
+  if (dupes.length) console.error('Duplicate location ids:', dupes);
   for (const l of LOTM_LOCATIONS) {
-    if (l.cityId && !cityMapById.has(l.cityId)) console.error(`« ${l.id} » : aucun plan pour cityId « ${l.cityId} »`);
+    if (l.cityId && !cityMapById.has(l.cityId)) console.error(`"${l.id}": no city map for cityId "${l.cityId}"`);
   }
   for (const c of CITY_MAPS) {
-    if (!locationById.has(c.cityId)) console.error(`Plan « ${c.cityId} » : aucun lieu-ville avec cet id`);
+    if (!locationById.has(c.cityId)) console.error(`City map "${c.cityId}": no location with this id`);
   }
 }
 
@@ -113,7 +113,7 @@ export default function App() {
           </span>
           <div>
             <h1>Lord of the Mysteries</h1>
-            <p>Atlas du monde connu</p>
+            <p>Atlas of the Known World</p>
           </div>
         </div>
         <VolumeSelector volume={volume} onChange={setVolume} />

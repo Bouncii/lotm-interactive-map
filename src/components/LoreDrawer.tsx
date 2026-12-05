@@ -18,7 +18,7 @@ export function LoreDrawer({ location, onClose, onOpenCity }: Props) {
   }, [onClose]);
 
   return (
-    <aside className={`drawer${location ? ' is-open' : ''}`} aria-hidden={!location} aria-label="Dossier du lieu">
+    <aside className={`drawer${location ? ' is-open' : ''}`} aria-hidden={!location} aria-label="Location dossier">
       {location && <DrawerContent key={location.id} location={location} onClose={onClose} onOpenCity={onOpenCity} />}
     </aside>
   );
@@ -29,14 +29,14 @@ function DrawerContent({ location, onClose, onOpenCity }: Omit<Props, 'location'
 
   return (
     <div className="dossier">
-      <button type="button" className="dossier__close" onClick={onClose} aria-label="Fermer le dossier">
+      <button type="button" className="dossier__close" onClick={onClose} aria-label="Close dossier">
         <X size={18} />
       </button>
 
       <header className="dossier__header">
-        <span className="dossier__stamp">Dossier n° {location.id.toUpperCase().slice(0, 12)}</span>
+        <span className="dossier__stamp">Dossier: {location.name}</span>
         <span className={`dossier__category cat-${location.category}`}>
-          <category.icon size={14} /> {category.label}
+          <category.icon size={14} /> {category.singular}
         </span>
         <h2 className="dossier__title">{location.name}</h2>
         {location.aliases && location.aliases.length > 0 && (
@@ -47,7 +47,7 @@ function DrawerContent({ location, onClose, onOpenCity }: Omit<Props, 'location'
       <dl className="dossier__facts">
         <div>
           <dt>
-            <MapPin size={13} /> Région
+            <MapPin size={13} /> Region
           </dt>
           <dd>{location.region}</dd>
         </div>
@@ -55,7 +55,7 @@ function DrawerContent({ location, onClose, onOpenCity }: Omit<Props, 'location'
 
       {onOpenCity && (
         <button type="button" className="dossier__open-city" onClick={onOpenCity}>
-          <MapIcon size={16} /> Ouvrir le plan de {location.name}
+          <MapIcon size={16} /> Open the {location.name} city map
         </button>
       )}
 
@@ -63,7 +63,7 @@ function DrawerContent({ location, onClose, onOpenCity }: Omit<Props, 'location'
         <p className="dossier__description">{location.description}</p>
       </section>
 
-      <footer className="dossier__footer">— Archives des Nighthawks · Classé confidentiel —</footer>
+      <footer className="dossier__footer">— Nighthawks Archives · Classified —</footer>
     </div>
   );
 }

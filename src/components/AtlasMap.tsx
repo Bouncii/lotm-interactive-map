@@ -83,7 +83,7 @@ export function AtlasMap({
           >
             <Tooltip direction="top" offset={[0, -18]} className="lotm-tooltip">
               <strong>{loc.name}</strong>
-              <em>{hasPlan ? 'Cliquer pour ouvrir le plan de la ville' : categoryById[loc.category].label}</em>
+              <em>{hasPlan ? 'Click to open the city map' : categoryById[loc.category].singular}</em>
             </Tooltip>
           </Marker>
         );
@@ -198,7 +198,7 @@ function CoordinatePicker({ image }: { image: MapImage }) {
       const [y, x] = toMapPoint(e.latlng.lat, e.latlng.lng, image);
       const text = `[${y}, ${x}]`;
       void navigator.clipboard?.writeText(text);
-      console.info(`Coordonnées copiées : ${text}`);
+      console.info(`Coordinates copied: ${text}`);
     },
   });
   return null;

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const PREFIX = '#/ville/';
+const PREFIX = '#/city/';
 
 const read = () => (location.hash.startsWith(PREFIX) ? decodeURIComponent(location.hash.slice(PREFIX.length)) : null);
 

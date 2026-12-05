@@ -9,9 +9,9 @@ interface Props {
 
 export function VolumeSelector({ volume, onChange }: Props) {
   return (
-    <div className="volume-selector" role="radiogroup" aria-label="Progression de lecture">
+    <div className="volume-selector" role="radiogroup" aria-label="Reading progress">
       <span className="volume-selector__label">
-        <BookOpen size={16} aria-hidden /> Ma lecture
+        <BookOpen size={16} aria-hidden /> My reading
       </span>
       <ol className="volume-selector__track">
         {VOLUMES.map((v) => {

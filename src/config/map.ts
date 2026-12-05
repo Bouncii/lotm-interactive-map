@@ -18,7 +18,7 @@ export const WORLD_MAP: MapImage = {
 
 /** Crédits des cartes de référence, affichés en bas de la carte du monde. */
 export const WORLD_ATTRIBUTION =
-  "Tracée d'après la carte détaillée de 阿憾空城 et la carte 2.1 de 阙憾空梦 (traduction aptop6)";
+  "Traced from the detailed map by 阿憾空城 and world map 2.1 by 阙憾空梦 (translated by aptop6)";
 
 export const ZOOM = {
   min: -3,

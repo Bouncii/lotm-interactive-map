@@ -11,8 +11,8 @@ export function ControlPanel({ locations, activeCategories, onToggleCategory }: 
   // Rien à filtrer (ex. plan de ville sans lieux) : pas de légende vide.
   if (locations.length === 0) return null;
   return (
-    <aside className="control-panel" aria-label="Filtres de la carte">
-      <h2 className="panel-heading">Légende</h2>
+    <aside className="control-panel" aria-label="Map filters">
+      <h2 className="panel-heading">Legend</h2>
       <ul className="filter-list">
         {CATEGORIES.map(({ id, label, icon: Icon }) => {
           const count = locations.filter((l) => l.category === id).length;

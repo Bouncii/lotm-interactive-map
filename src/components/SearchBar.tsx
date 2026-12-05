@@ -29,7 +29,7 @@ export function SearchBar({ locations, onPick }: Props) {
       <input
         type="search"
         className="search__input"
-        placeholder="Ville, port, île…"
+        placeholder="City, port, island…"
         value={query}
         role="combobox"
         aria-expanded={open && hits.length > 0}
@@ -59,7 +59,7 @@ export function SearchBar({ locations, onPick }: Props) {
         <button
           type="button"
           className="search__clear"
-          aria-label="Effacer la recherche"
+          aria-label="Clear search"
           onClick={() => {
             setQuery('');
             setOpen(false);
@@ -70,7 +70,7 @@ export function SearchBar({ locations, onPick }: Props) {
       )}
       {open && query.trim() && (
         <ul className="search__results" id={listId} role="listbox">
-          {hits.length === 0 && <li className="search__empty">Aucune trace dans les archives…</li>}
+          {hits.length === 0 && <li className="search__empty">No trace in the archives…</li>}
           {hits.map(({ location, matchedOn }, i) => {
             const Icon = categoryById[location.category].icon;
             return (
