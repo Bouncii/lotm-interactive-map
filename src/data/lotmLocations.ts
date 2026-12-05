@@ -21,7 +21,8 @@
  *
  *  Sources : les lieux des continents Nord et Sud et des mers voisines sont placés d'après
  *  la carte 2.1 (阙憾空梦) ; ceux qu'elle ne montre pas, d'après la carte détaillée de 阿憾空城.
- *  Une étoile jaune sur ces cartes signale une capitale.
+ *  Capitales : celles des pays des continents Nord et Sud (étoile jaune sur les cartes) ;
+ *  les cités des îles et des Terres Abandonnées sont rangées avec les villes.
  * ============================================================================
  */
 import type { LotmLocation } from './types';
@@ -72,56 +73,10 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     id: 'azshara',
     name: 'Azshara',
     category: 'capital',
-    coords: [838, 2345],
+    coords: [745, 2465],
     region: 'Lenburg — capitale',
     description:
-      'Capitale marquée d’une étoile sur la carte détaillée, à côté du nom de Lenburg et près du Saint Temple du Savoir. La carte 2.1 ne la montre pas et place Masin à cet endroit.',
-  },
-  {
-    id: 'bayam',
-    name: 'Bayam',
-    aliases: ['Cité de la Générosité', 'City of Generosity', 'Île de la Montagne Bleue', 'Blue Mountain Island'],
-    category: 'capital',
-    coords: [1006, 2944],
-    region: 'Archipel de Rorsted — île de la Montagne Bleue',
-    description:
-      "Ville principale de l'archipel de Rorsted, surnommée la Cité de la Générosité, sur l'île de la Montagne Bleue.",
-  },
-  {
-    id: 'nas',
-    name: 'Nas',
-    aliases: ['Cité Blanche', 'City of White'],
-    category: 'capital',
-    coords: [819, 3306],
-    region: 'Archipel de Gargas',
-    description: "Ville principale de l'archipel de Gargas, à l'est de la Mer de Sonia, surnommée la Cité Blanche.",
-  },
-  {
-    id: 'nois-city',
-    name: 'Nois',
-    aliases: ['Nois City'],
-    category: 'capital',
-    coords: [561, 3844],
-    region: "Terres Abandonnées des Dieux — Nation de l'Or",
-    description: "Cité de la Nation de l'Or, dans l'ouest des Terres Abandonnées des Dieux.",
-  },
-  {
-    id: 'city-of-silver',
-    name: "Cité d'Argent",
-    aliases: ['City of Silver', 'Silver City'],
-    category: 'capital',
-    coords: [740, 3915],
-    region: "Terres Abandonnées des Dieux — Royaume d'Argent",
-    description: "Cité du Royaume d'Argent, dans l'ouest des Terres Abandonnées des Dieux, au sud-est de Nois.",
-  },
-  {
-    id: 'moon-city',
-    name: 'Cité de la Lune',
-    aliases: ['Moon City'],
-    category: 'capital',
-    coords: [679, 4812],
-    region: 'Terres Abandonnées des Dieux — confins orientaux',
-    description: 'Cité à l’extrémité est des Terres Abandonnées des Dieux, au bord des terres inexplorées.',
+      'Capitale de Lenburg, petit pays entre les Hauts Plateaux Centraux et le Royaume de Loen. Elle est marquée d’une étoile sur la carte détaillée.',
   },
 
   // ───────────────────────── Royaume de Loen ─────────────────────────
@@ -416,6 +371,54 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     coords: [1556, 2966],
     region: 'Balam oriental — comté de North Olite',
     description: 'Ville du Balam oriental, au sud des Forêts Primitives (carte détaillée).',
+  },
+
+  // ─────────────── Cités des îles et des Terres Abandonnées des Dieux ───────────────
+  {
+    id: 'bayam',
+    name: 'Bayam',
+    aliases: ['Cité de la Générosité', 'City of Generosity', 'Île de la Montagne Bleue', 'Blue Mountain Island'],
+    category: 'city',
+    coords: [1006, 2944],
+    region: 'Archipel de Rorsted — île de la Montagne Bleue',
+    description:
+      "Ville principale de l'archipel de Rorsted, surnommée la Cité de la Générosité, sur l'île de la Montagne Bleue.",
+  },
+  {
+    id: 'nas',
+    name: 'Nas',
+    aliases: ['Cité Blanche', 'City of White'],
+    category: 'city',
+    coords: [819, 3306],
+    region: 'Archipel de Gargas',
+    description: "Ville principale de l'archipel de Gargas, à l'est de la Mer de Sonia, surnommée la Cité Blanche.",
+  },
+  {
+    id: 'nois-city',
+    name: 'Nois',
+    aliases: ['Nois City'],
+    category: 'city',
+    coords: [561, 3844],
+    region: "Terres Abandonnées des Dieux — Nation de l'Or",
+    description: "Cité de la Nation de l'Or, dans l'ouest des Terres Abandonnées des Dieux.",
+  },
+  {
+    id: 'city-of-silver',
+    name: "Cité d'Argent",
+    aliases: ['City of Silver', 'Silver City'],
+    category: 'city',
+    coords: [740, 3915],
+    region: "Terres Abandonnées des Dieux — Royaume d'Argent",
+    description: "Cité du Royaume d'Argent, dans l'ouest des Terres Abandonnées des Dieux, au sud-est de Nois.",
+  },
+  {
+    id: 'moon-city',
+    name: 'Cité de la Lune',
+    aliases: ['Moon City'],
+    category: 'city',
+    coords: [679, 4812],
+    region: 'Terres Abandonnées des Dieux — confins orientaux',
+    description: 'Cité à l’extrémité est des Terres Abandonnées des Dieux, au bord des terres inexplorées.',
   },
 
   // ───────────────────────── Mers & îles ─────────────────────────
