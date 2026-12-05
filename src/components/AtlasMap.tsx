@@ -8,7 +8,7 @@ import type { LocationCategory, LotmLocation, MapImage, MapPoint, RegionLabel } 
 import { boundsOf, toLatLng, toMapPoint } from '../lib/coords';
 import { locationIcon, regionIcon } from '../lib/markerIcons';
 import { fogCanvas } from '../lib/fog';
-import { createSvgTileLayer } from '../lib/svgTileLayer';
+import { createSvgTileLayer, createUnderlay } from '../lib/svgTileLayer';
 
 export interface FocusRequest {
   point: MapPoint;
@@ -135,11 +135,21 @@ function SvgTiles({ image, fog }: { image: MapImage; fog: boolean }) {
   useEffect(() => {
     const overlay = fog && image === WORLD_MAP ? fogCanvas(image) : null;
     const layer = createSvgTileLayer(image, boundsOf(image), overlay).addTo(map);
+    // Sous-couche sans jointures, sous les tuiles (voir createUnderlay).
+    if (!map.getPane('underlay')) map.createPane('underlay').style.zIndex = '150';
+    const underlay = createUnderlay(image, boundsOf(image), overlay, 'underlay');
+    let underlayLayer: L.ImageOverlay | null = null;
+    void underlay.layer.then((l) => {
+      underlayLayer = l;
+      if (l && map.hasLayer(layer)) l.addTo(map);
+    });
     const credits = image === WORLD_MAP ? WORLD_ATTRIBUTION : null;
     map.attributionControl?.setPrefix(false);
     if (credits) map.attributionControl?.addAttribution(credits);
     return () => {
       layer.remove();
+      underlay.cancel();
+      underlayLayer?.remove();
       if (credits) map.attributionControl?.removeAttribution(credits);
     };
   }, [image, map, fog]);
