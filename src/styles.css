@@ -655,6 +655,16 @@ button {
   opacity: 0.7;
 }
 
+.region-label--mountain span {
+  font-family: var(--font-body);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.08em;
+  font-size: calc(12px * var(--label-scale, 1));
+  color: #d9a07a;
+  opacity: 0.75;
+}
+
 /* ---------- Fil d'Ariane (plan de ville) ---------- */
 .breadcrumb {
   position: absolute;

@@ -1,25 +1,48 @@
 import type { RegionLabel } from './types';
 
 /**
- * Étiquettes de la carte du monde. Positions relatives d'après les wikis :
- * Loen à l'est du Continent Nord, Intis à l'ouest, Feysac au nord, Feynapotter
- * au sud, une mer intérieure au centre ; Mer de Sonia à l'est, Mer des Brumes
- * à l'ouest, Mer du Nord au nord, Mer de Berserk entre les deux continents.
+ * Étiquettes de la carte du monde, placées d'après les cartes de référence
+ * (voir scripts/trace-reference.py, qui exporte les positions des points nommés).
  */
 export const REGION_LABELS: RegionLabel[] = [
-  { id: 'north-continent', name: 'Continent Nord', kind: 'continent', volume: 1, coords: [55, 770] },
-  { id: 'feysac', name: 'Empire de Feysac', kind: 'country', volume: 1, coords: [255, 620] },
-  { id: 'intis', name: "République d'Intis", kind: 'country', volume: 1, coords: [335, 470] },
-  { id: 'loen', name: 'Royaume de Loen', kind: 'country', volume: 1, coords: [445, 975] },
-  { id: 'feynapotter', name: 'Royaume de Feynapotter', kind: 'country', volume: 1, coords: [655, 700] },
-  { id: 'small-states', name: 'Lenburg · Masin · Segar', kind: 'country', volume: 1, coords: [575, 545] },
-  { id: 'inland-sea', name: 'Mer Intérieure', kind: 'sea', volume: 1, coords: [395, 760] },
-  { id: 'fog-sea', name: 'Mer des Brumes', kind: 'sea', volume: 1, coords: [640, 205] },
-  { id: 'north-sea', name: 'Mer du Nord', kind: 'sea', volume: 1, coords: [45, 1300] },
-  { id: 'gargas', name: 'Archipel de Gargas', kind: 'sea', volume: 3, coords: [300, 1590] },
-  { id: 'ruins-sea', name: 'Mer des Ruines', kind: 'sea', volume: 3, coords: [880, 1660] },
-  { id: 'south-continent', name: 'Continent Sud — Balam', kind: 'continent', volume: 1, coords: [1150, 760] },
-  { id: 'forsaken-land', name: 'Terres Abandonnées des Dieux', kind: 'continent', volume: 1, coords: [170, 1850] },
+  // Continent Nord
+  { id: 'north-continent', name: 'Continent Nord', kind: 'continent', volume: 1, coords: [330, 1930] },
+  { id: 'feysac', name: 'Empire de Feysac', kind: 'country', volume: 1, coords: [365, 2530] },
+  { id: 'plains-evernight', name: 'Plaines de la Nuit Éternelle', kind: 'district', volume: 1, coords: [280, 2560] },
+  { id: 'intis', name: "République d'Intis", kind: 'country', volume: 1, coords: [640, 2185] },
+  { id: 'loen', name: 'Royaume de Loen', kind: 'country', volume: 1, coords: [860, 2575] },
+  { id: 'feynapotter', name: 'Royaume de Feynapotter', kind: 'country', volume: 1, coords: [950, 2330] },
+  { id: 'masin', name: 'Masin', kind: 'country', volume: 1, coords: [818, 2282] },
+  { id: 'segar', name: 'Segar', kind: 'country', volume: 1, coords: [878, 2205] },
+  { id: 'lenburg', name: 'Lenburg', kind: 'country', volume: 1, coords: [772, 2470] },
+  { id: 'central-highlands', name: 'Hauts Plateaux Centraux', kind: 'district', volume: 1, coords: [772, 2405] },
+  { id: 'amul', name: 'Monts Amul', kind: 'mountain', volume: 1, coords: [425, 2215] },
+  { id: 'herancis', name: 'Monts Herancis', kind: 'mountain', volume: 1, coords: [625, 2365] },
+  { id: 'amantha', name: "Chaîne d'Amantha", kind: 'mountain', volume: 1, coords: [575, 2620] },
+  { id: 'vark', name: 'Mont Vark', kind: 'mountain', volume: 1, coords: [660, 2668] },
+  { id: 'midseashire', name: 'Midseashire', kind: 'sea', volume: 1, coords: [580, 2480] },
+  { id: 'desi-bay', name: 'Baie de Desi', kind: 'sea', volume: 1, coords: [975, 2560] },
+  // Continent Sud
+  { id: 'south-continent', name: 'Continent Sud', kind: 'continent', volume: 1, coords: [1790, 2850] },
+  { id: 'west-balam', name: 'Balam Occidental', kind: 'country', volume: 1, coords: [1563, 2598] },
+  { id: 'east-balam', name: 'Balam Oriental', kind: 'country', volume: 1, coords: [1576, 3022] },
+  { id: 'star-highlands', name: "Hautes Terres de l'Étoile", kind: 'district', volume: 1, coords: [1440, 2666] },
+  { id: 'paz-valley', name: 'Vallée de Paz', kind: 'district', volume: 1, coords: [1474, 2790] },
+  { id: 'primitive-forests', name: 'Forêts Primitives', kind: 'district', volume: 1, coords: [1520, 2963] },
+  { id: 'haagenti', name: 'Plaines de Haagenti', kind: 'district', volume: 1, coords: [1640, 2641] },
+  { id: 'harvest', name: 'Plaines des Moissons', kind: 'district', volume: 1, coords: [1640, 3019] },
+  // Mers et archipels
+  { id: 'north-sea', name: 'Mer du Nord', kind: 'sea', volume: 1, coords: [300, 3125] },
+  { id: 'fog-sea', name: 'Mer des Brumes', kind: 'sea', volume: 1, coords: [1225, 1625] },
+  { id: 'polar-sea', name: 'Mer Polaire', kind: 'sea', volume: 1, coords: [2050, 2850] },
+  { id: 'ruins-sea', name: 'Mer des Ruines', kind: 'sea', volume: 3, coords: [1125, 3480] },
+  { id: 'beluga', name: 'Mer des Bélugas', kind: 'sea', volume: 3, coords: [880, 3300] },
+  { id: 'gargas', name: 'Archipel de Gargas', kind: 'sea', volume: 3, coords: [745, 3230] },
+  { id: 'aurak', name: "Archipel d'Aurak", kind: 'sea', volume: 1, coords: [960, 1925] },
+  // Terres Abandonnées des Dieux — volumes à ajuster selon votre lecture.
+  { id: 'forsaken-land', name: 'Terres Abandonnées des Dieux', kind: 'continent', volume: 1, coords: [900, 4350] },
+  { id: 'nation-gold', name: "Nation de l'Or", kind: 'country', volume: 6, coords: [640, 3960] },
+  { id: 'kingdom-silver', name: "Royaume d'Argent", kind: 'country', volume: 6, coords: [690, 4160] },
   // Volume d'apparition à ajuster selon votre lecture.
-  { id: 'west-continent', name: 'Continent Ouest', kind: 'continent', volume: 6, coords: [560, 55] },
+  { id: 'west-continent', name: 'Continent Ouest', kind: 'continent', volume: 6, coords: [625, 375] },
 ];

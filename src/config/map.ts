@@ -12,13 +12,13 @@ import type { MapImage } from '../data/types';
  */
 export const WORLD_MAP: MapImage = {
   imageUrl: '/maps/lotm-world.svg',
-  width: 2000,
-  height: 1400,
+  width: 5000,
+  height: 2570,
 };
 
 export const ZOOM = {
-  min: -2,
-  max: 2,
+  min: -3,
+  max: 3,
   /** Zoom utilisé lors d'un recentrage depuis la recherche. */
   focus: 0.5,
 } as const;

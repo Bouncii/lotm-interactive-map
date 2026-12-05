@@ -25,7 +25,7 @@
  *   - Le nom, la description et les affiliations du lieu doivent donc être sans spoiler
  *     pour SON volume d'apparition. Tout ce qui arrive plus tard va dans `events`.
  *
- *  Coordonnées : la carte fait 2000 × 1400 px (voir src/config/map.ts). Si vous
+ *  Coordonnées : la carte du monde fait 5000 × 2570 px (voir src/config/map.ts). Si vous
  *  remplacez l'image, gardez les mêmes dimensions ou adaptez MAP_CONFIG.
  *  Astuce : en mode développement, Alt+clic sur la carte copie les coordonnées [y, x]
  *  du point cliqué dans le presse-papiers.
@@ -41,7 +41,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Tingen City', 'Ville de Tingen'],
     category: 'city',
     volume: 1,
-    coords: [330, 1020],
+    coords: [724, 2624],
     region: "Royaume de Loen — comté d'Awwa",
     affiliations: ['Royaume de Loen', 'Église de la Déesse de la Nuit Éternelle'],
     description:
@@ -135,7 +135,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Enmat Harbor'],
     category: 'city',
     volume: 1,
-    coords: [345, 1210],
+    coords: [724, 2699],
     region: "Royaume de Loen — côte est, à l'est de Tingen",
     affiliations: ['Royaume de Loen'],
     description:
@@ -147,7 +147,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Capitale de Loen'],
     category: 'city',
     volume: 2,
-    coords: [560, 1080],
+    coords: [785, 2645],
     region: 'Royaume de Loen — capitale',
     affiliations: [
       'Royaume de Loen',
@@ -203,7 +203,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Pritz Harbor'],
     category: 'city',
     volume: 2,
-    coords: [650, 1175],
+    coords: [814, 2670],
     region: 'Royaume de Loen — côte est',
     affiliations: ['Royaume de Loen', 'Marine royale de Loen'],
     description:
@@ -217,7 +217,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Capitale d’Intis'],
     category: 'city',
     volume: 1,
-    coords: [420, 430],
+    coords: [734, 2276],
     region: "République d'Intis — capitale",
     affiliations: ["République d'Intis", 'Église du Soleil Éternel Flamboyant'],
     description:
@@ -234,11 +234,11 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
   {
     id: 'feysac',
     name: 'Empire de Feysac',
-    aliases: ['Feysac'],
+    aliases: ['Feysac', 'Saint-Millom', 'St. Millom'],
     category: 'city',
     volume: 1,
-    coords: [190, 760],
-    region: 'Continent Nord — nord',
+    coords: [434, 2399],
+    region: 'Continent Nord — nord, capitale Saint-Millom',
     affiliations: ['Empire de Feysac', 'Église du Dieu du Combat'],
     description:
       "Empire septentrional au climat rude, puissance militaire du Continent Nord. Sa religion d'État est celle du Dieu du Combat. Ses rapports avec Loen et Intis oscillent entre rivalité et guerre ouverte.",
@@ -251,11 +251,11 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Sonia Sea'],
     category: 'sea',
     volume: 2,
-    coords: [330, 1440],
+    coords: [640, 3150],
     region: 'À l’est du Continent Nord',
     affiliations: ['Royaume de Loen', 'Pirates'],
     description:
-      'Mer qui s’étend à l’est du Continent Nord, au large de Loen. Elle compte l’île de Sonia, Bansy, l’archipel de Rorsted et l’archipel de Gargas, au-delà duquel un gouffre la sépare de la Mer des Ruines.',
+      'Mer qui s’étend à l’est du Continent Nord, au large de Loen. Elle compte l’île de Sonia, Pasu, Bansy, l’archipel de Rorsted (ou archipel des Épices), Oravi et l’archipel de Gargas. Plus à l’est s’ouvre la Mer des Ruines.',
   },
   {
     id: 'rorsted-archipelago',
@@ -263,11 +263,11 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Rorsted Archipelago', 'Île de la Montagne Bleue', 'Blue Mountain Island'],
     category: 'sea',
     volume: 3,
-    coords: [840, 1475],
+    coords: [950, 2985],
     region: 'Mer de Sonia',
     affiliations: ['Royaume de Loen'],
     description:
-      'Archipel de la Mer de Sonia sous domination de Loen. Son île principale, l’île de la Montagne Bleue, abrite la ville de Bayam.',
+      'Archipel de la Mer de Sonia, aussi appelé archipel des Épices, sous domination de Loen. Son île principale, l’île de la Montagne Bleue, abrite la ville de Bayam ; on y trouve aussi Galagos, Symeem et Longtail.',
   },
   {
     id: 'bayam',
@@ -275,7 +275,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Cité de la Générosité', 'City of Generosity'],
     category: 'city',
     volume: 3,
-    coords: [775, 1420],
+    coords: [1005, 2944],
     region: 'Mer de Sonia — île de la Montagne Bleue',
     affiliations: ['Royaume de Loen (colonie)'],
     description:
@@ -299,7 +299,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Bansy Harbor', 'Binsy'],
     category: 'occult',
     volume: 3,
-    coords: [560, 1350],
+    coords: [910, 2748],
     region: 'Mer de Sonia — île coloniale',
     affiliations: ['Église du Seigneur des Tempêtes'],
     description:
@@ -326,7 +326,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Destruction de Bansy'],
     category: 'event',
     volume: 3,
-    coords: [600, 1395],
+    coords: [930, 2772],
     region: 'Mer de Sonia',
     affiliations: ['Église du Seigneur des Tempêtes'],
     description:
@@ -338,7 +338,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Berserk Sea', 'Mer Furieuse'],
     category: 'sea',
     volume: 3,
-    coords: [870, 760],
+    coords: [1237, 2572],
     region: 'Entre le Continent Nord et le Continent Sud',
     affiliations: ['Pirates'],
     description:
@@ -352,7 +352,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Silver City'],
     category: 'city',
     volume: 1,
-    coords: [560, 1850],
+    coords: [755, 3915],
     region: 'Terres Abandonnées des Dieux',
     affiliations: ["Conseil des Six de la Cité d'Argent"],
     description:
@@ -378,7 +378,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Château de Sefirah', 'Sefirah Castle', 'Club du Tarot', 'Tarot Club'],
     category: 'organization',
     volume: 1,
-    coords: [1195, 1690],
+    coords: [1985, 4300],
     region: 'Au-delà du réel',
     affiliations: ['Club du Tarot'],
     description:
@@ -404,7 +404,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Calderon City', 'Calderón'],
     category: 'occult',
     volume: 4,
-    coords: [1280, 1745],
+    coords: [2100, 4410],
     region: 'Monde des esprits',
     affiliations: [],
     description:
@@ -426,6 +426,77 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
         description: 'Klein pénètre dans Calderón et découvre son architecture vertigineuse.',
       },
     ],
+  },
+
+  // ───────────────────────── Lieux tirés des cartes de référence ─────────────────────────
+  {
+    id: 'feynapotter-city',
+    name: 'Feynapotter',
+    aliases: ['Feynapotter City', 'Royaume de Feynapotter'],
+    category: 'city',
+    volume: 1,
+    coords: [908, 2407],
+    region: 'Royaume de Feynapotter — capitale',
+    affiliations: ['Royaume de Feynapotter'],
+    description:
+      'Capitale du Royaume de Feynapotter, au sud du Continent Nord. Des quatre grandes puissances du continent, Feynapotter est la moins forte.',
+  },
+  {
+    id: 'cathedral-of-serenity',
+    name: 'Cathédrale de la Sérénité',
+    aliases: ['Holy Cathedral', 'Cathedral of Serenity', 'Comté de Winter', 'Winter County'],
+    category: 'organization',
+    volume: 1,
+    coords: [610, 2614],
+    region: 'Royaume de Loen — comté de Winter',
+    affiliations: ['Église de la Déesse de la Nuit Éternelle'],
+    description:
+      "Siège de l'Église de la Déesse de la Nuit Éternelle, dans le comté de Winter, au nord du Royaume de Loen.",
+  },
+  {
+    id: 'temple-of-knowledge',
+    name: 'Saint Temple du Savoir',
+    aliases: ['Holy Temple of Knowledge', 'Masin'],
+    category: 'organization',
+    volume: 1,
+    coords: [798, 2335],
+    region: 'Masin',
+    affiliations: ['Église du Dieu du Savoir et de la Sagesse'],
+    description: "Siège de l'Église du Dieu du Savoir et de la Sagesse, à Masin.",
+  },
+  {
+    id: 'pasu-island',
+    name: 'Île de Pasu — le Gouffre des Tempêtes',
+    aliases: ['Pasu Island', 'Chasm of Storm', 'Holy altar'],
+    category: 'organization',
+    volume: 1,
+    coords: [786, 2852],
+    region: 'Mer de Sonia, au large de Backlund',
+    affiliations: ['Église du Seigneur des Tempêtes'],
+    description:
+      "Île de la Mer de Sonia abritant le « Gouffre des Tempêtes », siège de l'Église du Seigneur des Tempêtes, et son saint autel.",
+  },
+  {
+    id: 'sonia-island',
+    name: 'Île de Sonia',
+    aliases: ['Sonia Island'],
+    category: 'sea',
+    volume: 2,
+    coords: [499, 2869],
+    region: 'Mer de Sonia',
+    affiliations: [],
+    description: "Grande île qui a donné son nom à la Mer de Sonia, au nord-est du Royaume de Loen.",
+  },
+  {
+    id: 'oravi-island',
+    name: "Île d'Oravi",
+    aliases: ['Oravi Island', 'Oravi Port'],
+    category: 'sea',
+    volume: 3,
+    coords: [945, 3100],
+    region: 'Mer de Sonia',
+    affiliations: [],
+    description: "Île de la Mer de Sonia, à l'est de l'archipel de Rorsted, avec le port d'Oravi.",
   },
 
   // ───────────────────────── Plan de Tingen ─────────────────────────
