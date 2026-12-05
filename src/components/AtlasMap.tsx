@@ -1,11 +1,12 @@
 import L from 'leaflet';
 import { useEffect } from 'react';
-import { ImageOverlay, MapContainer, Marker, Tooltip, ZoomControl, useMap, useMapEvents } from 'react-leaflet';
+import { MapContainer, Marker, Tooltip, ZoomControl, useMap, useMapEvents } from 'react-leaflet';
 import { ZOOM } from '../config/map';
 import { categoryById } from '../data/categories';
 import type { LocationCategory, LotmLocation, MapImage, MapPoint, RegionLabel } from '../data/types';
 import { boundsOf, toLatLng, toMapPoint } from '../lib/coords';
 import { locationIcon, regionIcon } from '../lib/markerIcons';
+import { createSvgTileLayer } from '../lib/svgTileLayer';
 
 export interface FocusRequest {
   point: MapPoint;
@@ -54,7 +55,7 @@ export function AtlasMap({
       zoomControl={false}
       attributionControl={false}
     >
-      <ImageOverlay url={image.imageUrl} bounds={bounds} />
+      <SvgTiles image={image} />
       <ZoomControl position="bottomright" />
       <LabelScaler />
       <FocusController focus={focus} image={image} />
@@ -91,6 +92,18 @@ export function AtlasMap({
   );
 }
 
+/** Fond de carte : le SVG découpé en tuiles raster (voir svgTileLayer.ts). */
+function SvgTiles({ image }: { image: MapImage }) {
+  const map = useMap();
+  useEffect(() => {
+    const layer = createSvgTileLayer(image, boundsOf(image)).addTo(map);
+    return () => {
+      layer.remove();
+    };
+  }, [image, map]);
+  return null;
+}
+
 /** Recentre la caméra quand une nouvelle demande de focus arrive (y compris au montage). */
 function FocusController({ focus, image }: { focus: FocusRequest | null; image: MapImage }) {
   const map = useMap();
@@ -113,9 +126,10 @@ function LabelScaler() {
       style.setProperty('--marker-scale', Math.min(1, Math.max(0.5, 1 + z * 0.22)).toFixed(2));
     };
     update();
-    map.on('zoom', update);
+    // En fin de zoom seulement : changer la taille du texte pendant l'animation force une remise en page à chaque image.
+    map.on('zoomend', update);
     return () => {
-      map.off('zoom', update);
+      map.off('zoomend', update);
     };
   }, [map]);
   return null;
