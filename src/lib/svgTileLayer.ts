@@ -36,10 +36,12 @@ export function createSvgTileLayer(image: MapImage, bounds: L.LatLngBoundsExpres
     }
   };
 
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  const TILE = 256;
+
   const Layer = L.GridLayer.extend({
     createTile(this: L.GridLayer, coords: L.Coords, done: L.DoneCallback) {
       const size = this.getTileSize();
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
       const canvas = document.createElement('canvas');
       canvas.width = size.x * ratio;
       canvas.height = size.y * ratio;
@@ -71,6 +73,7 @@ export function createSvgTileLayer(image: MapImage, bounds: L.LatLngBoundsExpres
   // or la vue d'ensemble en CRS.Simple est à un zoom négatif.
   return new Ctor({
     bounds,
+    tileSize: TILE,
     minZoom: ZOOM.min,
     maxZoom: ZOOM.max,
     noWrap: true,

@@ -438,6 +438,11 @@ button {
   height: 40px;
   transform: scale(var(--s));
   transition: transform 0.25s ease;
+  /*
+   * Calque GPU propre à l'icône : sinon, quand sa taille change en fin de zoom, l'icône
+   * (ombre floutée, dégradé, glyphe SVG) est redessinée à chaque image de la transition.
+   */
+  will-change: transform;
 }
 
 .lotm-marker__ring {
