@@ -136,6 +136,76 @@ const lands = geo.land.map((l) => ({ ...l, d: ringsPath(l.rings) }));
 const land = (kind) => lands.filter((l) => l.kind === kind);
 const allLand = lands.map((l) => l.d).join('');
 const countries = geo.countries.map((c) => ({ ...c, d: ringsPath(c.rings) }));
+
+/**
+ * Frontières communes, tracées une seule fois. Avant, chaque pays traçait son contour en
+ * pointillés : une frontière partagée était dessinée deux fois, avec des tirets décalés qui
+ * formaient une ligne pleine. On garde ici les tronçons du contour d'un pays qui longent le
+ * contour d'un pays suivant (tolérance BORDER_TOL) ; les côtes ne sont pas tracées.
+ */
+const BORDER_TOL = 6;
+function segDist(px, py, [ax, ay], [bx, by]) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+}
+/** Distance d'un point au plus proche segment des contours donnés (index par grille). */
+function distanceTo(rings, cell = 40) {
+  const grid = new Map();
+  for (const ring of rings) {
+    ring.forEach((a, i) => {
+      const b = ring[(i + 1) % ring.length];
+      const gx0 = Math.floor((Math.min(a[0], b[0]) - BORDER_TOL) / cell);
+      const gx1 = Math.floor((Math.max(a[0], b[0]) + BORDER_TOL) / cell);
+      const gy0 = Math.floor((Math.min(a[1], b[1]) - BORDER_TOL) / cell);
+      const gy1 = Math.floor((Math.max(a[1], b[1]) + BORDER_TOL) / cell);
+      for (let gx = gx0; gx <= gx1; gx++)
+        for (let gy = gy0; gy <= gy1; gy++) {
+          const k = `${gx},${gy}`;
+          if (!grid.has(k)) grid.set(k, []);
+          grid.get(k).push([a, b]);
+        }
+    });
+  }
+  return (x, y) => {
+    let best = Infinity;
+    for (const [a, b] of grid.get(`${Math.floor(x / cell)},${Math.floor(y / cell)}`) ?? []) {
+      best = Math.min(best, segDist(x, y, a, b));
+    }
+    return best;
+  };
+}
+function sharedBorders() {
+  const lines = [];
+  countries.forEach((c, i) => {
+    const others = countries.slice(i + 1).flatMap((o) => o.rings);
+    if (!others.length) return;
+    const dist = distanceTo(others);
+    for (const ring of c.rings) {
+      const near = ring.map(([x, y]) => dist(x, y) <= BORDER_TOL);
+      const n = ring.length;
+      const start = near.indexOf(false);
+      if (start === -1) {
+        lines.push([...ring, ring[0]]); // contour entièrement partagé (enclave)
+        continue;
+      }
+      // On part d'un point « loin » pour ne pas couper un tronçon en deux au bouclage.
+      let run = [];
+      for (let k = 1; k <= n; k++) {
+        const idx = (start + k) % n;
+        if (near[idx]) run.push(ring[idx]);
+        else {
+          if (run.length >= 2) lines.push(run);
+          run = [];
+        }
+      }
+      if (run.length >= 2) lines.push(run);
+    }
+  });
+  return lines.map((l) => `M${l.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join('L')}`).join('');
+}
+const borders = sharedBorders();
 // Fleuves : polylignes (ligne centrale des cours d'eau de la carte détaillée).
 const rivers = geo.rivers.map((line) => `M${line.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join('L')}`).join('');
 const ice = ringsPath(geo.ice);
@@ -237,7 +307,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
 
   <!-- Rivières, frontières, côtes -->
   <g clip-path="url(#landClip)"><path d="${rivers}" class="river-bank" /><path d="${rivers}" class="river" /></g>
-  ${countries.map((c) => `<path d="${c.d}" class="border" clip-path="url(#landClip)" />`).join('\n  ')}
+  <path d="${borders}" class="border" clip-path="url(#landClip)" />
   <path d="${allLand}" class="coast" />
 
   <!-- Reliefs -->
