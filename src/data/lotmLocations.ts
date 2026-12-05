@@ -80,7 +80,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Chanis Gate'],
     category: 'occult',
     volume: 1,
-    coords: [498, 508],
+    coords: [478, 528],
     region: "Royaume de Loen — Tingen",
     affiliations: ['Église de la Déesse de la Nuit Éternelle', 'Nighthawks'],
     description:
@@ -101,7 +101,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Blackthorn Security Company', 'Nighthawks', 'Rue Zouteland'],
     category: 'organization',
     volume: 1,
-    coords: [496, 452],
+    coords: [470, 432],
     region: 'Royaume de Loen — Tingen, rue Zouteland',
     affiliations: ['Nighthawks', 'Église de la Déesse de la Nuit Éternelle'],
     description:
@@ -118,7 +118,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Transmigration', 'Zhou Mingrui'],
     category: 'event',
     volume: 1,
-    coords: [548, 466],
+    coords: [572, 452],
     region: 'Royaume de Loen — Tingen',
     affiliations: ['Famille Moretti'],
     description:

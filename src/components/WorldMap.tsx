@@ -1,5 +1,6 @@
 import L from 'leaflet';
-import { ImageOverlay, MapContainer, Marker, Polyline, Tooltip, ZoomControl, useMapEvents } from 'react-leaflet';
+import { useEffect } from 'react';
+import { ImageOverlay, MapContainer, Marker, Polyline, Tooltip, ZoomControl, useMap, useMapEvents } from 'react-leaflet';
 import { MAP_CONFIG } from '../config/map';
 import { categoryById } from '../data/categories';
 import { KLEIN_JOURNEY } from '../data/kleinJourney';
@@ -53,6 +54,7 @@ export function WorldMap({
     >
       <ImageOverlay url={MAP_CONFIG.imageUrl} bounds={MAP_BOUNDS} />
       <ZoomControl position="bottomright" />
+      <LabelScaler />
       {import.meta.env.DEV && <CoordinatePicker />}
 
       {REGION_LABELS.map((r) =>
@@ -159,5 +161,22 @@ function CoordinatePicker() {
       console.info(`Coordonnées copiées : ${text}`);
     },
   });
+  return null;
+}
+
+/** Expose le zoom en variable CSS pour adapter la taille des étiquettes de régions. */
+function LabelScaler() {
+  const map = useMap();
+  useEffect(() => {
+    const update = () => {
+      const scale = Math.min(1.6, Math.max(0.6, 1 + map.getZoom() * 0.3));
+      map.getContainer().style.setProperty('--label-scale', scale.toFixed(2));
+    };
+    update();
+    map.on('zoom', update);
+    return () => {
+      map.off('zoom', update);
+    };
+  }, [map]);
   return null;
 }

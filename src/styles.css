@@ -202,7 +202,7 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 3px;
-  width: 70px;
+  width: 84px;
   padding: 0;
   background: none;
   border: 0;
@@ -222,6 +222,9 @@ button {
 }
 
 .volume-pip__title {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 11px;
   white-space: nowrap;
   color: var(--parchment-dim);
@@ -524,7 +527,7 @@ button {
 }
 
 .region-label span {
-  display: block;
+  position: absolute;
   transform: translate(-50%, -50%);
   white-space: nowrap;
   font-family: var(--font-display);
@@ -535,19 +538,23 @@ button {
   text-shadow: 0 0 6px var(--night), 0 0 2px var(--night);
 }
 
+.region-label span {
+  font-size: calc(13px * var(--label-scale, 1));
+}
+
 .region-label--continent span {
-  font-size: 15px;
+  font-size: calc(16px * var(--label-scale, 1));
   opacity: 0.45;
   letter-spacing: 0.45em;
 }
 
 .region-label--country span {
-  font-size: 12px;
+  font-size: calc(12px * var(--label-scale, 1));
   color: var(--gold);
 }
 
 .region-label--sealed span {
-  font-size: 13px;
+  font-size: calc(13px * var(--label-scale, 1));
   color: var(--mist);
   filter: blur(1.2px);
   font-style: italic;
@@ -1048,7 +1055,7 @@ button {
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
   .volume-pip {
     width: 42px;
   }
