@@ -16,6 +16,10 @@ export const WORLD_MAP: MapImage = {
   height: 2570,
 };
 
+/** Crédits des cartes de référence, affichés en bas de la carte du monde. */
+export const WORLD_ATTRIBUTION =
+  "Tracée d'après les cartes de 阿憾空城 (mise en page SooVouna) et de 阙憾空梦 (traduction aptop6)";
+
 export const ZOOM = {
   min: -3,
   max: 3,

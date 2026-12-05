@@ -1,7 +1,7 @@
 import L from 'leaflet';
 import { useEffect } from 'react';
 import { MapContainer, Marker, Tooltip, ZoomControl, useMap, useMapEvents } from 'react-leaflet';
-import { ZOOM } from '../config/map';
+import { WORLD_ATTRIBUTION, WORLD_MAP, ZOOM } from '../config/map';
 import { categoryById } from '../data/categories';
 import type { LocationCategory, LotmLocation, MapImage, MapPoint, RegionLabel } from '../data/types';
 import { boundsOf, toLatLng, toMapPoint } from '../lib/coords';
@@ -53,7 +53,6 @@ export function AtlasMap({
       zoomDelta={0.5}
       wheelPxPerZoomLevel={120}
       zoomControl={false}
-      attributionControl={false}
     >
       <SvgTiles image={image} />
       <ZoomControl position="bottomright" />
@@ -97,8 +96,12 @@ function SvgTiles({ image }: { image: MapImage }) {
   const map = useMap();
   useEffect(() => {
     const layer = createSvgTileLayer(image, boundsOf(image)).addTo(map);
+    const credits = image === WORLD_MAP ? WORLD_ATTRIBUTION : null;
+    map.attributionControl?.setPrefix(false);
+    if (credits) map.attributionControl?.addAttribution(credits);
     return () => {
       layer.remove();
+      if (credits) map.attributionControl?.removeAttribution(credits);
     };
   }, [image, map]);
   return null;

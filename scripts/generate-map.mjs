@@ -41,7 +41,8 @@ const LAND_FILL = {
   island: '#3e3628',
 };
 
-// Parallèles de la carte 1 (y en pixels de la carte 1).
+// Parallèles de la carte 1 (y en pixels de la carte 1). Leurs noms sont des étiquettes de src/data/regions.ts :
+// le SVG ne contient aucun texte, coûteux à rastériser en tuiles.
 const PARALLELS = [
   { y: 76.7, name: 'Cercle Arctique' },
   { y: 194, name: 'Tropique du Cancer' },
@@ -103,6 +104,10 @@ function relief(m, i) {
   return '';
 }
 
+/** Lettre « N » dessinée en tracé : aucun texte dans le SVG (le texte est coûteux à rastériser en tuiles). */
+const northGlyph = (cx, cy, h) =>
+  `M${fmt(cx - h * 0.35)},${fmt(cy + h / 2)} L${fmt(cx - h * 0.35)},${fmt(cy - h / 2)} L${fmt(cx + h * 0.35)},${fmt(cy + h / 2)} L${fmt(cx + h * 0.35)},${fmt(cy - h / 2)}`;
+
 function compass(cx, cy, r) {
   const pts = [];
   for (let i = 0; i < 16; i++) {
@@ -122,7 +127,7 @@ function compass(cx, cy, r) {
     <circle cx="${cx}" cy="${cy}" r="${r * 1.2}" fill="none" stroke="#c5a059" stroke-width="1.2" stroke-dasharray="4 7" />
     ${pts.join('')}
     <circle cx="${cx}" cy="${cy}" r="${r * 0.1}" fill="#8a1c1c" stroke="#c5a059" />
-    <text x="${cx}" y="${cy - r * 1.3}" text-anchor="middle" class="compass-n">N</text>
+    <path d="${northGlyph(cx, cy - r * 1.42, r * 0.32)}" fill="none" stroke="#c5a059" stroke-width="${fmt(r * 0.06)}" stroke-linejoin="miter" />
   </g>`;
 }
 
@@ -159,7 +164,6 @@ function mistBanks(kind, seed) {
   <g clip-path="url(#mistClip-${kind})" class="mist-${kind}">${banks.join('')}</g>`;
 }
 
-const CARTOUCHE = { x: 120, y: 1980, w: 1150, h: 300 };
 
 const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
@@ -196,7 +200,6 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     .graticule line { stroke: #c5a059; stroke-opacity: 0.05; stroke-width: 1.5; }
     .parallel { stroke: #e2d5b5; stroke-opacity: 0.18; stroke-width: 2; stroke-dasharray: 18 14; }
     .parallel.equator { stroke: #c5a059; stroke-opacity: 0.35; stroke-dasharray: none; }
-    .parallel-label { font: italic 22px 'IM Fell English', serif; fill: #e2d5b5; fill-opacity: 0.35; }
     .shelf { fill: none; stroke: #c5a059; stroke-linejoin: round; }
     .coast { fill: none; stroke: #c5a059; stroke-width: 2.4; stroke-linejoin: round; }
     .border { fill: none; stroke: #8a1c1c; stroke-width: 2.2; stroke-dasharray: 9 6; stroke-opacity: 0.85; stroke-linejoin: round; }
@@ -208,17 +211,13 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     .peak-snow { fill: none; stroke: #f0e8d8; stroke-opacity: 0.6; stroke-width: 1.4; }
     .hill { fill: none; stroke: #e2d5b5; stroke-opacity: 0.4; stroke-width: 1.4; }
     .tree { fill: #2a3a26; stroke: #e2d5b5; stroke-opacity: 0.25; stroke-width: 0.8; }
-    .compass-n { font: 700 40px serif; fill: #c5a059; }
-    .cartouche-title { font: 700 54px 'Cinzel', serif; fill: #e2d5b5; letter-spacing: 5px; }
-    .cartouche-sub { font: italic 28px 'IM Fell English', serif; fill: #c5a059; }
-    .cartouche-credit { font: italic 21px 'IM Fell English', serif; fill: #b8ab8c; }
   </style>
 
   <!-- Océan -->
   <rect width="${W}" height="${H}" fill="url(#ocean)" />
   <rect width="${W}" height="${H}" fill="url(#waves)" />
   <g class="graticule">${Array.from({ length: Math.floor(W / 125) }, (_, i) => `<line x1="${(i + 1) * 125}" y1="0" x2="${(i + 1) * 125}" y2="${H}" />`).join('')}${Array.from({ length: Math.floor(H / 125) }, (_, i) => `<line x1="0" y1="${(i + 1) * 125}" x2="${W}" y2="${(i + 1) * 125}" />`).join('')}</g>
-  ${PARALLELS.map((p) => `<line class="parallel${p.equator ? ' equator' : ''}" x1="0" y1="${fmt(p.y * S)}" x2="${W}" y2="${fmt(p.y * S)}" /><text class="parallel-label" x="${fmt(60 * S)}" y="${fmt(p.y * S - 10)}">${p.name}</text>`).join('\n  ')}
+  ${PARALLELS.map((p) => `<line class="parallel${p.equator ? ' equator' : ''}" x1="0" y1="${fmt(p.y * S)}" x2="${W}" y2="${fmt(p.y * S)}" />`).join('\n  ')}
 
   <!-- Hauts-fonds -->
   <path d="${allLand}" class="shelf" stroke-width="44" stroke-opacity="0.04" />
@@ -247,15 +246,6 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <path d="${ice}" fill="url(#hatch)" />
 
   ${compass(3500, 1830, 95)}
-
-  <!-- Cartouche et crédits -->
-  <g transform="translate(${CARTOUCHE.x} ${CARTOUCHE.y})">
-    <rect width="${CARTOUCHE.w}" height="${CARTOUCHE.h}" fill="#0b0e14" fill-opacity="0.8" stroke="#c5a059" stroke-width="3" />
-    <rect x="12" y="12" width="${CARTOUCHE.w - 24}" height="${CARTOUCHE.h - 24}" fill="none" stroke="#c5a059" stroke-opacity="0.45" />
-    <text x="${CARTOUCHE.w / 2}" y="85" text-anchor="middle" class="cartouche-title">LORD OF THE MYSTERIES</text>
-    <text x="${CARTOUCHE.w / 2}" y="130" text-anchor="middle" class="cartouche-sub">Carte du monde connu — Cinquième Époque</text>
-    ${geo.credits.map((c, i) => `<text x="${CARTOUCHE.w / 2}" y="${190 + i * 34}" text-anchor="middle" class="cartouche-credit">D'après : ${c}</text>`).join('')}
-  </g>
 
   <!-- Cadre -->
   <rect x="8" y="8" width="${W - 16}" height="${H - 16}" fill="none" stroke="#c5a059" stroke-width="5" />

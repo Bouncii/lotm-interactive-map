@@ -34,7 +34,7 @@ export interface RegionLabel {
   id: string;
   name: string;
   coords: MapPoint;
-  kind: 'continent' | 'country' | 'sea' | 'district' | 'mountain';
+  kind: 'continent' | 'country' | 'sea' | 'district' | 'mountain' | 'parallel';
 }
 
 /** Image de fond d'une carte (monde ou plan de ville). Dimensions en pixels. */

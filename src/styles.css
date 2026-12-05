@@ -659,6 +659,26 @@ button {
   padding-right: 6px;
 }
 
+.region-label--parallel span {
+  font-family: var(--font-body);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.06em;
+  font-size: calc(11px * var(--label-scale, 1));
+  opacity: 0.4;
+}
+
+/* Crédits des cartes de référence */
+.leaflet-control-attribution.leaflet-control {
+  background: rgba(11, 14, 20, 0.75);
+  color: var(--parchment-dim, #b8ab8c);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-top-left-radius: 4px;
+}
+
 /* ---------- Panneau de contrôle ---------- */
 .control-panel {
   position: absolute;

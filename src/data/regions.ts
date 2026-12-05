@@ -44,4 +44,10 @@ export const REGION_LABELS: RegionLabel[] = [
   { id: 'nation-gold', name: "Nation de l'Or", kind: 'country', coords: [640, 3960] },
   { id: 'kingdom-silver', name: "Royaume d'Argent", kind: 'country', coords: [690, 4160] },
   { id: 'west-continent', name: 'Continent Ouest', kind: 'continent', coords: [625, 375] },
+  // Parallèles (les lignes sont dessinées dans la carte, voir scripts/generate-map.mjs)
+  { id: 'arctic-circle', name: 'Cercle Arctique', kind: 'parallel', coords: [356, 470] },
+  { id: 'tropic-cancer', name: 'Tropique du Cancer', kind: 'parallel', coords: [942, 470] },
+  { id: 'equator', name: 'Équateur', kind: 'parallel', coords: [1257, 470] },
+  { id: 'tropic-capricorn', name: 'Tropique du Capricorne', kind: 'parallel', coords: [1570, 470] },
+  { id: 'antarctic-circle', name: 'Cercle Antarctique', kind: 'parallel', coords: [2162, 470] },
 ];
