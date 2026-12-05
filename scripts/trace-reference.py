@@ -404,6 +404,9 @@ DETAIL_FRAME = (70, 70, 4880, 2472)
 DETAIL_ICE_ROWS = (265, 2190)
 DETAIL_HALF = 2  # les terres sont analysées à demi-résolution
 DETAIL_CARTOUCHE = (3700, 1760, 4850, 2180)
+# Îles de la carte détaillée situées dans l'emprise de la carte 2 mais que celle-ci ne dessine pas
+# (boîtes en pixels pleine résolution) : Île de La Cha et ses voisines, au bord ouest.
+DETAIL_EXTRA_ISLANDS = [(1790, 1250, 1930, 1370)]
 # Les Terres Abandonnées dans le repère du monde (tracé initial). La carte détaillée est une version
 # haute résolution de cette carte : elle y est recalée par une similitude sur cette boîte.
 FORSAKEN_WORLD_BBOX = (3558, 284, 4872, 1464)
@@ -546,7 +549,9 @@ def main(md_path, m2_path, out_path):
         k0, k1, k2, k3 = DETAIL_CARTOUCHE
         if cx0 >= k0 and cy0 >= k1 and cx1 <= k2 and cy1 <= k3:
             continue
-        if in_cover(half(c['c'])):
+        cx, cy = c['c'][0] * DETAIL_HALF, c['c'][1] * DETAIL_HALF
+        extra = any(e0 <= cx <= e2 and e1 <= cy <= e3 for e0, e1, e2, e3 in DETAIL_EXTRA_ISLANDS)
+        if in_cover(half(c['c'])) and not extra:
             continue
         if west[labd == c['id']].mean() > 0.5:
             continue
