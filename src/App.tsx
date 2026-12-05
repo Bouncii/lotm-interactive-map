@@ -12,7 +12,7 @@ import { LOTM_LOCATIONS } from './data/lotmLocations';
 import { REGION_LABELS } from './data/regions';
 import type { LocationCategory, LotmLocation, VolumeId } from './data/types';
 import { MAX_VOLUME } from './data/volumes';
-import { isFogActive, isUnderFog } from './lib/fog';
+import { FOG, isFogActive, isUnderFog } from './lib/fog';
 import { useCityRoute } from './lib/useCityRoute';
 import { usePersistentState } from './lib/usePersistentState';
 
@@ -39,7 +39,9 @@ export default function App() {
   const fog = isFogActive(volume);
   /** Lieux connus au tome choisi : ceux de la carte du monde sous le brouillard sont cachés. */
   const knownLocations = useMemo(
-    () => (fog ? LOTM_LOCATIONS.filter((l) => l.cityId || !isUnderFog(l.coords, WORLD_MAP)) : LOTM_LOCATIONS),
+    () => (fog ? LOTM_LOCATIONS.filter(
+            (l) => l.cityId || FOG.visibleIds.includes(l.id) || !isUnderFog(l.coords, WORLD_MAP),
+          ) : LOTM_LOCATIONS),
     [fog],
   );
   const worldLabels = useMemo(

@@ -18,6 +18,12 @@ export const FOG = {
   blur: 110,
   /** Rayon dégagé autour de la boussole (px de carte). */
   compassClear: 150,
+  /** Lieux affichés par-dessus le brouillard, même avant le tome qui le lève. */
+  visibleIds: ['city-of-silver', 'giant-kings-court'],
+  /** Nappes ajoutées à la main : [x, y, rayon x, rayon y] en px de carte. */
+  extra: [
+    [560, 1820, 620, 330], // l'Ouest descend plus bas, vers le sud
+  ] as [number, number, number, number][],
 };
 
 export const isFogActive = (volume: VolumeId) => volume < FOG.revealVolume;
@@ -113,6 +119,11 @@ function fogField(image: MapImage): Field {
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
+  }
+  for (const [x, y, rx, ry] of FOG.extra) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
   }
   const px = ctx.getImageData(0, 0, w, h).data;
   const mask = new Float32Array(w * h);
