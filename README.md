@@ -53,18 +53,18 @@ Autres données :
 
 La carte du monde (`public/maps/lotm-world.svg`) est tracée d'après deux cartes de fans :
 
-- *Map of the Lord of Mysteries World* : cartographe 阿憾空城, nettoyage et mise en page SooVouna ;
-- *诡秘之主世界地图 2.1* : auteur 阙憾空梦, traduction aptop6.
+- *Map of the Mysterious Planet World* (carte détaillée, `map.png`) : cartographe 阿憾空城. Elle donne les fleuves, les Terres Abandonnées des Dieux, le Continent Ouest, la banquise et les îles lointaines ;
+- *诡秘之主世界地图 2.1* : auteur 阙憾空梦, traduction aptop6. Elle donne la forme des continents Nord et Sud, leurs îles et leurs pays.
 
 Pour régénérer la carte :
 
 ```bash
 # 1. Extraire la géométrie des cartes de référence (Python 3 + numpy + Pillow)
-python scripts/trace-reference.py <World_Map.webp> <Map_of_World_2.1.webp> scripts/data/world-geometry.json
+python -I scripts/trace-reference.py <map.png> <Map_of_World_2.1_translated.webp> scripts/data/world-geometry.json
 # 2. Produire le SVG à partir de la géométrie
 npm run generate:map
 ```
 
-Les images de référence ne sont pas versionnées, seule la géométrie extraite l'est. Les côtes, pays, rivières et la banquise sont extraits automatiquement. Les chaînes de montagnes et les points nommés sont définis en tête de `trace-reference.py`.
+Les images de référence ne sont pas versionnées, seule la géométrie extraite l'est. Les côtes, pays, fleuves et la banquise sont extraits automatiquement. Les deux cartes n'ont pas les mêmes proportions : les fleuves de la carte détaillée sont déformés sur les continents de la carte 2.1 à partir des villes présentes sur les deux. Les chaînes de montagnes et les points nommés sont définis en tête de `trace-reference.py`.
 
 Les plans de Tingen et Backlund (`npm run generate:cities`) restent schématiques.
