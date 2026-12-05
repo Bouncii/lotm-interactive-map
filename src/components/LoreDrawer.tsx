@@ -1,4 +1,4 @@
-import { Map as MapIcon, MapPin, X } from 'lucide-react';
+import { ExternalLink, Map as MapIcon, MapPin, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { categoryById } from '../data/categories';
 import type { LotmLocation } from '../data/types';
@@ -23,6 +23,9 @@ export function LoreDrawer({ location, onClose, onOpenCity }: Props) {
     </aside>
   );
 }
+
+const wikiUrl = (page: string) =>
+  `https://lordofthemysteries.fandom.com/wiki/${encodeURIComponent(page.replace(/ /g, '_')).replace(/%2F/g, '/')}`;
 
 function DrawerContent({ location, onClose, onOpenCity }: Omit<Props, 'location'> & { location: LotmLocation }) {
   const category = categoryById[location.category];
@@ -60,7 +63,17 @@ function DrawerContent({ location, onClose, onOpenCity }: Omit<Props, 'location'
       )}
 
       <section className="dossier__section">
-        <p className="dossier__description">{location.description}</p>
+        {location.description.split('\n\n').map((para, i) => (
+          <p key={i} className="dossier__description">
+            {para}
+          </p>
+        ))}
+        {location.wiki && (
+          <a className="dossier__wiki" href={wikiUrl(location.wiki)} target="_blank" rel="noopener noreferrer">
+            <ExternalLink size={14} /> More on the LotM Wiki
+            {location.wiki !== location.name && <span className="dossier__wiki-page">{location.wiki}</span>}
+          </a>
+        )}
       </section>
 
       <footer className="dossier__footer">— Nighthawks Archives · Classified —</footer>

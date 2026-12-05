@@ -26,6 +26,9 @@ export interface LotmLocation {
   coords: MapPoint;
   /** Région ou pays, ex. « Royaume de Loen — comté d'Awwa ». */
   region: string;
+  /** Titre de la page du wiki LotM (lordofthemysteries.fandom.com) liée au lieu. */
+  wiki?: string;
+  /** Paragraphes séparés par `\n\n`. */
   description: string;
 }
 

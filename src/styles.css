@@ -945,7 +945,42 @@ button {
   line-height: 1.6;
 }
 
-.dossier__description::first-letter {
+.dossier__description + .dossier__description {
+  margin-top: 12px;
+}
+
+.dossier__wiki {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: var(--crimson);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(138, 28, 28, 0.35);
+}
+
+.dossier__wiki:hover {
+  border-bottom-color: var(--crimson);
+}
+
+.dossier__wiki-page {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-body, inherit);
+  font-style: italic;
+  color: #7a6748;
+}
+
+.dossier__wiki-page::before {
+  content: '— ';
+}
+
+.dossier__description:first-child::first-letter {
   float: left;
   margin: 4px 8px 0 0;
   font-family: var(--font-display);
