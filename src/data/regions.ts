@@ -17,7 +17,7 @@ export const REGION_LABELS: RegionLabel[] = [
   { id: 'lenburg', name: 'Lenburg', kind: 'country', coords: [772, 2470] },
   { id: 'central-highlands', name: 'Central Highlands', kind: 'district', coords: [772, 2405] },
   { id: 'antal', name: 'Antal Mountains', kind: 'mountain', coords: [425, 2215] },
-  { id: 'hornacis', name: 'Hornacis Mountains', kind: 'mountain', coords: [690, 2470] },
+  { id: 'hornacis', name: 'Hornacis Mountains', kind: 'mountain', coords: [705, 2380] },
   { id: 'amantha', name: 'Amantha Mountains', kind: 'mountain', coords: [575, 2620] },
   { id: 'vark', name: 'Vark Mountain', kind: 'mountain', coords: [660, 2668] },
   { id: 'midseashire', name: 'Midseashire', kind: 'sea', coords: [580, 2480] },
