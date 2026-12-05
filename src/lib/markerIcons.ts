@@ -27,15 +27,16 @@ const glyph = (category: LocationCategory) => GLYPHS[category];
 const iconCache = new Map<string, L.DivIcon>();
 
 /** Icône d'un lieu révélé. */
-export function locationIcon(category: LocationCategory, selected: boolean) {
-  const key = `${category}:${selected}`;
+export function locationIcon(category: LocationCategory, selected: boolean, hasPlan = false) {
+  const key = `${category}:${selected}:${hasPlan}`;
   let icon = iconCache.get(key);
   if (!icon) {
     icon = L.divIcon({
       className: 'lotm-marker-wrapper',
-      html: `<div class="lotm-marker cat-${category}${selected ? ' is-selected' : ''}">
+      html: `<div class="lotm-marker cat-${category}${selected ? ' is-selected' : ''}${hasPlan ? ' has-plan' : ''}">
                <span class="lotm-marker__ring"></span>
                <span class="lotm-marker__glyph">${glyph(category)}</span>
+               ${hasPlan ? '<span class="lotm-marker__plan" aria-hidden="true">⌖</span>' : ''}
              </div>`,
       iconSize: [40, 40],
       iconAnchor: [20, 20],

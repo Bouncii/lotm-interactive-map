@@ -8,7 +8,8 @@ interface Props {
   volume: VolumeId;
   activeCategories: Set<LocationCategory>;
   onToggleCategory: (c: LocationCategory) => void;
-  showJourney: boolean;
+  /** `null` : option indisponible sur cette carte. */
+  showJourney: boolean | null;
   onToggleJourney: () => void;
   spoilerMode: SpoilerMode;
   onSpoilerModeChange: (m: SpoilerMode) => void;
@@ -30,6 +31,7 @@ export function ControlPanel({
       <ul className="filter-list">
         {CATEGORIES.map(({ id, label, icon: Icon }) => {
           const all = locations.filter((l) => l.category === id);
+          if (all.length === 0) return null;
           const known = all.filter((l) => isRevealed(l, volume)).length;
           const active = activeCategories.has(id);
           return (
@@ -55,14 +57,16 @@ export function ControlPanel({
       </ul>
 
       <h2 className="panel-heading">Options</h2>
-      <button
-        type="button"
-        className={`toggle${showJourney ? ' is-active' : ''}`}
-        aria-pressed={showJourney}
-        onClick={onToggleJourney}
-      >
-        <Footprints size={15} /> Parcours de Klein
-      </button>
+      {showJourney !== null && (
+        <button
+          type="button"
+          className={`toggle${showJourney ? ' is-active' : ''}`}
+          aria-pressed={showJourney}
+          onClick={onToggleJourney}
+        >
+          <Footprints size={15} /> Parcours de Klein
+        </button>
+      )}
 
       <div className="segmented" role="radiogroup" aria-label="Lieux non encore révélés">
         <button

@@ -1,4 +1,4 @@
-import { Lock, MapPin, Scroll, Users, X } from 'lucide-react';
+import { Lock, Map as MapIcon, MapPin, Scroll, Users, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { categoryById } from '../data/categories';
 import type { LotmLocation, VolumeId } from '../data/types';
@@ -8,9 +8,11 @@ interface Props {
   location: LotmLocation | null;
   volume: VolumeId;
   onClose: () => void;
+  /** Présent si le lieu est une ville dont on peut ouvrir le plan. */
+  onOpenCity?: () => void;
 }
 
-export function LoreDrawer({ location, volume, onClose }: Props) {
+export function LoreDrawer({ location, volume, onClose, onOpenCity }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
@@ -19,12 +21,14 @@ export function LoreDrawer({ location, volume, onClose }: Props) {
 
   return (
     <aside className={`drawer${location ? ' is-open' : ''}`} aria-hidden={!location} aria-label="Dossier du lieu">
-      {location && <DrawerContent key={location.id} location={location} volume={volume} onClose={onClose} />}
+      {location && (
+        <DrawerContent key={location.id} location={location} volume={volume} onClose={onClose} onOpenCity={onOpenCity} />
+      )}
     </aside>
   );
 }
 
-function DrawerContent({ location, volume, onClose }: { location: LotmLocation; volume: VolumeId; onClose: () => void }) {
+function DrawerContent({ location, volume, onClose, onOpenCity }: Omit<Props, 'location'> & { location: LotmLocation }) {
   const category = categoryById[location.category];
   const events = splitByVolume(location.events, volume);
   const characters = splitByVolume(location.characters, volume);
@@ -72,6 +76,12 @@ function DrawerContent({ location, volume, onClose }: { location: LotmLocation; 
           <dd>Volume {location.volume}</dd>
         </div>
       </dl>
+
+      {onOpenCity && (
+        <button type="button" className="dossier__open-city" onClick={onOpenCity}>
+          <MapIcon size={16} /> Ouvrir le plan de {location.name}
+        </button>
+      )}
 
       <section className="dossier__section">
         <p className="dossier__description">{location.description}</p>

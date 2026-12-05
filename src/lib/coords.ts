@@ -1,17 +1,16 @@
 import type { LatLngTuple } from 'leaflet';
-import { MAP_CONFIG } from '../config/map';
-import type { MapPoint } from '../data/types';
+import type { MapImage, MapPoint } from '../data/types';
 
 /** Pixels [y depuis le haut, x] → LatLng Leaflet en CRS.Simple (y depuis le bas). */
-export const toLatLng = ([y, x]: MapPoint): LatLngTuple => [MAP_CONFIG.height - y, x];
+export const toLatLng = ([y, x]: MapPoint, img: MapImage): LatLngTuple => [img.height - y, x];
 
 /** LatLng Leaflet → pixels [y depuis le haut, x], arrondis. */
-export const toMapPoint = (lat: number, lng: number): MapPoint => [
-  Math.round(MAP_CONFIG.height - lat),
+export const toMapPoint = (lat: number, lng: number, img: MapImage): MapPoint => [
+  Math.round(img.height - lat),
   Math.round(lng),
 ];
 
-export const MAP_BOUNDS: [LatLngTuple, LatLngTuple] = [
+export const boundsOf = (img: MapImage): [LatLngTuple, LatLngTuple] => [
   [0, 0],
-  [MAP_CONFIG.height, MAP_CONFIG.width],
+  [img.height, img.width],
 ];

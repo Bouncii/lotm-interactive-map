@@ -24,6 +24,7 @@
 
   /* Couleurs par catégorie */
   --cat-city: var(--gold);
+  --cat-landmark: #c9b48a;
   --cat-occult: #9b7fd1;
   --cat-sea: #5f8fb8;
   --cat-organization: var(--crimson-bright);
@@ -66,6 +67,7 @@ button {
 }
 
 .cat-city { --cat: var(--cat-city); }
+.cat-landmark { --cat: var(--cat-landmark); }
 .cat-occult { --cat: var(--cat-occult); }
 .cat-sea { --cat: var(--cat-sea); }
 .cat-organization { --cat: var(--cat-organization); }
@@ -613,6 +615,92 @@ button {
   border-top-color: var(--gold-dim);
 }
 
+/* Ville disposant d'un plan */
+.lotm-marker.has-plan .lotm-marker__ring {
+  inset: 2px;
+  border-width: 2px;
+  box-shadow: 0 0 0 3px rgba(11, 14, 20, 0.7), 0 0 0 5px var(--cat), 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.lotm-marker__plan {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--crimson);
+  border: 1px solid var(--gold);
+  color: var(--parchment);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.region-label--district span {
+  font-size: calc(13px * var(--label-scale, 1));
+  color: var(--gold);
+  opacity: 0.7;
+  letter-spacing: 0.25em;
+}
+
+.region-label--sea span {
+  font-family: var(--font-body);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.2em;
+  font-size: calc(15px * var(--label-scale, 1));
+  color: #7fa3c4;
+  opacity: 0.7;
+}
+
+/* ---------- Fil d'Ariane (plan de ville) ---------- */
+.breadcrumb {
+  position: absolute;
+  z-index: 1000;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 6px;
+  background: rgba(18, 23, 34, 0.92);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+.breadcrumb__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: 14px;
+}
+
+.breadcrumb__back:hover {
+  border-color: var(--gold);
+  background: rgba(197, 160, 89, 0.12);
+}
+
+.breadcrumb__sep {
+  color: var(--gold-dim);
+}
+
+.breadcrumb__current {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  padding-right: 6px;
+}
+
 /* ---------- Panneau de contrôle ---------- */
 .control-panel {
   position: absolute;
@@ -1052,6 +1140,28 @@ button {
   font-style: italic;
   font-size: 13px;
   color: #7a6748;
+}
+
+.dossier__open-city {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border: 1px solid var(--crimson);
+  border-radius: var(--radius);
+  background: rgba(138, 28, 28, 0.08);
+  color: var(--crimson);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dossier__open-city:hover {
+  background: rgba(138, 28, 28, 0.16);
 }
 
 /* ---------- Responsive ---------- */
