@@ -12,7 +12,6 @@ import { LOTM_LOCATIONS } from './data/lotmLocations';
 import { REGION_LABELS } from './data/regions';
 import type { LocationCategory, LotmLocation, VolumeId } from './data/types';
 import { MAX_VOLUME } from './data/volumes';
-import { isRevealed, type SpoilerMode } from './lib/spoilers';
 import { useCityRoute } from './lib/useCityRoute';
 import { usePersistentState } from './lib/usePersistentState';
 
@@ -34,18 +33,8 @@ if (import.meta.env.DEV) {
 }
 
 export default function App() {
-  // Volume 1 par défaut : on suppose le pire (lecteur débutant).
+  // Progression de lecture : mémorisée, mais reliée à rien pour l'instant.
   const [volume, setVolume] = usePersistentState<VolumeId>('lotm.volume', 1, isVolume);
-  const [spoilerMode, setSpoilerMode] = usePersistentState<SpoilerMode>(
-    'lotm.spoilerMode',
-    'fog',
-    (v): v is SpoilerMode => v === 'fog' || v === 'hide',
-  );
-  const [showJourney, setShowJourney] = usePersistentState<boolean>(
-    'lotm.showJourney',
-    true,
-    (v): v is boolean => typeof v === 'boolean',
-  );
   const [activeCategories, setActiveCategories] = useState<Set<LocationCategory>>(
     () => new Set(CATEGORIES.map((c) => c.id)),
   );
@@ -53,12 +42,12 @@ export default function App() {
   const [focus, setFocus] = useState<{ view: string | null; focus: FocusRequest } | null>(null);
   const [routeCityId, navigate] = useCityRoute();
 
-  // Une ville non encore révélée (ou sans plan) n'est pas accessible, même par l'URL.
+  // Une ville sans plan n'est pas accessible, même par l'URL.
   const city = useMemo(() => {
     const plan = routeCityId ? cityMapById.get(routeCityId) : undefined;
     const loc = plan && locationById.get(plan.cityId);
-    return plan && loc && isRevealed(loc, volume) ? { plan, loc } : null;
-  }, [routeCityId, volume]);
+    return plan && loc ? { plan, loc } : null;
+  }, [routeCityId]);
 
   useEffect(() => {
     if (routeCityId && !city) navigate(null);
@@ -69,15 +58,7 @@ export default function App() {
     [city],
   );
 
-  const selected = useMemo(() => {
-    const loc = selectedId ? locationById.get(selectedId) : undefined;
-    return loc && isRevealed(loc, volume) ? loc : null;
-  }, [selectedId, volume]);
-
-  // Si le lecteur recule dans les volumes, on referme un dossier devenu spoiler.
-  useEffect(() => {
-    if (selectedId && !selected) setSelectedId(null);
-  }, [selected, selectedId]);
+  const selected = selectedId ? (locationById.get(selectedId) ?? null) : null;
 
   const toggleCategory = useCallback((c: LocationCategory) => {
     setActiveCategories((prev) => {
@@ -136,7 +117,7 @@ export default function App() {
           </div>
         </div>
         <VolumeSelector volume={volume} onChange={setVolume} />
-        <SearchBar locations={LOTM_LOCATIONS} volume={volume} onPick={focusLocation} />
+        <SearchBar locations={LOTM_LOCATIONS} onPick={focusLocation} />
       </header>
 
       <main className="stage">
@@ -146,12 +127,9 @@ export default function App() {
           image={city?.plan ?? WORLD_MAP}
           locations={viewLocations}
           labels={city?.plan.labels ?? REGION_LABELS}
-          volume={volume}
-          spoilerMode={spoilerMode}
           activeCategories={activeCategories}
           selectedId={selected?.id ?? null}
           citiesWithPlan={citiesWithPlan}
-          journey={city ? undefined : { visible: showJourney, locations: LOTM_LOCATIONS }}
           focus={focus && focus.view === (city?.plan.cityId ?? null) ? focus.focus : null}
           onSelect={handleSelect}
         />
@@ -159,17 +137,11 @@ export default function App() {
         {city && <Breadcrumb cityName={city.loc.name} onBack={backToWorld} />}
         <ControlPanel
           locations={viewLocations}
-          volume={volume}
           activeCategories={activeCategories}
           onToggleCategory={toggleCategory}
-          showJourney={city ? null : showJourney}
-          onToggleJourney={() => setShowJourney((s) => !s)}
-          spoilerMode={spoilerMode}
-          onSpoilerModeChange={setSpoilerMode}
         />
         <LoreDrawer
           location={selected}
-          volume={volume}
           onClose={closeDrawer}
           onOpenCity={
             selected && citiesWithPlan.has(selected.id) && city?.plan.cityId !== selected.id

@@ -489,41 +489,6 @@ button {
   border-radius: 8px;
 }
 
-/* Brouillard Gris (lieux non révélés) */
-.lotm-fog {
-  transform: scale(var(--marker-scale, 1));
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-}
-
-.lotm-fog__cloud {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 30% 40%, rgba(154, 160, 180, 0.55), transparent 55%),
-    radial-gradient(circle at 70% 60%, rgba(154, 160, 180, 0.45), transparent 55%),
-    radial-gradient(circle at 50% 50%, rgba(120, 125, 140, 0.5), transparent 70%);
-  filter: blur(6px);
-  animation: fog-drift 7s ease-in-out infinite alternate;
-}
-
-.lotm-fog__mark {
-  position: relative;
-  font-family: var(--font-display);
-  font-size: 18px;
-  color: rgba(226, 213, 181, 0.55);
-  filter: blur(0.6px);
-}
-
-@keyframes fog-drift {
-  from { transform: translate(-3px, 1px) scale(0.95); opacity: 0.75; }
-  to { transform: translate(3px, -2px) scale(1.08); opacity: 1; }
-}
-
 /* Étiquettes de régions */
 .region-label {
   background: none;
@@ -558,28 +523,6 @@ button {
   color: var(--gold);
 }
 
-.region-label--sealed span {
-  font-size: calc(13px * var(--label-scale, 1));
-  color: var(--mist);
-  filter: blur(1.2px);
-  font-style: italic;
-  letter-spacing: 0.2em;
-}
-
-/* Parcours de Klein */
-.journey-path {
-  animation: journey-dash 1.4s linear infinite;
-  filter: drop-shadow(0 0 3px rgba(138, 28, 28, 0.9));
-}
-
-.journey-path--current {
-  filter: drop-shadow(0 0 4px rgba(197, 160, 89, 0.9));
-}
-
-@keyframes journey-dash {
-  to { stroke-dashoffset: -22; }
-}
-
 /* Info-bulles */
 .lotm-tooltip.leaflet-tooltip {
   display: flex;
@@ -604,14 +547,6 @@ button {
 .lotm-tooltip em {
   color: var(--gold);
   font-size: 12px;
-}
-
-.lotm-tooltip--fog.leaflet-tooltip {
-  border-color: var(--mist);
-}
-
-.lotm-tooltip--fog em {
-  color: var(--mist);
 }
 
 .leaflet-tooltip-top.lotm-tooltip::before {
@@ -810,62 +745,6 @@ button {
   color: var(--parchment-dim);
 }
 
-.filter__sealed {
-  margin-left: 3px;
-  color: var(--mist);
-  opacity: 0.6;
-}
-
-.toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 7px 10px;
-  border: 1px solid var(--gold-dim);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--parchment-dim);
-  font-size: 14px;
-  transition: all 0.2s ease;
-}
-
-.toggle.is-active {
-  border-color: var(--crimson-bright);
-  background: rgba(138, 28, 28, 0.25);
-  color: var(--parchment);
-}
-
-.segmented {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-top: 8px;
-  border: 1px solid var(--gold-dim);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.segmented button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 6px 4px;
-  border: 0;
-  background: transparent;
-  color: var(--parchment-dim);
-  font-size: 13px;
-}
-
-.segmented button + button {
-  border-left: 1px solid var(--gold-dim);
-}
-
-.segmented button.is-active {
-  background: rgba(154, 160, 180, 0.18);
-  color: var(--parchment);
-}
-
 /* ---------- Tiroir : dossier de lore ---------- */
 .drawer {
   position: absolute;
@@ -993,23 +872,6 @@ button {
   font-size: 15px;
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tags li {
-  padding: 1px 7px;
-  border: 1px solid rgba(42, 33, 22, 0.35);
-  border-radius: 2px;
-  font-size: 13px;
-  background: rgba(255, 250, 235, 0.35);
-}
-
 .dossier__section {
   margin-top: 18px;
 }
@@ -1046,105 +908,6 @@ button {
   font-size: 46px;
   line-height: 0.8;
   color: var(--crimson);
-}
-
-.characters {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 4px;
-}
-
-.characters li {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 3px 0;
-  border-bottom: 1px dotted rgba(42, 33, 22, 0.3);
-}
-
-.characters em {
-  color: #6b5634;
-  font-size: 14px;
-}
-
-.sealed-inline {
-  color: #6b6f80;
-  font-style: italic;
-  justify-content: flex-start !important;
-  align-items: center;
-  gap: 6px !important;
-}
-
-.timeline {
-  margin: 0;
-  padding: 0 0 0 18px;
-  list-style: none;
-  border-left: 2px solid rgba(138, 28, 28, 0.4);
-}
-
-.timeline__item {
-  position: relative;
-  padding: 0 0 14px 6px;
-}
-
-.timeline__item::before {
-  content: '';
-  position: absolute;
-  left: -26px;
-  top: 4px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--parchment);
-  border: 2px solid var(--crimson);
-}
-
-.timeline__vol {
-  font-family: var(--font-display);
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  color: var(--crimson);
-}
-
-.timeline__item h4 {
-  margin: 2px 0 4px;
-  font-size: 17px;
-}
-
-.timeline__item p {
-  margin: 0;
-  line-height: 1.5;
-}
-
-.timeline__item--sealed::before {
-  border-color: #6b6f80;
-  background: #c9c4b6;
-}
-
-.timeline__item--sealed .timeline__vol {
-  color: #6b6f80;
-}
-
-.redacted {
-  color: #3a3a42;
-  filter: blur(3px);
-  user-select: none;
-  letter-spacing: -1px;
-}
-
-.seal {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  padding: 2px 8px;
-  background: rgba(60, 62, 72, 0.12);
-  border: 1px dashed #6b6f80;
-  color: #4b4f60;
-  font-size: 13px;
-  font-style: italic;
 }
 
 .dossier__footer {

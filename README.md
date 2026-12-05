@@ -1,6 +1,6 @@
 # Lord of the Mysteries — Carte interactive
 
-Atlas interactif de l'univers de *Lord of the Mysteries* (Cuttlefish That Loves Diving), avec un système anti-spoiler basé sur la progression de lecture.
+Atlas interactif de l'univers de *Lord of the Mysteries* (Cuttlefish That Loves Diving). Pour l'instant, l'atlas ne couvre que la géographie : continents, pays, reliefs, mers, villes et îles.
 
 **Stack :** Vite · React 19 · TypeScript · Leaflet / react-leaflet (`CRS.Simple`) · lucide-react · CSS pur (variables de thème).
 
@@ -15,13 +15,12 @@ npm run build      # build de production dans dist/
 
 ## Fonctionnalités
 
-- **Carte** : zoom et déplacement fluides, marqueurs par catégorie avec halo au survol, étiquettes de régions.
-- **Filtres** : Villes & Capitales, Sites Occultes / Ruines, Mers & Îles, Organisations Secrètes, Événements Clés.
-- **Anti-spoiler** : sélecteur de volume (I à VIII) mémorisé dans le navigateur. Les lieux futurs sont affichés sous le *Brouillard Gris* ou masqués. Les événements et identités futurs sont caviardés dans les dossiers, et leur texte n'est jamais injecté dans la page.
-- **Dossier de lore** : panneau latéral façon archives des Nighthawks (région, affiliations, personnes liées, chronologie).
-- **Parcours de Klein** : tracé pointillé animé, segment par segment selon le volume.
-- **Plans de ville** : cliquer sur une ville marquée d'un badge (Tingen, Backlund) ouvre son plan avec ses quartiers et ses lieux internes. L'URL suit la navigation (`#/ville/tingen`), donc le bouton Retour fonctionne.
-- **Recherche** : par lieu, alias, faction ou personnage (sans spoiler), avec recentrage `flyTo`.
+- **Carte** : zoom et déplacement fluides, marqueurs par catégorie avec halo au survol, étiquettes de pays, mers, reliefs et régions.
+- **Filtres** : Villes & Ports, Mers & Îles.
+- **Dossier** : panneau latéral façon archives des Nighthawks (région, description).
+- **Plans de ville** : cliquer sur une ville marquée d'un badge (Tingen, Backlund) ouvre son plan avec ses quartiers. L'URL suit la navigation (`#/ville/tingen`), donc le bouton Retour fonctionne.
+- **Recherche** : par nom, alias ou région, avec recentrage `flyTo`.
+- **Ma lecture** : sélecteur de volume (I à VIII) mémorisé dans le navigateur. Il n'agit encore sur rien.
 
 ## Ajouter un lieu
 
@@ -33,9 +32,8 @@ Autres données :
 
 | Fichier | Contenu |
 | --- | --- |
-| `src/data/regions.ts` | Étiquettes de pays, mers et continents |
+| `src/data/regions.ts` | Étiquettes de pays, mers, reliefs et continents |
 | `src/data/cityMaps.ts` | Plans de ville : image, dimensions, étiquettes de quartiers |
-| `src/data/kleinJourney.ts` | Étapes du parcours de Klein |
 | `src/data/volumes.ts` | Liste des volumes |
 | `src/data/categories.ts` | Catégories et icônes |
 
@@ -43,7 +41,7 @@ Autres données :
 
 1. Déposer l'image dans `public/maps/cities/`.
 2. Ajouter une entrée dans `src/data/cityMaps.ts`, avec `cityId` égal à l'`id` de la ville dans `lotmLocations.ts`.
-3. Placer les lieux internes avec `cityId: '<id>'`. Leurs `coords` sont alors relatives au plan.
+3. Pour placer un lieu sur le plan, lui donner `cityId: '<id>'`. Ses `coords` sont alors relatives au plan.
 
 ## Utiliser sa propre image de carte
 

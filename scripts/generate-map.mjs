@@ -135,7 +135,6 @@ const rivers = ringsPath(geo.rivers);
 const ice = ringsPath(geo.ice);
 const highlands = (geo.terrain ?? []).map((t) => ringsPath(t.rings)).join('');
 
-const SPIRIT = { cx: 4350, cy: 2040, r: 210 };
 const CARTOUCHE = { x: 120, y: 1980, w: 1150, h: 300 };
 
 const svg = `<?xml version="1.0" encoding="UTF-8"?>
@@ -150,11 +149,6 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
       <stop offset="0%" stop-color="#c9d2dc" />
       <stop offset="100%" stop-color="#8e9bab" />
     </linearGradient>
-    <radialGradient id="spirit" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#2a2340" />
-      <stop offset="70%" stop-color="#16122a" />
-      <stop offset="100%" stop-color="#0b0e14" />
-    </radialGradient>
     <pattern id="hatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
       <line x1="0" y1="0" x2="0" y2="18" stroke="#e2d5b5" stroke-opacity="0.05" stroke-width="3" />
     </pattern>
@@ -165,17 +159,12 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
       <circle cx="3" cy="3" r="1.4" fill="#e2d5b5" fill-opacity="0.16" />
       <circle cx="10" cy="10" r="1.4" fill="#e2d5b5" fill-opacity="0.16" />
     </pattern>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="10" result="b" />
-      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-    </filter>
     <filter id="mist" x="-10%" y="-10%" width="120%" height="120%">
       <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="3" seed="7" />
       <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.55  0 0 0 0 0.6  0 0 0 0.6 -0.15" />
       <feComposite in2="SourceGraphic" operator="in" />
     </filter>
     <clipPath id="landClip"><path d="${allLand}" /></clipPath>
-    <clipPath id="spiritClip"><circle cx="${SPIRIT.cx}" cy="${SPIRIT.cy}" r="${SPIRIT.r}" /></clipPath>
   </defs>
 
   <style>
@@ -196,7 +185,6 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     .cartouche-title { font: 700 54px 'Cinzel', serif; fill: #e2d5b5; letter-spacing: 5px; }
     .cartouche-sub { font: italic 28px 'IM Fell English', serif; fill: #c5a059; }
     .cartouche-credit { font: italic 21px 'IM Fell English', serif; fill: #b8ab8c; }
-    .spirit-title { font: italic 26px 'IM Fell English', serif; fill: #b9a7e6; }
   </style>
 
   <!-- Océan -->
@@ -230,16 +218,6 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <!-- Banquise -->
   <path d="${ice}" fill="url(#ice)" stroke="#e2d5b5" stroke-opacity="0.6" stroke-width="2" />
   <path d="${ice}" fill="url(#hatch)" />
-
-  <!-- Médaillon : au-delà du réel (monde des esprits / brouillard gris) -->
-  <g>
-    <circle cx="${SPIRIT.cx}" cy="${SPIRIT.cy}" r="${SPIRIT.r + 22}" fill="none" stroke="#c5a059" stroke-width="1.5" stroke-dasharray="3 9" />
-    <circle cx="${SPIRIT.cx}" cy="${SPIRIT.cy}" r="${SPIRIT.r}" fill="url(#spirit)" stroke="#c5a059" stroke-width="4" filter="url(#glow)" />
-    <g clip-path="url(#spiritClip)">
-      <rect x="${SPIRIT.cx - SPIRIT.r}" y="${SPIRIT.cy - SPIRIT.r}" width="${SPIRIT.r * 2}" height="${SPIRIT.r * 2}" fill="#8c8c9c" filter="url(#mist)" opacity="0.6" />
-    </g>
-    <text x="${SPIRIT.cx}" y="${SPIRIT.cy + SPIRIT.r + 60}" text-anchor="middle" class="spirit-title">Au-delà du réel</text>
-  </g>
 
   ${compass(3500, 1830, 95)}
 

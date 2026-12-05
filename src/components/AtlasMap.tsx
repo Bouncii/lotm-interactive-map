@@ -1,13 +1,11 @@
 import L from 'leaflet';
 import { useEffect } from 'react';
-import { ImageOverlay, MapContainer, Marker, Polyline, Tooltip, ZoomControl, useMap, useMapEvents } from 'react-leaflet';
+import { ImageOverlay, MapContainer, Marker, Tooltip, ZoomControl, useMap, useMapEvents } from 'react-leaflet';
 import { ZOOM } from '../config/map';
 import { categoryById } from '../data/categories';
-import { KLEIN_JOURNEY } from '../data/kleinJourney';
-import type { LocationCategory, LotmLocation, MapImage, MapPoint, RegionLabel, VolumeId } from '../data/types';
+import type { LocationCategory, LotmLocation, MapImage, MapPoint, RegionLabel } from '../data/types';
 import { boundsOf, toLatLng, toMapPoint } from '../lib/coords';
-import { fogIcon, locationIcon, regionIcon } from '../lib/markerIcons';
-import { isRevealed, type SpoilerMode } from '../lib/spoilers';
+import { locationIcon, regionIcon } from '../lib/markerIcons';
 
 export interface FocusRequest {
   point: MapPoint;
@@ -21,14 +19,10 @@ interface Props {
   /** Lieux placés sur CETTE carte. */
   locations: LotmLocation[];
   labels: RegionLabel[];
-  volume: VolumeId;
-  spoilerMode: SpoilerMode;
   activeCategories: Set<LocationCategory>;
   selectedId: string | null;
   /** Villes disposant d'un plan (badge et clic d'entrée). */
   citiesWithPlan: Set<string>;
-  /** Tracé du parcours de Klein (carte du monde uniquement). */
-  journey?: { visible: boolean; locations: LotmLocation[] };
   focus: FocusRequest | null;
   onSelect: (location: LotmLocation) => void;
 }
@@ -37,12 +31,9 @@ export function AtlasMap({
   image,
   locations,
   labels,
-  volume,
-  spoilerMode,
   activeCategories,
   selectedId,
   citiesWithPlan,
-  journey,
   focus,
   onSelect,
 }: Props) {
@@ -69,96 +60,34 @@ export function AtlasMap({
       <FocusController focus={focus} image={image} />
       {import.meta.env.DEV && <CoordinatePicker image={image} />}
 
-      {labels.map((r) =>
-        isRevealed(r, volume) ? (
-          <Marker
-            key={r.id}
-            position={toLatLng(r.coords, image)}
-            interactive={false}
-            keyboard={false}
-            icon={regionIcon(r.name, r.kind)}
-          />
-        ) : spoilerMode === 'fog' ? (
-          <Marker
-            key={r.id}
-            position={toLatLng(r.coords, image)}
-            interactive={false}
-            keyboard={false}
-            icon={regionIcon('Terres inconnues', 'sealed')}
-          />
-        ) : null,
-      )}
-
-      {journey?.visible && <JourneyLayer locations={journey.locations} volume={volume} image={image} />}
+      {labels.map((r) => (
+        <Marker
+          key={r.id}
+          position={toLatLng(r.coords, image)}
+          interactive={false}
+          keyboard={false}
+          icon={regionIcon(r.name, r.kind)}
+        />
+      ))}
 
       {filtered.map((loc) => {
-        if (isRevealed(loc, volume)) {
-          const hasPlan = citiesWithPlan.has(loc.id);
-          return (
-            <Marker
-              key={loc.id}
-              position={toLatLng(loc.coords, image)}
-              icon={locationIcon(loc.category, loc.id === selectedId, hasPlan)}
-              zIndexOffset={hasPlan ? 800 : loc.id === selectedId ? 1000 : 0}
-              eventHandlers={{ click: () => onSelect(loc) }}
-            >
-              <Tooltip direction="top" offset={[0, -18]} className="lotm-tooltip">
-                <strong>{loc.name}</strong>
-                <em>{hasPlan ? 'Cliquer pour ouvrir le plan de la ville' : categoryById[loc.category].label}</em>
-              </Tooltip>
-            </Marker>
-          );
-        }
-        if (spoilerMode === 'hide') return null;
+        const hasPlan = citiesWithPlan.has(loc.id);
         return (
-          <Marker key={loc.id} position={toLatLng(loc.coords, image)} icon={fogIcon} zIndexOffset={-500}>
-            <Tooltip direction="top" offset={[0, -22]} className="lotm-tooltip lotm-tooltip--fog">
-              <strong>Brouillard Gris</strong>
-              <em>Révélé au Volume {loc.volume}</em>
+          <Marker
+            key={loc.id}
+            position={toLatLng(loc.coords, image)}
+            icon={locationIcon(loc.category, loc.id === selectedId, hasPlan)}
+            zIndexOffset={hasPlan ? 800 : loc.id === selectedId ? 1000 : 0}
+            eventHandlers={{ click: () => onSelect(loc) }}
+          >
+            <Tooltip direction="top" offset={[0, -18]} className="lotm-tooltip">
+              <strong>{loc.name}</strong>
+              <em>{hasPlan ? 'Cliquer pour ouvrir le plan de la ville' : categoryById[loc.category].label}</em>
             </Tooltip>
           </Marker>
         );
       })}
     </MapContainer>
-  );
-}
-
-function JourneyLayer({ locations, volume, image }: { locations: LotmLocation[]; volume: VolumeId; image: MapImage }) {
-  const byId = new Map(locations.map((l) => [l.id, l]));
-  const segments = KLEIN_JOURNEY.slice(1)
-    .map((stop, i) => ({ from: KLEIN_JOURNEY[i], to: stop }))
-    .filter(({ to }) => isRevealed(to, volume));
-
-  return (
-    <>
-      {segments.map(({ from, to }, i) => {
-        const a = byId.get(from.locationId);
-        const b = byId.get(to.locationId);
-        if (!a || !b) return null;
-        const current = to.volume === volume;
-        return (
-          <Polyline
-            key={`${from.locationId}-${to.locationId}-${i}`}
-            positions={[toLatLng(a.coords, image), toLatLng(b.coords, image)]}
-            pathOptions={{
-              className: `journey-path${current ? ' journey-path--current' : ''}`,
-              color: current ? '#c5a059' : '#8a1c1c',
-              weight: current ? 3 : 2.5,
-              dashArray: '10 12',
-            }}
-          >
-            <Tooltip sticky className="lotm-tooltip">
-              <strong>
-                {a.name} → {b.name}
-              </strong>
-              <em>
-                Vol. {to.volume} · {to.identity}
-              </em>
-            </Tooltip>
-          </Polyline>
-        );
-      })}
-    </>
   );
 }
 

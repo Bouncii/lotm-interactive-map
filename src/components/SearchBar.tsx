@@ -1,22 +1,21 @@
 import { Search, X } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { categoryById } from '../data/categories';
-import type { LotmLocation, VolumeId } from '../data/types';
-import { searchLocations } from '../lib/spoilers';
+import type { LotmLocation } from '../data/types';
+import { searchLocations } from '../lib/search';
 
 interface Props {
   locations: LotmLocation[];
-  volume: VolumeId;
   onPick: (location: LotmLocation) => void;
 }
 
-export function SearchBar({ locations, volume, onPick }: Props) {
+export function SearchBar({ locations, onPick }: Props) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const listId = useId();
 
-  const hits = useMemo(() => searchLocations(locations, query, volume), [locations, query, volume]);
+  const hits = useMemo(() => searchLocations(locations, query), [locations, query]);
 
   const pick = (loc: LotmLocation) => {
     onPick(loc);
@@ -30,7 +29,7 @@ export function SearchBar({ locations, volume, onPick }: Props) {
       <input
         type="search"
         className="search__input"
-        placeholder="Lieu, faction, personnage…"
+        placeholder="Ville, mer, île…"
         value={query}
         role="combobox"
         aria-expanded={open && hits.length > 0}

@@ -26,7 +26,7 @@ const glyph = (category: LocationCategory) => GLYPHS[category];
 
 const iconCache = new Map<string, L.DivIcon>();
 
-/** Icône d'un lieu révélé. */
+/** Icône d'un lieu. */
 export function locationIcon(category: LocationCategory, selected: boolean, hasPlan = false) {
   const key = `${category}:${selected}:${hasPlan}`;
   let icon = iconCache.get(key);
@@ -45,14 +45,6 @@ export function locationIcon(category: LocationCategory, selected: boolean, hasP
   }
   return icon;
 }
-
-/** Icône d'un lieu encore sous le Brouillard Gris. */
-export const fogIcon = L.divIcon({
-  className: 'lotm-marker-wrapper',
-  html: `<div class="lotm-fog"><span class="lotm-fog__cloud"></span><span class="lotm-fog__mark">?</span></div>`,
-  iconSize: [56, 56],
-  iconAnchor: [28, 28],
-});
 
 const regionCache = new Map<string, L.DivIcon>();
 
