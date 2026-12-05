@@ -1,7 +1,7 @@
 /** Numéro de volume du roman (1 = Clown … 8 = Fool). */
 export type VolumeId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
-export type LocationCategory = 'capital' | 'city' | 'port';
+export type LocationCategory = 'capital' | 'city' | 'port' | 'church' | 'poi';
 
 /**
  * Coordonnées en pixels sur l'image de la carte : [y, x], origine en HAUT à gauche.

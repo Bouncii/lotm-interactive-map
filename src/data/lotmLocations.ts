@@ -8,7 +8,7 @@
  *    {
  *      id: 'my-place',                      // unique, en kebab-case
  *      name: 'My Place',
- *      category: 'city',                    // capital | city | port
+ *      category: 'city',                    // capital | city | port | church | poi
  *      // cityId: 'tingen',                // optionnel : place le lieu sur le plan de cette ville
  *      coords: [724, 2624],                 // [y, x] en pixels sur l'image, origine en haut à gauche
  *      region: 'Loen Kingdom',
@@ -428,14 +428,6 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     description: 'A large mountainous island north-east of the Loen Kingdom, which gave its name to the Sonia Sea.',
   },
   {
-    id: 'pasu-island',
-    name: 'Pasu Island',
-    category: 'port',
-    coords: [786, 2852],
-    region: 'Sonia Sea, off Backlund',
-    description: 'An island in the Sonia Sea, east of Backlund.',
-  },
-  {
     id: 'dinos-island',
     name: 'Dinos Island',
     category: 'port',
@@ -476,5 +468,65 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     region: 'Fog Sea, south of the Aurak Archipelago',
     description:
       'A small island in the south of the Fog Sea, west of the Berserk Sea. The detailed map also labels it Emerald Island.',
+  },
+
+  // ───────────────────────── QG des Églises ─────────────────────────
+  {
+    id: 'great-twilight-hall',
+    name: 'Great Twilight Hall',
+    aliases: ['Church of Combat'],
+    category: 'church',
+    coords: [438, 2375],
+    region: 'Feysac Empire — St. Millom',
+    description: 'Headquarters of the Church of Combat, beside St. Millom, the capital of the Feysac Empire.',
+  },
+  {
+    id: 'cathedral-of-serenity',
+    name: 'Cathedral of Serenity',
+    aliases: ['Holy Cathedral', 'Church of the Evernight Goddess'],
+    category: 'church',
+    coords: [610, 2614],
+    region: 'Loen Kingdom — Winter County',
+    description:
+      'Headquarters of the Church of the Evernight Goddess, in Winter County in northern Loen, at the foot of the Amantha Mountains.',
+  },
+  {
+    id: 'holy-temple-of-knowledge',
+    name: 'Holy Temple of Knowledge',
+    aliases: ['Church of the God of Knowledge and Wisdom'],
+    category: 'church',
+    coords: [798, 2335],
+    region: 'North Continent — between Intis and Feynapotter',
+    description:
+      'Headquarters of the Church of the God of Knowledge and Wisdom. World map 2.1 places it in Masin; the detailed map draws it next to Azshara, the capital of Lenburg.',
+  },
+  {
+    id: 'chasm-of-storm',
+    name: 'Chasm of Storm',
+    aliases: ['Pasu Island', 'Church of the Lord of Storms', 'Holy Altar'],
+    category: 'church',
+    coords: [786, 2852],
+    region: 'Sonia Sea — Pasu Island',
+    description: 'Headquarters of the Church of the Lord of Storms, on Pasu Island in the Sonia Sea, east of Backlund.',
+  },
+
+  // ───────────────────────── Points d'intérêt ─────────────────────────
+  {
+    id: 'giant-kings-court',
+    name: "Giant King's Court",
+    category: 'poi',
+    coords: [745, 3833],
+    region: 'Forsaken Land of the Gods — west',
+    description:
+      "A site in the mountains of the western Forsaken Land of the Gods, between Dawn Town and Afternoon Town, west of the City of Silver.",
+  },
+  {
+    id: 'chernobyl',
+    name: 'Chernobyl',
+    category: 'poi',
+    coords: [591, 4214],
+    region: 'Forsaken Land of the Gods',
+    description:
+      'A circular zone blurred out on the detailed map, in the heart of the Forsaken Land of the Gods, north of its name.',
   },
 ];

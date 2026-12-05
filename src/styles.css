@@ -28,6 +28,8 @@
   --cat-landmark: #c9b48a;
   --cat-occult: #9b7fd1;
   --cat-port: #5f8fb8;
+  --cat-church: #b48ee0;
+  --cat-poi: #6fc29a;
   --cat-organization: var(--crimson-bright);
   --cat-event: #d9822b;
 
@@ -72,6 +74,8 @@ button {
 .cat-landmark { --cat: var(--cat-landmark); }
 .cat-occult { --cat: var(--cat-occult); }
 .cat-port { --cat: var(--cat-port); }
+.cat-church { --cat: var(--cat-church); }
+.cat-poi { --cat: var(--cat-poi); }
 .cat-organization { --cat: var(--cat-organization); }
 .cat-event { --cat: var(--cat-event); }
 

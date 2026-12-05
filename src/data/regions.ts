@@ -44,8 +44,8 @@ export const REGION_LABELS: RegionLabel[] = [
   { id: 'rorsted', name: 'Rorsted Archipelago', kind: 'sea', coords: [950, 2950] },
   // Terres Abandonnées des Dieux
   { id: 'forsaken-land', name: 'Forsaken Land of the Gods', kind: 'continent', coords: [900, 4350] },
-  { id: 'nation-gold', name: 'Nation of Gold', kind: 'country', coords: [640, 3960] },
-  { id: 'kingdom-silver', name: 'Kingdom of Silver', kind: 'country', coords: [690, 4160] },
+  { id: 'nation-gold', name: 'Nation of Gold', kind: 'country', coords: [647, 3801] },
+  { id: 'kingdom-silver', name: 'Kingdom of Silver', kind: 'country', coords: [721, 3996] },
   { id: 'west-continent', name: 'Western Continent', kind: 'continent', coords: [625, 375] },
   // Parallèles (les lignes sont dessinées dans la carte, voir scripts/generate-map.mjs)
   { id: 'arctic-circle', name: 'Arctic Circle', kind: 'parallel', coords: [356, 470] },
