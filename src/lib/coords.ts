@@ -1,4 +1,4 @@
-import type { LatLngBoundsExpression, LatLngTuple } from 'leaflet';
+import type { LatLngTuple } from 'leaflet';
 import { MAP_CONFIG } from '../config/map';
 import type { MapPoint } from '../data/types';
 
@@ -11,7 +11,7 @@ export const toMapPoint = (lat: number, lng: number): MapPoint => [
   Math.round(lng),
 ];
 
-export const MAP_BOUNDS: LatLngBoundsExpression = [
+export const MAP_BOUNDS: [LatLngTuple, LatLngTuple] = [
   [0, 0],
   [MAP_CONFIG.height, MAP_CONFIG.width],
 ];
