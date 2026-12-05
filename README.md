@@ -20,6 +20,7 @@ npm run build      # build de production dans dist/
 - **Anti-spoiler** : sélecteur de volume (I à VIII) mémorisé dans le navigateur. Les lieux futurs sont affichés sous le *Brouillard Gris* ou masqués. Les événements et identités futurs sont caviardés dans les dossiers, et leur texte n'est jamais injecté dans la page.
 - **Dossier de lore** : panneau latéral façon archives des Nighthawks (région, affiliations, personnes liées, chronologie).
 - **Parcours de Klein** : tracé pointillé animé, segment par segment selon le volume.
+- **Plans de ville** : cliquer sur une ville marquée d'un badge (Tingen, Backlund) ouvre son plan avec ses quartiers et ses lieux internes. L'URL suit la navigation (`#/ville/tingen`), donc le bouton Retour fonctionne.
 - **Recherche** : par lieu, alias, faction ou personnage (sans spoiler), avec recentrage `flyTo`.
 
 ## Ajouter un lieu
@@ -32,15 +33,24 @@ Autres données :
 
 | Fichier | Contenu |
 | --- | --- |
-| `src/data/regions.ts` | Étiquettes de pays et continents |
+| `src/data/regions.ts` | Étiquettes de pays, mers et continents |
+| `src/data/cityMaps.ts` | Plans de ville : image, dimensions, étiquettes de quartiers |
 | `src/data/kleinJourney.ts` | Étapes du parcours de Klein |
 | `src/data/volumes.ts` | Liste des volumes |
 | `src/data/categories.ts` | Catégories et icônes |
 
+## Ajouter un plan de ville
+
+1. Déposer l'image dans `public/maps/cities/`.
+2. Ajouter une entrée dans `src/data/cityMaps.ts`, avec `cityId` égal à l'`id` de la ville dans `lotmLocations.ts`.
+3. Placer les lieux internes avec `cityId: '<id>'`. Leurs `coords` sont alors relatives au plan.
+
 ## Utiliser sa propre image de carte
 
 1. Déposer l'image dans `public/maps/`.
-2. Modifier `imageUrl`, `width` et `height` dans [`src/config/map.ts`](src/config/map.ts).
+2. Modifier `imageUrl`, `width` et `height` de `WORLD_MAP` dans [`src/config/map.ts`](src/config/map.ts).
 3. Repositionner les lieux si les dimensions changent.
 
-La carte fournie (`public/maps/lotm-world.svg`) est générée par `npm run generate:map` à partir de [`scripts/generate-map.mjs`](scripts/generate-map.mjs). La géographie y est stylisée et approximative.
+La carte fournie (`public/maps/lotm-world.svg`) est générée par `npm run generate:map` à partir de [`scripts/generate-map.mjs`](scripts/generate-map.mjs). Les plans de Tingen et Backlund sont générés par `npm run generate:cities`.
+
+Les positions relatives (Loen à l'est, Intis à l'ouest, Sonia à l'est…) suivent les wikis, mais les contours restent stylisés. Pour obtenir les formes exactes, il suffit de remplacer l'image par une carte de référence et de recaler les coordonnées avec Alt+clic.
