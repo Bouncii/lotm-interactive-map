@@ -28,6 +28,11 @@ export interface LotmLocation {
   region: string;
   /** Titre de la page du wiki LotM (lordofthemysteries.fandom.com) liée au lieu. */
   wiki?: string;
+  /**
+   * Volume à partir duquel le lieu apparaît, pour les lieux dont l'existence même est un
+   * spoiler (première citation dans le roman). Absent = visible dès le volume 1.
+   */
+  revealVolume?: VolumeId;
   /** Paragraphes séparés par `\n\n`. */
   description: string;
 }

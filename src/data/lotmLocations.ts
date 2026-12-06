@@ -628,6 +628,8 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
   },
   {
     id: 'fools-cathedral',
+    // L'Église du Fou n'existe qu'à partir du vol. 7 (fondée ch. 1267-1309).
+    revealVolume: 7,
     name: "The Fool's Cathedral",
     aliases: ['New City of Silver', 'Church of the Fool'],
     category: 'church',

@@ -40,10 +40,11 @@ export default function App() {
   const fog = isFogActive(volume);
   /** Lieux connus au tome choisi : ceux de la carte du monde sous le brouillard sont cachés. */
   const knownLocations = useMemo(
-    () => (fog ? LOTM_LOCATIONS.filter(
-            (l) => l.cityId || FOG.visibleIds.includes(l.id) || !isUnderFog(l.coords, WORLD_MAP),
-          ) : LOTM_LOCATIONS),
-    [fog],
+    () =>
+      LOTM_LOCATIONS.filter((l) => !l.revealVolume || volume >= l.revealVolume).filter(
+        (l) => !fog || l.cityId || FOG.visibleIds.includes(l.id) || !isUnderFog(l.coords, WORLD_MAP),
+      ),
+    [fog, volume],
   );
   const worldLabels = useMemo(
     () => (fog ? REGION_LABELS.filter((r) => r.kind === 'parallel' || !isUnderFog(r.coords, WORLD_MAP)) : REGION_LABELS),
