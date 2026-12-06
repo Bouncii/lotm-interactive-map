@@ -35,6 +35,8 @@ export const FOG = {
   /** Nappes ajoutées à la main : [x, y, rayon x, rayon y] en px de carte. */
   extra: [
     [560, 1820, 620, 330], // l'Ouest descend plus bas, vers le sud
+    [1000, 1010, 330, 170], // encoche à l'est du Continent Ouest
+    [120, 1430, 300, 260], // encoche sur le bord gauche de la carte
   ] as [number, number, number, number][],
 };
 
