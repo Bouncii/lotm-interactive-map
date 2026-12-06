@@ -78,7 +78,9 @@ export function SearchBar({ locations, countries, onPick }: Props) {
             const detail =
               target.kind === 'location'
                 ? target.location.region
-                : `Country${target.country.capital ? ` — capital ${target.country.capital}` : ''}`;
+                : target.country.kind === 'continent'
+                  ? 'Continent'
+                  : `Country${target.country.capital ? ` — capital ${target.country.capital}` : ''}`;
             return (
               <li
                 key={targetKey(target)}

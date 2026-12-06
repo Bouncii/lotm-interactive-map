@@ -46,10 +46,10 @@ const fromCountry = (c: CountryInfo): Entry => ({
   key: `country:${c.id}`,
   name: c.name,
   aliases: c.aliases,
-  badge: { label: 'Country', icon: Flag, className: 'cat-country' },
+  badge: { label: c.kind === 'continent' ? 'Continent' : 'Country', icon: Flag, className: 'cat-country' },
   facts: [
     ...(c.capital ? [{ label: 'Capital', icon: Landmark, value: c.capital }] : []),
-    { label: 'Continent', icon: MapPin, value: 'Northern Continent' },
+    ...(c.kind === 'continent' ? [] : [{ label: 'Continent', icon: MapPin, value: c.continent ?? 'Northern Continent' }]),
   ],
   wiki: c.wiki,
   description: c.description,

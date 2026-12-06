@@ -17,7 +17,7 @@ npm run build      # build de production dans dist/
 
 ## Fonctionnalités
 
-- **Carte du monde** : continents, pays, reliefs, mers, fleuves et parallèles. Les frontières sont tracées en rouge et les pays du continent Nord sont cliquables.
+- **Carte du monde** : continents, pays, reliefs, mers, fleuves et parallèles. Les frontières sont tracées en rouge. Les pays du continent Nord sont cliquables, comme le continent Sud (Balam, sans frontière intérieure) et la Terre abandonnée des dieux une fois le brouillard levé.
 - **Ma lecture** : on choisit le dernier volume lu (I à VIII), et ce choix est mémorisé dans le navigateur. Il pilote tout l'anti-spoil :
   - un brouillard cache le Continent Ouest et les Terres Abandonnées des Dieux jusqu'au volume VI ;
   - les lieux dont l'existence même est un spoiler (`revealVolume`) restent masqués jusqu'au volume de leur première mention ;

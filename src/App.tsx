@@ -24,8 +24,12 @@ const isVolume = (v: unknown): v is VolumeId => typeof v === 'number' && v >= 1 
 
 const locationById = new Map(LOTM_LOCATIONS.map((l) => [l.id, l]));
 const citiesWithPlan = new Set(CITY_MAPS.map((c) => c.cityId));
-/** Position du nom d'un pays sur la carte du monde : la recherche y recentre la carte. */
-const countryLabelById = new Map(REGION_LABELS.filter((r) => r.kind === 'country').map((r) => [r.id, r.coords]));
+/** Position du nom d'un pays ou d'un continent sur la carte du monde : la recherche y recentre la carte. */
+const countryLabelById = new Map(REGION_LABELS.map((r) => [r.id, r.coords]));
+/** Cachée par le brouillard : ni cliquable ni dans la recherche tant qu'il n'est pas levé. */
+const FOGGED_COUNTRIES = new Set(['forsaken-land']);
+const COUNTRIES_IN_FOG = COUNTRIES.filter((c) => !FOGGED_COUNTRIES.has(c.id));
+const SHAPES_IN_FOG = COUNTRY_SHAPES.filter((c) => !FOGGED_COUNTRIES.has(c.id));
 
 if (import.meta.env.DEV) {
   const ids = LOTM_LOCATIONS.map((l) => l.id);
@@ -162,7 +166,7 @@ export default function App() {
           </div>
         </div>
         <VolumeSelector volume={volume} onChange={setVolume} />
-        <SearchBar locations={knownLocations} countries={COUNTRIES} onPick={focusTarget} />
+        <SearchBar locations={knownLocations} countries={fog ? COUNTRIES_IN_FOG : COUNTRIES} onPick={focusTarget} />
       </header>
 
       <main className="stage">
@@ -178,7 +182,7 @@ export default function App() {
           focus={focus && focus.view === (city?.plan.cityId ?? null) ? focus.focus : null}
           fog={fog}
           onSelect={handleSelect}
-          countries={city ? undefined : COUNTRY_SHAPES}
+          countries={city ? undefined : fog ? SHAPES_IN_FOG : COUNTRY_SHAPES}
           selectedCountryId={selectedCountry?.id ?? null}
           onSelectCountry={selectCountry}
           route={!city && showRoute ? route : undefined}

@@ -457,5 +457,15 @@ const countryShapes = geo.countries.map((c) => ({
     return ring.filter((_, i) => i % step === 0).map(([x, y]) => [Math.round(x), Math.round(y)]);
   }),
 }));
+// Régions cliquables qui ne sont pas des pays du continent Nord : la Terre abandonnée des dieux
+// (hors brouillard seulement, voir App.tsx) et le continent Sud, sans frontière intérieure.
+const lite = (ring) => {
+  const step = Math.max(1, Math.floor(ring.length / 300));
+  return ring.filter((_, i) => i % step === 0).map(([x, y]) => [Math.round(x), Math.round(y)]);
+};
+countryShapes.push(
+  { id: 'forsaken-land', rings: geo.land.filter((l) => l.kind === 'forsaken').flatMap((l) => l.rings).map(lite) },
+  { id: 'south-continent', rings: geo.land.filter((l) => l.kind === 'south').flatMap((l) => l.rings).map(lite) },
+);
 writeFileSync(COUNTRY_OUT, JSON.stringify(countryShapes));
 console.log(`Pays écrits : ${COUNTRY_OUT} (${countryShapes.length} pays)`);

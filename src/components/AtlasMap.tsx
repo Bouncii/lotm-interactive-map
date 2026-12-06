@@ -90,7 +90,7 @@ export function AtlasMap({
         >
           <Tooltip sticky direction="top" offset={[0, -12]} className="lotm-tooltip">
             <strong>{countryById.get(c.id)?.name ?? c.id}</strong>
-            <em>Country</em>
+            <em>{countryById.get(c.id)?.kind === 'continent' ? 'Continent' : 'Country'}</em>
           </Tooltip>
         </Polygon>
       ))}

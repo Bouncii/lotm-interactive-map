@@ -10,6 +10,10 @@ import shapes from './country-shapes.json';
 export interface CountryInfo {
   id: string;
   name: string;
+  /** Pays (par défaut) ou continent entier (Terre abandonnée des dieux, continent Sud). */
+  kind?: 'country' | 'continent';
+  /** Continent du pays ; par défaut le continent Nord. */
+  continent?: string;
   aliases?: string[];
   capital?: string;
   /** Titre de la page du wiki LotM. */
@@ -78,6 +82,32 @@ export const COUNTRIES: CountryInfo[] = [
       'A small country in the south of the Northern Continent, on the Fog Sea coast, once part of the Feynapotter Kingdom like Lenburg and Masin. Its people believe in the God of Knowledge and Wisdom.',
   },
 ];
+
+/**
+ * Continents cliquables, hors pays du continent Nord. La Terre abandonnée des dieux ne l'est
+ * qu'une fois le brouillard levé (voir App.tsx). Le continent Sud n'a pas de frontière
+ * intérieure : West Balam et East Balam ne sont décrits que dans sa fiche.
+ */
+COUNTRIES.push(
+  {
+    id: 'south-continent',
+    kind: 'continent',
+    name: 'Southern Continent',
+    aliases: ['Balam', 'West Balam', 'East Balam', 'Balam Empire'],
+    wiki: 'Southern Continent',
+    description:
+      'The continent south of the Berserk Sea, once ruled as a whole by the Balam Empire. When the empire fell in the Fourth Epoch, it split into West Balam and East Balam, and the powers of the Northern Continent have been colonising it ever since.\n\nEast Balam is a colony of the Loen Kingdom, which has long fought the Feysac Empire over it; many Loen soldiers have served there. West Balam is a patchwork in constant civil war: cities run by Loen, valleys owned by the Intis Republic, native generals backed by Loen and tribes that follow Intis, and independent states that survive by keeping the two powers balanced. Behind the scenes, the Feysac Empire also holds many generals and tribal chiefs.\n\nThe colonists brought the Orthodox Churches, which now dominate, and their languages, Loenese and Intisian, alongside the native Dutanese. Yet the old Balam customs live on: the Balam once worshipped Death, coffins are a common means of transport, and adults prepare their own coffin in advance. After a burial, some families keep a bone of the deceased at home, the skull above all, as a sign that the dead stay with the living. In East Balam, people of standing wear white feathers, the mark of the feathered serpent of Death.',
+  },
+  {
+    id: 'forsaken-land',
+    kind: 'continent',
+    name: 'Forsaken Land of the Gods',
+    aliases: ['Eastern Continent', 'Forsaken Land'],
+    wiki: 'Forsaken Land of the Gods',
+    description:
+      'A continent at the far east of the world, also called the Eastern Continent. The Sea of Ruins cuts it off from the rest of the world, and the only known way in passes through the shadow of the Giant King’s Court, in the dream world of that sea.\n\nLightning clouds fill its dark sky: the only way to tell day from night is how often the lightning strikes. Darkness itself is the greatest danger there. People vanish in it and living beings degenerate into monsters, so light must be kept at all times. The land is rich in Beyonder materials that are rare elsewhere, and in lost history.\n\nFewer than ten human settlements remain; the best known are the City of Silver and Moon City. At its eastern end, a gray fog covering sky and earth forms a barrier that no living creature can cross.',
+  },
+);
 
 export const countryById = new Map(COUNTRIES.map((c) => [c.id, c]));
 
