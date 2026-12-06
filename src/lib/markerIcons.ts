@@ -49,13 +49,13 @@ export function locationIcon(category: LocationCategory, selected: boolean, hasP
 const regionCache = new Map<string, L.DivIcon>();
 
 /** Étiquette textuelle non interactive (pays, continent…), éventuellement inclinée de `angle` degrés. */
-export function regionIcon(text: string, modifier: string, angle = 0) {
-  const key = `${modifier}:${text}:${angle}`;
+export function regionIcon(text: string, modifier: string, angle = 0, spacing?: number) {
+  const key = `${modifier}:${text}:${angle}:${spacing}`;
   let icon = regionCache.get(key);
   if (!icon) {
     icon = L.divIcon({
       className: `region-label region-label--${modifier}`,
-      html: angle ? `<span style="--angle: ${angle}deg">${text}</span>` : `<span>${text}</span>`,
+      html: `<span style="${angle ? `--angle: ${angle}deg;` : ''}${spacing ? `letter-spacing: ${spacing}em;` : ''}">${text}</span>`,
       iconSize: [0, 0],
     });
     regionCache.set(key, icon);

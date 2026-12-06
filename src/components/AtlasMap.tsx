@@ -97,7 +97,7 @@ export function AtlasMap({
           position={toLatLng(r.coords, image)}
           interactive={false}
           keyboard={false}
-          icon={regionIcon(r.name, r.kind, r.angle)}
+          icon={regionIcon(r.name, r.kind, r.angle, r.spacing)}
         />
       ))}
 

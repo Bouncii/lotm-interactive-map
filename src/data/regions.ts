@@ -43,7 +43,8 @@ export const REGION_LABELS: RegionLabel[] = [
   { id: 'north-sea', name: 'North Sea', kind: 'sea', coords: [300, 3125] },
   { id: 'fog-sea', name: 'Fog Sea', kind: 'sea', coords: [1225, 1625] },
   { id: 'polar-sea', name: 'Polar Sea', kind: 'sea', coords: [2050, 2850] },
-  { id: 'ruins-sea', name: 'Sea of Ruins', kind: 'sea', coords: [1150, 3300] },
+  // Étirée du nord au sud, entre l'archipel de Gargas et la côte de la Terre abandonnée des dieux.
+  { id: 'ruins-sea', name: 'Sea of Ruins', kind: 'sea', coords: [1010, 3470], angle: 90, spacing: 1.1 },
   { id: 'beluga', name: 'Sea of Beluga Whales', kind: 'sea', coords: [880, 3300] },
   { id: 'gargas', name: 'Gargas Archipelago', kind: 'sea', coords: [745, 3230] },
   { id: 'aurak', name: 'Aurak Archipelago', kind: 'sea', coords: [960, 1925] },

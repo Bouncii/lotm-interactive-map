@@ -23,7 +23,9 @@ export const FOG = {
    * les sites qu'elle explore, connus du lecteur dès les volumes 2 et 3 (chacun reste soumis à son
    * propre `revealVolume`).
    */
-  visibleIds: ['city-of-silver', 'giant-kings-court', 'afternoon-town', 'true-creators-temple'],
+  visibleIds: ['city-of-silver', 'giant-kings-court', 'afternoon-town', 'true-creators-temple', 'sea-of-ruins'],
+  /** Étiquettes affichées par-dessus le brouillard : la mer des Ruines, explorée dès le volume 3. */
+  visibleLabels: ['ruins-sea'],
   /** Nappes ajoutées à la main : [x, y, rayon x, rayon y] en px de carte. */
   extra: [
     [560, 1820, 620, 330], // l'Ouest descend plus bas, vers le sud

@@ -45,6 +45,8 @@ export interface RegionLabel {
   kind: 'continent' | 'country' | 'sea' | 'district' | 'mountain' | 'river' | 'parallel';
   /** Inclinaison du texte en degrés, dans le sens horaire (noms de fleuves). */
   angle?: number;
+  /** Espacement des lettres en em, pour étirer un nom le long d'une mer allongée. */
+  spacing?: number;
 }
 
 /** Image de fond d'une carte (monde ou plan de ville). Dimensions en pixels. */

@@ -756,6 +756,19 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
       'A half-collapsed temple on a high artificial platform, within the City of Silver’s exploration range. Its dome and arched entrance look much like the temples of the City of Silver; a cracked altar and a great statue stand in the main hall, between murals more than a thousand years old.',
   },
   {
+    id: 'sea-of-ruins',
+    name: 'Sea of Ruins',
+    category: 'poi',
+    aliases: ['Battlefield of the gods'],
+    // Première mention au vol. 3 (ch. 556).
+    revealVolume: 3,
+    coords: [900, 3550],
+    region: 'Far east of the Sonia Sea',
+    wiki: 'Sea of Ruins',
+    description:
+      'Dangerous, nameless waters at the easternmost edge of the Sonia Sea, between the Gargas Archipelago and the Forsaken Land of the Gods. No one knows how far they stretch. A single safe route enters them from the north-east of the Gargas Archipelago. Arrodes says it is no longer a real ocean, but the ruins of the war of the gods.\n\nBy day the sky holds neither cloud nor sun, yet golden light bathes the sea as if at noon, and embers sometimes drift on the water. Night is brief, and anyone still awake when it falls may vanish. Storms rise when noon turns to night, and maelstroms hide everywhere.\n\nRuins and islands dot the sea: a ruin of gray stone columns crowned with a dome, half-sunk in the water; Diamond Island, a charred floating island held up by four diamond columns; a submerged temple covered with murals; a tropical island of giant trees; a floating palace in ruins; and a prison whose corridor of cells never ends. Mutated monsters, demigods who lost control and ancient evil creatures haunt them.',
+  },
+  {
     id: 'primitive-island-sonia',
     name: 'Primitive Island (Sonia Sea)',
     category: 'poi',
