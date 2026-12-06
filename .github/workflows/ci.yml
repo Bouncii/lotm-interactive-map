@@ -45,5 +45,7 @@ jobs:
           grep -q '<div id="root">' <<< "$page"
           grep -q 'src="/interactive-map/assets/' <<< "$page"
           curl -fsS -o /dev/null http://localhost:8080/interactive-map/maps/lotm-world.svg
+          # Crawlers look for robots.txt at the root of the domain, not under the base path.
+          curl -fsS http://localhost:8080/robots.txt | grep -q '^User-agent: \*'
           # Without the trailing slash: a relative redirect, without nginx's internal port.
           curl -sI http://localhost:8080/interactive-map | grep -qi '^location: /interactive-map/'

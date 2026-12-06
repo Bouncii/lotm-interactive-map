@@ -3,6 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LotM Interactive Map — Lord of the Mysteries World Atlas</title>
+    <meta
+      name="description"
+      content="Spoiler-free interactive map of the Lord of the Mysteries world: continents, countries, Tingen and Backlund city maps, filtered by the volume you're reading."
+    />
+    <meta name="theme-color" content="#0b0e14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LotM Interactive Map" />
+    <meta property="og:title" content="LotM Interactive Map — Lord of the Mysteries World Atlas" />
+    <meta
+      property="og:description"
+      content="Explore the world of Lord of the Mysteries without spoilers: the map reveals places and events up to the volume you're reading."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,10 +24,21 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&display=swap"
       rel="stylesheet"
     />
-    <title>Lord of the Mysteries Map</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown until the app starts, and read by search engines without JavaScript. -->
+      <main class="intro">
+        <h1>LotM Interactive Map</h1>
+        <p>
+          An interactive atlas of the <em>Lord of the Mysteries</em> world, by Cuttlefish That Loves Diving: the
+          Northern and Southern Continents, their countries, seas and rivers, the city maps of Tingen and Backlund,
+          and files on places and countries. Choose the volume you are reading, and the map only reveals what you
+          know so far: no spoilers.
+        </p>
+        <p class="intro__loading">Unfolding the map…</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

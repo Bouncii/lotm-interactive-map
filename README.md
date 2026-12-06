@@ -30,6 +30,7 @@ docker compose up -d --build  # also to deploy a new version, after git pull
 
 - [`Dockerfile`](Dockerfile): Node builds the site for its `BASE_PATH`, then a non-root nginx serves it on port 8080 ([`deploy/nginx.conf`](deploy/nginx.conf): hashed assets cached for a year, everything else revalidated).
 - [`docker-compose.yml`](docker-compose.yml): publishes the container on `127.0.0.1` only; put a reverse proxy in front of it for HTTPS (with Caddy: `example.com { reverse_proxy 127.0.0.1:<LOTM_PORT> }`).
+- `SITE_URL`, the public address of the atlas, is optional: it adds a canonical URL, a social-network preview image, structured data and a `sitemap.xml` (see [`vite-plugin-seo.ts`](vite-plugin-seo.ts)). `robots.txt` is always served at the root of the domain.
 - Audience measurement is optional: set `UMAMI_URL` and `UMAMI_WEBSITE_ID` to send page views and interactions (reading volume, files and city maps opened, searches, wiki links) to an [Umami](https://umami.is) server, without cookies. See [`src/lib/analytics.ts`](src/lib/analytics.ts).
 - `BASE_PATH` is also read by `npm run build` (see [`vite.config.ts`](vite.config.ts)); files of `public/` are referenced through `publicUrl()` so that they follow it.
 
