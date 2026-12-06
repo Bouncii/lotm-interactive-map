@@ -15,6 +15,13 @@ npm run typecheck  # vérification TypeScript
 npm run build      # build de production dans dist/
 ```
 
+## Contribuer
+
+- `main` est protégée : on ne pousse jamais dessus directement.
+- Chaque changement se fait sur une branche nommée d'après son type (`feat/…`, `fix/…`, `refactor/…`, `chore/…`), puis passe par une pull request.
+- Les messages de commit suivent les [Conventional Commits](https://www.conventionalcommits.org/fr/), en français.
+- La CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) vérifie chaque pull request : typecheck, build, et cartes générées à jour (une carte modifiée à la main, ou un générateur modifié sans régénérer, la fait échouer). Elle doit passer avant la fusion.
+
 ## Fonctionnalités
 
 - **Carte du monde** : continents, pays, reliefs, mers, fleuves et parallèles. Les frontières sont tracées en rouge. Les pays du continent Nord sont cliquables, comme le continent Sud (Balam, sans frontière intérieure) et la Terre abandonnée des dieux une fois le brouillard levé.
