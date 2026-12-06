@@ -677,15 +677,15 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
   },
   {
     id: 'boklund-street',
-    name: '160 Böklund Street',
-    aliases: ['Böklund Street', 'Boklund Street', 'Bokland Street'],
+    name: 'Böklund Street',
+    aliases: ['160 Böklund Street', '39 Böklund Street', 'Boklund Street', 'Bokland Street'],
     category: 'poi',
     cityId: 'backlund',
     coords: [200, 1100],
     region: 'Backlund — North Borough',
     wiki: 'Backlund',
     description:
-      'A three-story house in the North Borough, with a garden, a stable and servants’ quarters, rented for 315 pounds a year. Saint Samuel Cathedral is twenty minutes away.',
+      'A street of fine houses in the North Borough, twenty minutes from Saint Samuel Cathedral. No. 160 is a three-story house with a garden, a stable and servants’ quarters, rented for 315 pounds a year; No. 39 is the home of Maury Macht, a member of Parliament, and his family.',
   },
   {
     id: 'holy-wind-cathedral',

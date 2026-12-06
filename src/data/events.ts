@@ -470,13 +470,22 @@ export const EVENTS: LoreEvent[] = [
 
   // ——— Volume 5 : Red Priest ———
   {
+    id: 'flora-jacob',
+    volume: 5,
+    chapters: '978-986',
+    date: 'July 10, 1350',
+    title: 'Hazel Macht’s teacher',
+    text: 'Klein fights Flora Jacob, a demigod of the Jacob family hiding in the body of a rat, as she loses control. Amon appears, absorbs her and takes her place, passing himself off as her teacher to her pupil Hazel Macht — the daughter of Dwayne Dantès’s neighbours on Böklund Street.',
+    places: ['backlund', 'boklund-street'],
+  },
+  {
     id: 'amon-avatars',
     volume: 5,
     chapters: '1001-1010',
     date: 'July 19, 1350',
-    title: 'Hunting Amon’s avatars',
-    text: 'Klein, Leonard, Pallez Zoroast and Will Auceptin destroy the avatars of Amon spread through Backlund.',
-    places: ['backlund'],
+    title: 'Amon on Böklund Street',
+    text: 'Amon has slipped into Böklund Street: Hazel Macht’s parents, at No. 39, have become his avatars, and Enuni, Dwayne Dantès’s own valet, puts on a monocle in the house at No. 160. With the help of Will Auceptin, whose power as the Snake of Fate turns destiny against Amon, Klein, Leonard and Pallez Zoroast destroy all of Amon’s avatars in Backlund. Audrey Hall then helps Hazel and her family overcome the shock.',
+    places: ['backlund', 'boklund-street'],
   },
   {
     id: 'smog-truth',
