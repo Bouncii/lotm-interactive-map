@@ -24,7 +24,7 @@ npm run build      # build de production dans dist/
   - la chronique des fiches ne montre que les événements des volumes déjà lus.
 - **Fiches** : panneau latéral façon archives des Nighthawks. Chaque fiche donne la région, une description sans spoiler, un lien vers le wiki LotM, une illustration créditée quand il y en a une, puis la **chronique** des événements survenus à cet endroit (volume, chapitres, date).
 - **Plans de ville** : cliquer sur une ville marquée d'un badge (Tingen, Backlund) ouvre son plan, avec ses quartiers et ses lieux. L'URL suit la navigation (`#/city/tingen`), donc le bouton Retour du navigateur fonctionne.
-- **Recherche** : par nom, alias ou région, insensible aux accents. Elle bascule sur le bon plan si besoin, puis recentre la carte.
+- **Recherche** : lieux (par nom, alias ou région) et pays (par nom ou alias), insensible aux accents. Elle bascule sur la bonne carte si besoin, recentre la carte et ouvre la fiche.
 - **Légende** : affiche ou masque chaque catégorie de lieux (capitales, villes, ports et îles, sièges d'Églises, points d'intérêt).
 
 ## Données

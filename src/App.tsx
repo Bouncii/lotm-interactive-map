@@ -8,12 +8,13 @@ import { VolumeSelector } from './components/VolumeSelector';
 import { WORLD_MAP, ZOOM } from './config/map';
 import { CATEGORIES } from './data/categories';
 import { CITY_MAPS, cityMapById } from './data/cityMaps';
-import { COUNTRY_SHAPES, countryById } from './data/countries';
+import { COUNTRIES, COUNTRY_SHAPES, countryById } from './data/countries';
 import { LOTM_LOCATIONS } from './data/lotmLocations';
 import { REGION_LABELS } from './data/regions';
 import type { LocationCategory, LotmLocation, VolumeId } from './data/types';
 import { MAX_VOLUME } from './data/volumes';
 import { FOG, isFogActive, isUnderFog } from './lib/fog';
+import type { SearchTarget } from './lib/search';
 import { useCityRoute } from './lib/useCityRoute';
 import { usePersistentState } from './lib/usePersistentState';
 
@@ -21,6 +22,8 @@ const isVolume = (v: unknown): v is VolumeId => typeof v === 'number' && v >= 1 
 
 const locationById = new Map(LOTM_LOCATIONS.map((l) => [l.id, l]));
 const citiesWithPlan = new Set(CITY_MAPS.map((c) => c.cityId));
+/** Position du nom d'un pays sur la carte du monde : la recherche y recentre la carte. */
+const countryLabelById = new Map(REGION_LABELS.filter((r) => r.kind === 'country').map((r) => [r.id, r.coords]));
 
 if (import.meta.env.DEV) {
   const ids = LOTM_LOCATIONS.map((l) => l.id);
@@ -107,9 +110,18 @@ export default function App() {
     [navigate],
   );
 
-  /** Recherche : bascule sur la bonne carte si besoin, puis recentre. */
-  const focusLocation = useCallback(
-    (loc: LotmLocation) => {
+  /** Recherche : bascule sur la bonne carte si besoin, puis recentre (sur le nom du pays pour un pays). */
+  const focusTarget = useCallback(
+    (target: SearchTarget) => {
+      if (target.kind === 'country') {
+        const { id } = target.country;
+        setSelectedId(`country:${id}`);
+        navigate(null);
+        const point = countryLabelById.get(id);
+        if (point) requestFocus(null, point, ZOOM.country);
+        return;
+      }
+      const loc = target.location;
       setActiveCategories((prev) => (prev.has(loc.category) ? prev : new Set(prev).add(loc.category)));
       setSelectedId(loc.id);
       navigate(loc.cityId ?? null);
@@ -139,7 +151,7 @@ export default function App() {
           </div>
         </div>
         <VolumeSelector volume={volume} onChange={setVolume} />
-        <SearchBar locations={knownLocations} onPick={focusLocation} />
+        <SearchBar locations={knownLocations} countries={COUNTRIES} onPick={focusTarget} />
       </header>
 
       <main className="stage">

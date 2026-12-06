@@ -1,25 +1,27 @@
-import { Search, X } from 'lucide-react';
+import { Flag, Search, X } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { categoryById } from '../data/categories';
+import type { CountryInfo } from '../data/countries';
 import type { LotmLocation } from '../data/types';
-import { searchLocations } from '../lib/search';
+import { searchAtlas, targetKey, targetName, type SearchTarget } from '../lib/search';
 
 interface Props {
   locations: LotmLocation[];
-  onPick: (location: LotmLocation) => void;
+  countries: CountryInfo[];
+  onPick: (target: SearchTarget) => void;
 }
 
-export function SearchBar({ locations, onPick }: Props) {
+export function SearchBar({ locations, countries, onPick }: Props) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const listId = useId();
 
-  const hits = useMemo(() => searchLocations(locations, query), [locations, query]);
+  const hits = useMemo(() => searchAtlas(locations, countries, query), [locations, countries, query]);
 
-  const pick = (loc: LotmLocation) => {
-    onPick(loc);
-    setQuery(loc.name);
+  const pick = (target: SearchTarget) => {
+    onPick(target);
+    setQuery(targetName(target));
     setOpen(false);
   };
 
@@ -29,7 +31,7 @@ export function SearchBar({ locations, onPick }: Props) {
       <input
         type="search"
         className="search__input"
-        placeholder="City, port, island…"
+        placeholder="City, port, island, country…"
         value={query}
         role="combobox"
         aria-expanded={open && hits.length > 0}
@@ -49,7 +51,7 @@ export function SearchBar({ locations, onPick }: Props) {
             e.preventDefault();
             setActive((a) => Math.max(a - 1, 0));
           } else if (e.key === 'Enter' && hits[active]) {
-            pick(hits[active].location);
+            pick(hits[active].target);
           } else if (e.key === 'Escape') {
             setOpen(false);
           }
@@ -71,23 +73,27 @@ export function SearchBar({ locations, onPick }: Props) {
       {open && query.trim() && (
         <ul className="search__results" id={listId} role="listbox">
           {hits.length === 0 && <li className="search__empty">No trace in the archives…</li>}
-          {hits.map(({ location, matchedOn }, i) => {
-            const Icon = categoryById[location.category].icon;
+          {hits.map(({ target, matchedOn }, i) => {
+            const Icon = target.kind === 'location' ? categoryById[target.location.category].icon : Flag;
+            const detail =
+              target.kind === 'location'
+                ? target.location.region
+                : `Country${target.country.capital ? ` — capital ${target.country.capital}` : ''}`;
             return (
               <li
-                key={location.id}
+                key={targetKey(target)}
                 id={`${listId}-${i}`}
                 role="option"
                 aria-selected={i === active}
                 className={`search__hit${i === active ? ' is-active' : ''}`}
                 onMouseDown={(e) => e.preventDefault()}
                 onMouseEnter={() => setActive(i)}
-                onClick={() => pick(location)}
+                onClick={() => pick(target)}
               >
                 <Icon size={16} aria-hidden />
                 <span className="search__hit-text">
-                  <strong>{location.name}</strong>
-                  <small>{matchedOn ? `↳ ${matchedOn}` : location.region}</small>
+                  <strong>{targetName(target)}</strong>
+                  <small>{matchedOn ? `↳ ${matchedOn}` : detail}</small>
                 </span>
               </li>
             );

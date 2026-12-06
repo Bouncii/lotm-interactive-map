@@ -25,4 +25,6 @@ export const ZOOM = {
   max: 3,
   /** Zoom utilisé lors d'un recentrage depuis la recherche. */
   focus: 0.5,
+  /** Zoom utilisé pour recentrer sur un pays : plus large, pour le voir en entier. */
+  country: -0.5,
 } as const;
