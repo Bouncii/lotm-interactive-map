@@ -28,3 +28,22 @@ jobs:
           npm run generate:map
           npm run generate:cities
           git diff --exit-code -- public/maps src/data
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The production image (see Dockerfile) must build, and nginx must serve the atlas under a
+      # base path, as in production.
+      - run: docker build --build-arg BASE_PATH=/interactive-map/ -t lotm-interactive-map .
+      - name: The container serves the atlas under its base path
+        run: |
+          docker run -d --name lotm -p 8080:8080 lotm-interactive-map
+          sleep 2
+          page=$(curl -fsS http://localhost:8080/interactive-map/)
+          grep -q '<div id="root">' <<< "$page"
+          grep -q 'src="/interactive-map/assets/' <<< "$page"
+          curl -fsS -o /dev/null http://localhost:8080/interactive-map/maps/lotm-world.svg
+          # Without the trailing slash: a relative redirect, without nginx's internal port.
+          curl -sI http://localhost:8080/interactive-map | grep -qi '^location: /interactive-map/'

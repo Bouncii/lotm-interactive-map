@@ -17,6 +17,21 @@ npm run build      # production build in dist/
 
 Work happens on branches off `develop`, merged through pull requests; `main` only receives releases from `develop`. Commits and pull request titles follow Conventional Commits, in English. Branches, CI checks and the release process are described in [CONTRIBUTING.md](CONTRIBUTING.md); changes between versions are listed in [CHANGELOG.md](CHANGELOG.md).
 
+## Deployment
+
+The atlas is live at **https://lotm.bounci.fr/interactive-map/**, deployed from `main` (each commit on it is a release).
+
+To host it yourself, with Docker:
+
+```bash
+cp .env.example .env          # LOTM_PORT (published on 127.0.0.1) and BASE_PATH (URL path)
+docker compose up -d --build  # also to deploy a new version, after git pull
+```
+
+- [`Dockerfile`](Dockerfile): Node builds the site for its `BASE_PATH`, then a non-root nginx serves it on port 8080 ([`deploy/nginx.conf`](deploy/nginx.conf): hashed assets cached for a year, everything else revalidated).
+- [`docker-compose.yml`](docker-compose.yml): publishes the container on `127.0.0.1` only; put a reverse proxy in front of it for HTTPS (with Caddy: `example.com { reverse_proxy 127.0.0.1:<LOTM_PORT> }`).
+- `BASE_PATH` is also read by `npm run build` (see [`vite.config.ts`](vite.config.ts)); files of `public/` are referenced through `publicUrl()` so that they follow it.
+
 ## Features
 
 - **World map**: continents, countries, relief, seas, rivers and parallels. Borders are drawn in red. The countries of the Northern Continent are clickable, as are the Southern Continent (Balam, with no inner borders) and the Forsaken Land of the Gods once the fog has lifted.
