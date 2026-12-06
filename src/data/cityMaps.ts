@@ -25,7 +25,7 @@ export const CITY_MAPS: CityMap[] = [
       { id: 't-dock', name: 'Docks District', kind: 'district', coords: [720, 896] },
       { id: 't-univ', name: 'University District', kind: 'district', coords: [420, 1170] },
       { id: 't-suburbs', name: 'Outskirts', kind: 'district', coords: [144, 1360] },
-      { id: 't-river', name: 'River Tussock', kind: 'sea', coords: [700, 420] },
+      { id: 't-river', name: 'Tussock River', kind: 'sea', coords: [700, 420] },
     ],
   },
   {
@@ -45,7 +45,7 @@ export const CITY_MAPS: CityMap[] = [
       { id: 'b-south', name: 'South Borough', kind: 'district', coords: [1290, 620] },
       { id: 'b-south-bridge', name: 'South of the Bridge', kind: 'district', coords: [1290, 1000] },
       { id: 'b-stgeorge', name: 'St. George Borough', kind: 'district', coords: [1480, 1300] },
-      { id: 'b-river', name: 'River Tussock', kind: 'sea', coords: [1095, 690] },
+      { id: 'b-river', name: 'Tussock River', kind: 'sea', coords: [1095, 690] },
     ],
   },
 ];

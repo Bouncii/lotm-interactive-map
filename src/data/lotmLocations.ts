@@ -43,7 +43,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     region: 'Loen Kingdom — capital',
     wiki: 'Backlund',
     description:
-      'Capital of the Loen Kingdom, nicknamed the Land of Hope and the City of Cities, but also the Capital of Dust because of the smog that hangs over it. With more than five million inhabitants, it is the most prosperous capital of the Northern and Southern Continents, and one of the three great cities of the North alongside Trier and Feynapotter City.\n\nThe River Tussock cuts the city in two as it flows south-east towards the Sonia Sea, a few dozen kilometres away; the Backlund Bridge and ferries link both banks. The city is divided into boroughs: North, South, East and West, plus the wealthy Empress, Cherwood, Hillston and St. George boroughs. Each is about the size of Tingen, and the East Borough is twice as big.\n\nAlready the capital of the Tudor-Trunsoest United Empire in the Fourth Epoch, Backlund sits on countless buried ruins. Polluted and harsh for the poor, it still offers food from every land, operas and plays for anyone with money to spend.',
+      'Capital of the Loen Kingdom, nicknamed the Land of Hope and the City of Cities, but also the Capital of Dust because of the smog that hangs over it. With more than five million inhabitants, it is the most prosperous capital of the Northern and Southern Continents, and one of the three great cities of the North alongside Trier and Feynapotter City.\n\nThe Tussock River cuts the city in two as it flows south-east towards the Sonia Sea, a few dozen kilometres away; the Backlund Bridge and ferries link both banks. The city is divided into boroughs: North, South, East and West, plus the wealthy Empress, Cherwood, Hillston and St. George boroughs. Each is about the size of Tingen, and the East Borough is twice as big.\n\nAlready the capital of the Tudor-Trunsoest United Empire in the Fourth Epoch, Backlund sits on countless buried ruins. Polluted and harsh for the poor, it still offers food from every land, operas and plays for anyone with money to spend.',
   },
   {
     id: 'trier',
@@ -144,7 +144,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     region: 'Loen Kingdom — east coast',
     wiki: 'Loen Kingdom',
     description:
-      'A major port of the Loen Kingdom near the mouth of the River Tussock, which comes down from Backlund. It is the starting point of the great sea route to Bayam and the Rorsted Archipelago, which stops at Damir Harbor, Bansy Harbor and Tiana Port.\n\nPritz is home to the Pritz Nautical Academy, and Oak Island, offshore, is the main base of the Loen Royal Navy. King George III named the kingdom’s first ironclad warship, The Pritz, after the harbour.',
+      'A major port of the Loen Kingdom near the mouth of the Tussock River, which comes down from Backlund. It is the starting point of the great sea route to Bayam and the Rorsted Archipelago, which stops at Damir Harbor, Bansy Harbor and Tiana Port.\n\nPritz is home to the Pritz Nautical Academy, and Oak Island, offshore, is the main base of the Loen Royal Navy. King George III named the kingdom’s first ironclad warship, The Pritz, after the harbour.',
   },
   {
     id: 'rolls-harbor',
