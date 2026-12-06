@@ -37,6 +37,9 @@ export const FOG = {
     [560, 1820, 620, 330], // l'Ouest descend plus bas, vers le sud
     [1000, 1010, 330, 170], // encoche à l'est du Continent Ouest
     [120, 1430, 300, 260], // encoche sur le bord gauche de la carte
+    [4980, 800, 160, 650], // bord droit de la carte, au nord
+    [4900, 1800, 420, 560], // bord droit de la carte, au sud, jusqu'à la banquise
+    [4600, 1290, 260, 200], // trouée entre les Terres Abandonnées et le bord sud-est
   ] as [number, number, number, number][],
 };
 
