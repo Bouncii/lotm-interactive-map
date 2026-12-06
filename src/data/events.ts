@@ -1152,8 +1152,8 @@ export const EVENTS: LoreEvent[] = [
     chapters: '938-945',
     date: 'June 30, 1350',
     title: 'The death of Ince Zangwill',
-    text: 'In West Balam, near Behrens Harbor, Ince Zangwill comes hunting Anderson. Klein, Leonard and Daly Simone finally take their revenge for Tingen and kill him; Sealed Artifact 0-08 ends up in the hands of Adam, and Klein completes his ritual to reach Sequence 4.',
-    places: ['behrens-harbor'],
+    text: 'On Revival Square, in Cookawa City, Ince Zangwill comes hunting Anderson. Klein, Leonard and Daly Simone finally take their revenge for Tingen: “This shot is for Captain.” Sealed Artifact 0-08 ends up in the hands of Adam. On the square ruined by lightning, under Adam’s gaze, Klein completes his ritual and advances to Sequence 4, Bizarro Sorcerer, then dances a last dance with Daly as Dunn Smith.',
+    places: ['cookawa-city'],
     wiki: 'Death of Ince Zangwill',
   },
   {

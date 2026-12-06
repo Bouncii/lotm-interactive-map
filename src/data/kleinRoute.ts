@@ -65,10 +65,12 @@ export const KLEIN_ROUTE: RouteLeg[] = [
   // À bord du Black Tulip avec Azik, puis retour à Kolain
   { volume: 4, chapters: '912-924', from: 'kolain-city', to: 'inverted-mausoleum' },
   { volume: 4, chapters: '912-924', from: 'inverted-mausoleum', to: 'kolain-city' },
-  { volume: 4, chapters: '938-946', from: 'kolain-city', to: 'behrens-harbor' },
+  // Cookawa City : la mort d'Ince Zangwill sur Revival Square (ch. 943-945)
+  { volume: 4, chapters: '938-945', from: 'kolain-city', to: 'cookawa-city' },
 
   // Vol. 5 — Red Priest : train puis paquebot jusqu'à la baie de Desi, puis Backlund
-  { volume: 5, chapters: '966-973', from: 'behrens-harbor', to: DESI_BAY },
+  // Cookawa, où il vend des armes au général Maysanchez, puis le train et le paquebot
+  { volume: 5, chapters: '966-973', from: 'cookawa-city', to: DESI_BAY },
   { volume: 5, chapters: '975', from: DESI_BAY, to: 'backlund' },
 
   // Vol. 6 — Lightseeker : avec Amon par la mer des Ruines, puis la Terre abandonnée des dieux

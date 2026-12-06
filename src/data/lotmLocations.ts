@@ -427,7 +427,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     region: 'West Balam — Northern State',
     wiki: 'West Balam',
     description:
-      'A city south of Behrens, north of the Star Highlands.\n\nWest Balam, the western half of the former Balam Empire, is a patchwork of rival powers: cities run by Loen, valleys owned by Intis, native generals and tribes backed by one or the other, and independent states. Old funeral customs survive there: adults prepare their own coffin in advance, coffins serve as a means of transport, and families keep a bone of their dead at home.',
+      'A city south of Behrens, north of the Star Highlands, and the seat of the general Maysanchez, who rules West Balam’s Northern State. At its heart lies Revival Square.\n\nWest Balam, the western half of the former Balam Empire, is a patchwork of rival powers: cities run by Loen, valleys owned by Intis, native generals and tribes backed by one or the other, and independent states. Old funeral customs survive there: adults prepare their own coffin in advance, coffins serve as a means of transport, and families keep a bone of their dead at home.',
   },
   {
     id: 'caesar-harbor',
