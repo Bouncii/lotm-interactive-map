@@ -5,8 +5,10 @@ import type { MapPoint, VolumeId } from './types';
  * des pages de volumes du wiki (« Timeline of Major Events »), la page Klein Moretti/History et
  * les pages des lieux et des personnages (Senor, Connors Viktor, Tracy…).
  *
- * Ne sont pas tracés : les déplacements à l'intérieur d'une ville, les voyages de ses
- * marionnettes, projections historiques ou messagers, et les lieux hors de la carte
+ * Ne sont pas tracés : les déplacements à l'intérieur d'une ville, les allers-retours éclair par
+ * téléportation (l'île primitive avec Alger au vol. 4, l'île de la mer Berserk où il devient
+ * Scholar of Yore au vol. 5, le sommet des Hornacis depuis Belltaine au vol. 7), les voyages de
+ * ses marionnettes, projections historiques ou messagers, et les lieux hors de la carte
  * (Morse Town au vol. 1, Calderón City dans le monde souterrain aux vol. 4 et 8, le royaume
  * divin d'Adam au vol. 7).
  */
@@ -27,8 +29,6 @@ export interface RouteLeg {
 
 /** Baie de Desi, où Klein débarque en rentrant du Continent Sud (port non nommé). */
 const DESI_BAY: MapPoint = [975, 2560];
-/** Île non nommée de la mer Berserk où Klein boit la potion de Scholar of Yore. */
-const BERSERK_ISLAND: MapPoint = [1190, 2610];
 /** Route sûre de la mer des Ruines : on y entre par le nord-est de l'archipel de Gargas. */
 const GARGAS_NORTH_EAST: MapPoint = [770, 3390];
 
@@ -58,8 +58,7 @@ export const KLEIN_ROUTE: RouteLeg[] = [
   // Retour à Backlund en Dwayne Dantès : le chemin n'est pas décrit
   { volume: 3, chapters: '731-732', from: 'bayam', to: 'backlund', beyonder: true },
 
-  // Vol. 4 — Undying : l'île primitive avec Alger, Brume (Sealed Artifact 0-17), puis le Continent Sud
-  { volume: 4, chapters: '805-819', from: 'backlund', to: 'primitive-island-sonia', beyonder: true },
+  // Vol. 4 — Undying : Brume (Sealed Artifact 0-17), puis le Continent Sud
   { volume: 4, chapters: '830-848', from: 'backlund', to: 'nation-of-the-evernight', beyonder: true },
   { volume: 4, chapters: '889-905', from: 'backlund', to: 'waypoint-harbor' },
   { volume: 4, chapters: '905-911', from: 'waypoint-harbor', to: 'kolain-city' },
@@ -68,11 +67,9 @@ export const KLEIN_ROUTE: RouteLeg[] = [
   { volume: 4, chapters: '912-924', from: 'inverted-mausoleum', to: 'kolain-city' },
   { volume: 4, chapters: '938-946', from: 'kolain-city', to: 'behrens-harbor' },
 
-  // Vol. 5 — Red Priest : train puis paquebot jusqu'à la baie de Desi, Backlund, et l'île de la mer Berserk
+  // Vol. 5 — Red Priest : train puis paquebot jusqu'à la baie de Desi, puis Backlund
   { volume: 5, chapters: '966-973', from: 'behrens-harbor', to: DESI_BAY },
   { volume: 5, chapters: '975', from: DESI_BAY, to: 'backlund' },
-  { volume: 5, chapters: '1135-1140', from: 'backlund', to: BERSERK_ISLAND, beyonder: true },
-  { volume: 5, chapters: '1140-1142', from: BERSERK_ISLAND, to: 'backlund', beyonder: true },
 
   // Vol. 6 — Lightseeker : avec Amon par la mer des Ruines, puis la Terre abandonnée des dieux
   { volume: 6, chapters: '1151-1162', from: 'backlund', to: 'sea-of-ruins', beyonder: true },
@@ -85,12 +82,11 @@ export const KLEIN_ROUTE: RouteLeg[] = [
   { volume: 6, chapters: '1242', from: 'moon-city', to: 'nois-city' },
   { volume: 6, chapters: '1249', from: 'nois-city', to: 'giant-kings-court' },
 
-  // Vol. 7 — The Hanged Man : la porte de la Cour, Belltaine, le sommet des Hornacis, Constant,
-  // le mausolée de Roselle, Limon, Utopia
+  // Vol. 7 — The Hanged Man : la porte de la Cour, Belltaine, Constant, le mausolée de Roselle,
+  // Limon, Utopia
   { volume: 7, chapters: '1267', from: 'giant-kings-court', to: 'sea-of-ruins' },
   { volume: 7, chapters: '1267-1280', from: 'sea-of-ruins', to: 'belltaine-city', beyonder: true },
-  { volume: 7, chapters: '1289', from: 'belltaine-city', to: 'nation-of-the-evernight', beyonder: true },
-  { volume: 7, chapters: '1289-1293', from: 'nation-of-the-evernight', to: 'constant-city', beyonder: true },
+  { volume: 7, chapters: '1289-1293', from: 'belltaine-city', to: 'constant-city', beyonder: true },
   { volume: 7, chapters: '1298-1302', from: 'constant-city', to: 'primitive-island', beyonder: true },
   { volume: 7, chapters: '1302-1312', from: 'primitive-island', to: 'limon-city', beyonder: true },
   { volume: 7, chapters: '1327-1328', from: 'limon-city', to: 'utopia', beyonder: true },
