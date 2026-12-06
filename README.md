@@ -1,148 +1,146 @@
-# Lord of the Mysteries — Carte interactive
+# Lord of the Mysteries — Interactive Map
 
-Atlas interactif de l'univers de *Lord of the Mysteries* (Cuttlefish That Loves Diving) : carte du monde, plans de Tingen et de Backlund, fiches des lieux et des pays, et chronique des événements du roman, filtrée selon le volume que l'on a lu.
+An interactive atlas of the *Lord of the Mysteries* universe (Cuttlefish That Loves Diving): a world map, city maps of Tingen and Backlund, files on places and countries, and a chronicle of the novel's events, filtered by how far you have read.
 
-L'interface est en anglais.
+**Stack:** Vite · React 19 · TypeScript · Leaflet / react-leaflet (`CRS.Simple`) · lucide-react · plain CSS (theme variables).
 
-**Stack :** Vite · React 19 · TypeScript · Leaflet / react-leaflet (`CRS.Simple`) · lucide-react · CSS pur (variables de thème).
-
-## Démarrer
+## Getting started
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run typecheck  # vérification TypeScript
-npm run build      # build de production dans dist/
+npm run typecheck  # TypeScript check
+npm run build      # production build in dist/
 ```
 
-## Contribuer
+## Contributing
 
-- `main` est protégée : on ne pousse jamais dessus directement.
-- Chaque changement se fait sur une branche nommée d'après son type (`feat/…`, `fix/…`, `refactor/…`, `chore/…`), puis passe par une pull request.
-- Les messages de commit suivent les [Conventional Commits](https://www.conventionalcommits.org/fr/), en français.
-- La CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) vérifie chaque pull request : typecheck, build, et cartes générées à jour (une carte modifiée à la main, ou un générateur modifié sans régénérer, la fait échouer). Elle doit passer avant la fusion.
+- `main` is protected: never push to it directly.
+- Every change is made on a branch named after its type (`feat/…`, `fix/…`, `refactor/…`, `chore/…`, `docs/…`), then goes through a pull request.
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), written in French.
+- The CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) checks every pull request: typecheck, build, and up-to-date generated maps (a map edited by hand, or a generator changed without regenerating, makes it fail). It must pass before merging.
 
-## Fonctionnalités
+## Features
 
-- **Carte du monde** : continents, pays, reliefs, mers, fleuves et parallèles. Les frontières sont tracées en rouge. Les pays du continent Nord sont cliquables, comme le continent Sud (Balam, sans frontière intérieure) et la Terre abandonnée des dieux une fois le brouillard levé.
-- **Ma lecture** : on choisit le dernier volume lu (I à VIII), et ce choix est mémorisé dans le navigateur. Il pilote tout l'anti-spoil :
-  - un brouillard cache le Continent Ouest et les Terres Abandonnées des Dieux jusqu'au volume VI ;
-  - les lieux dont l'existence même est un spoiler (`revealVolume`) restent masqués jusqu'au volume de leur première mention ;
-  - la chronique des fiches ne montre que les événements des volumes déjà lus.
-- **Fiches** : panneau latéral façon archives des Nighthawks. Chaque fiche donne la région, une description sans spoiler, un lien vers le wiki LotM, une illustration créditée quand il y en a une, puis la **chronique** des événements survenus à cet endroit (volume, chapitres, date).
-- **Plans de ville** : cliquer sur une ville marquée d'un badge (Tingen, Backlund) ouvre son plan, avec ses quartiers et ses lieux. L'URL suit la navigation (`#/city/tingen`), donc le bouton Retour du navigateur fonctionne.
-- **Recherche** : lieux (par nom, alias ou région) et pays (par nom ou alias), insensible aux accents. Elle bascule sur la bonne carte si besoin, recentre la carte et ouvre la fiche.
-- **Légende** : affiche ou masque chaque catégorie de lieux (capitales, villes, ports et îles, sièges d'Églises, points d'intérêt).
-- **Trajet de Klein** : calque désactivé par défaut, activable dans la légende de la carte du monde. Il trace les voyages de Klein pendant le volume choisi, avec une flèche de sens ; les voyages surnaturels ou au chemin inconnu sont en pointillés, et ceux des volumes déjà lus restent en fantôme. Les étapes sont dans `src/data/kleinRoute.ts`.
+- **World map**: continents, countries, relief, seas, rivers and parallels. Borders are drawn in red. The countries of the Northern Continent are clickable, as are the Southern Continent (Balam, with no inner borders) and the Forsaken Land of the Gods once the fog has lifted.
+- **My reading**: pick the last volume you have read (I to VIII); the choice is saved in the browser. It drives all the spoiler protection:
+  - a fog hides the Western Continent and the Forsaken Land of the Gods until volume VI;
+  - places whose very existence is a spoiler (`revealVolume`) stay hidden until the volume where they are first mentioned;
+  - the chronicle in each file only shows events from volumes already read.
+- **Files**: a side panel styled as the Nighthawks' archives. Each file gives the region, a spoiler-free description, a link to the LotM wiki, a credited illustration when there is one, then the **chronicle** of events that happened there (volume, chapters, date).
+- **City maps**: clicking a city marked with a badge (Tingen, Backlund) opens its map, with its districts and places. The URL follows navigation (`#/city/tingen`), so the browser's Back button works.
+- **Search**: places (by name, alias or region) and countries (by name or alias), accent-insensitive. It switches to the right map if needed, centres the map and opens the file.
+- **Legend**: shows or hides each category of places (capitals, cities, ports and islands, church headquarters, points of interest).
+- **Klein's route**: a layer, off by default, that can be turned on in the world map's legend. It draws Klein's journeys during the selected volume, with an arrow showing the direction; supernatural journeys, or journeys whose path is unknown, are dashed, and those of volumes already read stay faded. The legs are in `src/data/kleinRoute.ts`.
 
-## Structure du code
+## Code structure
 
 ```
 src/
-  App.tsx              état de l'application : volume, carte affichée, sélection, recherche
-  main.tsx             point d'entrée (vérifie la cohérence des données en dev)
-  config/map.ts        image de la carte du monde, crédits, niveaux de zoom
-  data/                données du roman (voir ci-dessous) et checks.ts
+  App.tsx              application state: volume, displayed map, selection, search
+  main.tsx             entry point (checks data consistency in dev)
+  config/map.ts        world map image, credits, zoom levels
+  data/                the novel's data (see below) and checks.ts
   lib/
-    visibility.ts      règles anti-spoil : ce qui est visible au volume choisi
-    fog.ts, raster.ts  brouillard anti-spoil et ses calculs d'image
-    route.ts           géométrie du trajet de Klein
-    search.ts          recherche de lieux et de pays
-    svgTileLayer.ts    rendu du SVG en tuiles raster
+    visibility.ts      spoiler rules: what is visible at the selected volume
+    fog.ts, raster.ts  spoiler fog and its image computations
+    route.ts           geometry of Klein's route
+    search.ts          search for places and countries
+    svgTileLayer.ts    renders the SVG as raster tiles
     coords.ts, markerIcons.ts, useCityRoute.ts, usePersistentState.ts
   components/
-    map/               la carte Leaflet : fond, pays cliquables, trajet, contrôleurs
-    drawer/            la fiche latérale : en-tête, description, chronique
+    map/               the Leaflet map: background, clickable countries, route, controllers
+    drawer/            the side file: header, description, chronicle
     Brand, Breadcrumb, ControlPanel, SearchBar, VolumeSelector
-  styles/              une feuille par partie de l'interface, réunies par index.css
+  styles/              one stylesheet per part of the interface, gathered by index.css
 scripts/
-  generate-map.mjs     carte du monde ; le détail est dans scripts/world/
-  generate-city-maps.mjs  plans de ville ; un module par ville dans scripts/cities/
-  trace-reference.py   extrait la géométrie du monde des cartes de référence
-  trace-tingen.py      extrait la géométrie de Tingen de la carte du roman
-  data/                géométries extraites (monde, Tingen), lues par les générateurs
-  lib/                 outils partagés (hasard à graine fixe, géométrie, contours)
+  generate-map.mjs     world map; the details are in scripts/world/
+  generate-city-maps.mjs  city maps; one module per city in scripts/cities/
+  trace-reference.py   extracts the world geometry from the reference maps
+  trace-tingen.py      extracts Tingen's geometry from the novel's map
+  data/                extracted geometry (world, Tingen), read by the generators
+  lib/                 shared tools (seeded randomness, geometry, contours)
 ```
 
-## Données
+## Data
 
-| Fichier | Contenu |
+| File | Contents |
 | --- | --- |
-| [`src/data/lotmLocations.ts`](src/data/lotmLocations.ts) | Lieux de la carte du monde et des plans de ville |
-| [`src/data/events.ts`](src/data/events.ts) | Chronique : événements du roman, rattachés à un ou plusieurs lieux |
-| [`src/data/countries.ts`](src/data/countries.ts) | Fiches des pays et continents cliquables |
-| [`src/data/images.ts`](src/data/images.ts) | Illustrations des fiches, avec crédit et source |
-| [`src/data/regions.ts`](src/data/regions.ts) | Étiquettes de la carte du monde (pays, mers, reliefs…) |
-| [`src/data/cityMaps.ts`](src/data/cityMaps.ts) | Plans de ville : image, dimensions, étiquettes des quartiers |
-| [`src/data/volumes.ts`](src/data/volumes.ts) | Liste des volumes |
-| [`src/data/categories.ts`](src/data/categories.ts) | Catégories de lieux et icônes |
-| [`src/data/kleinRoute.ts`](src/data/kleinRoute.ts) | Étapes du trajet de Klein, volume par volume |
-| `src/data/country-shapes.json`, `src/data/fog-shape.json` | Contours des pays, des continents et du brouillard, écrits par `npm run generate:map` |
+| [`src/data/lotmLocations.ts`](src/data/lotmLocations.ts) | Places on the world map and the city maps |
+| [`src/data/events.ts`](src/data/events.ts) | Chronicle: the novel's events, attached to one or more places |
+| [`src/data/countries.ts`](src/data/countries.ts) | Files of the clickable countries and continents |
+| [`src/data/images.ts`](src/data/images.ts) | Illustrations of the files, with credit and source |
+| [`src/data/regions.ts`](src/data/regions.ts) | World map labels (countries, seas, relief…) |
+| [`src/data/cityMaps.ts`](src/data/cityMaps.ts) | City maps: image, dimensions, district labels |
+| [`src/data/volumes.ts`](src/data/volumes.ts) | List of volumes |
+| [`src/data/categories.ts`](src/data/categories.ts) | Place categories and icons |
+| [`src/data/kleinRoute.ts`](src/data/kleinRoute.ts) | Legs of Klein's route, volume by volume |
+| `src/data/country-shapes.json`, `src/data/fog-shape.json` | Outlines of the countries, continents and fog, written by `npm run generate:map` |
 
-**Règle anti-spoil.** Les descriptions des lieux et des pays s'en tiennent à la géographie, à la politique et à la culture : ni événements, ni mysticisme. L'intrigue va dans `events.ts`, où chaque événement porte le volume dans lequel il se produit. Les volumes et les chapitres sont vérifiés sur le wiki LotM (pages Volume 1 à 8, « Timeline of Major Events »). Les chapitres suivent la numérotation de la traduction anglaise : vol. I = 1-213, II = 214-482, III = 483-732, IV = 733-946, V = 947-1150, VI = 1151-1266, VII = 1267-1353, VIII = 1354-1394.
+**Spoiler rule.** Descriptions of places and countries stick to geography, politics and culture: no events, no mysticism. The plot goes in `events.ts`, where each event carries the volume in which it happens. Volumes and chapters are checked against the LotM wiki (Volume 1 to 8 pages, "Timeline of Major Events"). Chapters follow the numbering of the English translation: vol. I = 1-213, II = 214-482, III = 483-732, IV = 733-946, V = 947-1150, VI = 1151-1266, VII = 1267-1353, VIII = 1354-1394.
 
-### Ajouter un lieu
+### Adding a place
 
-Un modèle commenté se trouve en tête de `lotmLocations.ts`. Les coordonnées sont en `[y, x]`, **en pixels sur l'image, origine en haut à gauche**, comme dans un éditeur d'image. Pour placer le lieu sur un plan de ville, ajoutez `cityId: '<id de la ville>'` : les coordonnées sont alors celles du plan.
+A commented template is at the top of `lotmLocations.ts`. Coordinates are `[y, x]`, **in pixels on the image, origin at the top left**, as in an image editor. To put the place on a city map, add `cityId: '<city id>'`: the coordinates are then those of the city map.
 
-En mode dev, **Alt+clic** sur la carte copie les coordonnées `[y, x]` du point cliqué.
+In dev mode, **Alt+click** on the map copies the `[y, x]` coordinates of the clicked point.
 
-### Ajouter un événement
+### Adding an event
 
-Ajoutez une entrée à `EVENTS` dans `events.ts`. Elle comporte `volume`, `chapters` (avec un tiret simple, la police Cinzel n'affiche pas le tiret demi-cadratin), `date`, `title`, `text` et `places`. `places` contient des `id` de lieux ou des `country:<id>`. Un événement en ville se rattache à la fois à la ville et au lieu précis : `['tingen', 'raphael-cemetery']`.
+Add an entry to `EVENTS` in `events.ts`. It has `volume`, `chapters` (with a plain hyphen: the Cinzel font does not display the en dash), `date`, `title`, `text` and `places`. `places` holds place `id`s or `country:<id>` keys. An event in a city is attached both to the city and to the exact place: `['tingen', 'raphael-cemetery']`.
 
-### Ajouter une illustration
+### Adding an illustration
 
-Déposez l'image dans `public/images/places/`, puis ajoutez une entrée dans `images.ts`, avec pour clé l'`id` du lieu ou `country:<id>`. Le crédit (auteur, ou origine si l'auteur est inconnu) et le lien vers la source sont obligatoires.
+Put the image in `public/images/places/`, then add an entry in `images.ts`, keyed by the place's `id` or `country:<id>`. The credit (the author, or the origin if the author is unknown) and the link to the source are required.
 
-### Ajouter un plan de ville
+### Adding a city map
 
-1. Déposez l'image dans `public/maps/cities/`, ou générez-la (voir plus bas).
-2. Ajoutez une entrée dans `cityMaps.ts`, avec `cityId` égal à l'`id` de la ville dans `lotmLocations.ts`.
-3. Placez-y des lieux avec `cityId`.
+1. Write the city's module in `scripts/cities/`, register it in `generate-city-maps.mjs`, and run `npm run generate:cities` (see below).
+2. Add an entry in `cityMaps.ts`, with `cityId` equal to the city's `id` in `lotmLocations.ts`.
+3. Place locations on it with `cityId`.
 
-## Cartes et crédits
+## Maps and credits
 
-### Carte du monde
+### World map
 
-`public/maps/lotm-world.svg` est tracée d'après deux cartes de fans :
+`public/maps/lotm-world.svg` is traced from two fan maps:
 
-- *Map of the Mysterious Planet World* (carte détaillée) : cartographe 阿憾空城. Elle donne les Terres Abandonnées des Dieux, le Continent Ouest, la banquise et les îles lointaines.
-- *诡秘之主世界地图 2.1* : auteur 阙憾空梦, traduction aptop6. Elle donne la forme des continents Nord et Sud, leurs îles, leurs pays et leurs fleuves.
+- *Map of the Mysterious Planet World* (detailed map): cartographer 阿憾空城. It provides the Forsaken Land of the Gods, the Western Continent, the ice shelf and the far islands.
+- *诡秘之主世界地图 2.1*: author 阙憾空梦, translated by aptop6. It provides the shape of the Northern and Southern Continents, their islands, their countries and their rivers.
 
-Pour la régénérer :
+To regenerate it:
 
 ```bash
-# 1. Extraire la géométrie des cartes de référence (Python 3 + numpy + Pillow)
+# 1. Extract the geometry from the reference maps (Python 3 + numpy + Pillow)
 python -I scripts/trace-reference.py <map.png> <Map_of_World_2.1_translated.webp> scripts/data/world-geometry.json
-# 2. Produire le SVG, les contours des pays et le brouillard
+# 2. Produce the SVG, the country outlines and the fog
 npm run generate:map
 ```
 
-Les images de référence ne sont pas versionnées ; seule la géométrie extraite l'est.
+The reference images are not versioned; only the extracted geometry is.
 
-- Les côtes, les pays et la banquise sont extraits automatiquement.
-- Les fleuves suivent le trait de la carte 2.1 entre des points de passage relevés à la main (`RIVERS`).
-- Les chaînes de montagnes et les points nommés sont définis en tête de `trace-reference.py`.
+- Coastlines, countries and the ice shelf are extracted automatically.
+- Rivers follow the line of map 2.1 between waypoints picked by hand (`RIVERS`).
+- Mountain ranges and named points are defined at the top of `trace-reference.py`.
 
-### Plans de ville
+### City maps
 
 ```bash
-# Tingen : extraire la géométrie de la carte source (Python 3 + numpy + Pillow)
+# Tingen: extract the geometry from the source map (Python 3 + numpy + Pillow)
 python -I scripts/trace-tingen.py <Map_of_Tingen_Clean_Version.webp>
-# Les deux plans, dessinés en SVG avec leur cartouche et leur cadre
+# Both maps, drawn as SVG with their cartouche and frame
 npm run generate:cities
 ```
 
-- **Tingen** : le plan est redessiné d'après la carte de Tingen de l'édition hongkongaise du roman (*Map of Tingen Clean Version*, sur le wiki LotM).
-  - La silhouette de la ville, les faubourgs et les parcs sont extraits de la carte source. Comme pour la carte du monde, l'image source n'est pas versionnée : seule la géométrie extraite l'est (`scripts/data/tingen-geometry.json`), et `scripts/cities/tingen.mjs` la dessine.
-  - Les fleuves, les avenues et l'orientation des quartiers sont définis en tête de `trace-tingen.py`.
-  - Les lieux sont placés d'après la carte interactive du wiki (*Map:Tingen City*).
-- **Backlund** : le plan est une interprétation, générée par `scripts/cities/backlund.mjs`.
-  - La disposition suit le roman et une carte schématique publiée sur r/LordofTheMysteries : la Tussock coupe la ville en deux et n'a qu'un seul pont.
-  - Les proportions des quartiers viennent d'une carte de fan tirée d'un MMO.
-  - Les lieux sont placés dans le bon quartier, à une position indicative.
+- **Tingen**: the map is redrawn after the map of Tingen from the Hong Kong edition of the novel (*Map of Tingen Clean Version*, on the LotM wiki).
+  - The outline of the city, the suburbs and the parks are extracted from the source map. As for the world map, the source image is not versioned: only the extracted geometry is (`scripts/data/tingen-geometry.json`), and `scripts/cities/tingen.mjs` draws it.
+  - Rivers, avenues and the orientation of the districts are defined at the top of `trace-tingen.py`.
+  - Places are positioned after the wiki's interactive map (*Map:Tingen City*).
+- **Backlund**: the map is an interpretation, generated by `scripts/cities/backlund.mjs`.
+  - The layout follows the novel and a schematic map posted on r/LordofTheMysteries: the Tussock River cuts the city in two and has only one bridge.
+  - The proportions of the districts come from a fan map taken from an MMO.
+  - Places are put in the right district, at an approximate position.
 
 ### Illustrations
 
-Chaque illustration est créditée dans sa fiche et dans `src/data/images.ts` (art officiel, édition, ou artiste), avec un lien vers sa source.
+Each illustration is credited in its file and in `src/data/images.ts` (official art, edition, or artist), with a link to its source.
