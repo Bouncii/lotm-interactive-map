@@ -158,16 +158,6 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
       'A port on the north-east coast of the Loen Kingdom, beyond the Amantha Mountains, facing Sonia Island, which belongs to the Feysac Empire. This coast faces a rival’s stronghold across the water.',
   },
   {
-    id: 'belden',
-    name: 'Belden',
-    category: 'city',
-    coords: [737, 2538],
-    region: 'Loen Kingdom — Sivellaus County',
-    wiki: 'Loen Kingdom',
-    description:
-      'A city in the west of the Loen Kingdom, between Constant City and the Lenburg border, as shown on the detailed map. The Hornacis Mountains, which separate Loen from the Intis Republic, rise to the west.',
-  },
-  {
     id: 'conant-city',
     name: 'Conant City',
     aliases: ['Conant'],
