@@ -36,15 +36,27 @@ from PIL import Image
 
 WORLD_SCALE = 5
 
-# Reliefs placés à la main, d'après les crêtes enneigées de la carte 1 et les
-# chaînes nommées de la carte 2. 'src' indique la carte des coordonnées.
+# Reliefs placés à la main, d'après les crêtes enneigées de la carte 1, les chaînes nommées de la
+# carte 2 et les descriptions du wiki LotM. 'src' indique la carte des coordonnées ; 'main' (facultatif)
+# est l'indice du point de 'pts' où se dresse le sommet principal, dessiné plus haut ; 'size' (facultatif)
+# réduit ou agrandit les montagnes de la chaîne.
 MOUNTAINS = [
-    {'name': 'Monts Antal', 'kind': 'range', 'src': 2, 'pts': [(270, 480), (292, 458), (318, 437), (346, 414)]},
-    {'name': 'Monts Hornacis', 'kind': 'range', 'src': 2,
-     'pts': [(432, 655), (445, 670), (458, 686), (470, 702)]},
+    # « Antares » dans le roman (ancienne « Crête du Nord ») ; « Antal » sur la carte 2.
+    {'name': 'Monts Antares', 'kind': 'range', 'src': 2, 'pts': [(270, 480), (292, 458), (318, 437), (346, 414)]},
+    # Frontière entre le Loen et l'Intis, depuis la côte sud du Midseashire (où se dressait la capitale
+    # du premier Empire de Salomon) ; sommet principal de six mille mètres, au sud.
+    {'name': 'Monts Hornacis', 'kind': 'range', 'src': 2, 'main': 3,
+     'pts': [(456, 628), (458, 641), (459, 657), (461, 670), (467, 686)]},
+    # Comté de l'Hiver, frontière entre le Loen et le Feysac.
     {'name': "Chaîne d'Amantha", 'kind': 'range', 'src': 2, 'pts': [(552, 578), (575, 582), (600, 588), (630, 598)]},
     {'name': 'Mont Vark', 'kind': 'range', 'src': 2, 'pts': [(598, 625), (622, 626), (648, 628)]},
+    # Source de la Tussock, au nord-ouest de Tingen.
+    {'name': 'Mont Mirminsk', 'kind': 'range', 'src': 2, 'pts': [(524, 628), (533, 633), (541, 640)]},
+    # Pyraez (« Dariège » pour les gens du pays) : frontière entre l'Intis (province de Riston) et le Feynapotter.
+    {'name': 'Monts Pyraez', 'kind': 'range', 'src': 2, 'pts': [(386, 732), (395, 718), (406, 704), (418, 690)]},
     {'name': 'Île de Sonia', 'kind': 'range', 'src': 2, 'pts': [(768, 503), (788, 514), (808, 528)]},
+    # Île de la Montagne Bleue, où se trouve Bayam.
+    {'name': 'Montagne Bleue', 'kind': 'range', 'src': 2, 'size': 0.5, 'pts': [(858, 900), (862, 902), (866, 903)]},
     {'name': 'Hauts Plateaux Centraux', 'kind': 'hills', 'src': 2, 'pts': [(440, 718)], 'r': 28},
     {'name': "Hautes Terres de l'Étoile", 'kind': 'hills', 'src': 2, 'pts': [(632, 1250)], 'r': 34},
     {'name': 'Forêts Primitives', 'kind': 'forest', 'src': 2, 'pts': [(858, 1195), (862, 1260), (858, 1330)]},
@@ -669,7 +681,9 @@ def main(md_path, m2_path, out_path):
     k = {1: WORLD_SCALE, 2: WORLD_SCALE * sx}
     out['relief'] = [
         {'name': m['name'], 'kind': m['kind'], 'pts': [conv[m['src']](p) for p in m['pts']],
-         **({'r': round(m['r'] * k[m['src']], 1)} if 'r' in m else {})}
+         **({'r': round(m['r'] * k[m['src']], 1)} if 'r' in m else {}),
+         **({'main': m['main']} if 'main' in m else {}),
+         **({'size': m['size']} if 'size' in m else {})}
         for m in MOUNTAINS
     ]
     out['anchors'] = {name: conv[src](p) for src, pts in ANCHORS.items() for name, p in pts.items()}

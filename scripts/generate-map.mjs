@@ -85,26 +85,91 @@ function along(pts, step) {
   return out;
 }
 
-const peak = (x, y, s) =>
-  `<path class="peak" d="M${fmt(x - s)},${fmt(y + s * 0.6)} L${fmt(x)},${fmt(y - s)} L${fmt(x + s)},${fmt(y + s * 0.6)}" />` +
-  `<path class="peak-shade" d="M${fmt(x)},${fmt(y - s)} L${fmt(x + s)},${fmt(y + s * 0.6)} L${fmt(x + s * 0.15)},${fmt(y + s * 0.6)} Z" />` +
-  `<path class="peak-snow" d="M${fmt(x - s * 0.28)},${fmt(y - s * 0.45)} L${fmt(x)},${fmt(y - s)} L${fmt(x + s * 0.28)},${fmt(y - s * 0.45)}" />`;
+const P = (x, y) => `${fmt(x)},${fmt(y)}`;
+const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+
+/**
+ * Montagne gravée, posée sur sa base (x, y), de hauteur h : versant éclairé à gauche, versant
+ * ombré et hachuré à droite, crête soulignée à l'encre, neige au sommet des plus hautes.
+ */
+function mountain(x, y, h, rand, snowAbove) {
+  const w = h * (0.75 + rand() * 0.15);
+  const apex = [x + (rand() - 0.5) * h * 0.25, y - h];
+  const ls = [x - w * (0.45 + rand() * 0.1), y - h * (0.4 + rand() * 0.12)];
+  const rs = [x + w * (0.5 + rand() * 0.1), y - h * (0.32 + rand() * 0.12)];
+  const L = [x - w, y];
+  const R = [x + w, y];
+  const foot = [apex[0] + w * 0.12, y];
+  const out = [
+    `<path class="mtn" d="M${P(...L)} L${P(...ls)} L${P(...apex)} L${P(...rs)} L${P(...R)} Z" />`,
+    `<path class="mtn-shade" d="M${P(...apex)} L${P(...rs)} L${P(...R)} L${P(...foot)} Z" />`,
+  ];
+  // Hachures du versant ombré, parallèles à la pente.
+  const hatch = [];
+  for (let k = 1; k <= 3; k++) {
+    const top = k < 2 ? lerp(apex, rs, k / 2) : lerp(rs, R, (k - 1.5) / 2);
+    const bottom = lerp(foot, R, k / 4);
+    hatch.push(`M${P(...lerp(top, bottom, 0.15))} L${P(...lerp(top, bottom, 0.8))}`);
+  }
+  out.push(`<path class="mtn-hatch" d="${hatch.join('')}" />`);
+  if (h > snowAbove) {
+    const a = lerp(apex, ls, 0.34);
+    const b = lerp(apex, rs, 0.38);
+    const m1 = lerp(a, b, 0.33);
+    const m2 = lerp(a, b, 0.66);
+    out.push(
+      `<path class="mtn-snow" d="M${P(...apex)} L${P(...a)} L${P(m1[0], m1[1] - h * 0.06)} L${P(m2[0], m2[1] + h * 0.04)} L${P(...b)} Z" />`,
+    );
+  }
+  out.push(`<path class="mtn-ridge" d="M${P(...L)} L${P(...ls)} L${P(...apex)} L${P(...rs)} L${P(...R)}" />`);
+  return out.join('');
+}
+
 const hill = (x, y, s) => `<path class="hill" d="M${fmt(x - s)},${fmt(y)} Q${fmt(x)},${fmt(y - s * 1.1)} ${fmt(x + s)},${fmt(y)}" />`;
 const tree = (x, y, s) =>
   `<path class="tree" d="M${fmt(x)},${fmt(y - s)} L${fmt(x - s * 0.6)},${fmt(y + s * 0.4)} L${fmt(x + s * 0.6)},${fmt(y + s * 0.4)} Z" />`;
 
+/**
+ * Chaîne de montagnes : une rangée de crête le long du tracé, plus haute au milieu et autour du
+ * sommet principal (`main`), et deux rangées de contreforts plus bas de part et d'autre. Les
+ * montagnes sont dessinées de l'arrière vers l'avant (par y croissant) pour se recouvrir.
+ */
+function range(m, rand, s) {
+  // Sur une chaîne orientée nord-sud, les montagnes se recouvrent davantage : on les espace plus.
+  const [x0, y0] = m.pts[0];
+  const [x1, y1] = m.pts[m.pts.length - 1];
+  const vertical = Math.abs(y1 - y0) / (Math.hypot(x1 - x0, y1 - y0) || 1);
+  const spine = along(m.pts, s * (0.95 + 0.9 * vertical));
+  const main = m.main !== undefined ? m.pts[m.main] : null;
+  const peaks = [];
+  spine.forEach(([x, y], i) => {
+    const t = spine.length > 1 ? i / (spine.length - 1) : 0.5;
+    const [nx, ny] = (() => {
+      const [x2, y2] = spine[Math.min(i + 1, spine.length - 1)];
+      const [x1, y1] = spine[Math.max(i - 1, 0)];
+      const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+      return [-(y2 - y1) / len, (x2 - x1) / len];
+    })();
+    let h = s * (0.85 + 0.45 * Math.sin(Math.PI * t)) * (0.85 + rand() * 0.3);
+    if (main) h *= 1 + 0.55 * Math.exp(-((Math.hypot(x - main[0], y - main[1]) / (s * 2.2)) ** 2));
+    peaks.push([x + (rand() - 0.5) * s * 0.4, y + (rand() - 0.5) * s * 0.3, h]);
+    for (const side of [-1, 1]) {
+      if (rand() < 0.75) {
+        const d = s * (0.6 + rand() * 0.3);
+        peaks.push([x + nx * d * side + (rand() - 0.5) * s * 0.5, y + ny * d * side + s * 0.25, h * (0.5 + rand() * 0.15)]);
+      }
+    }
+  });
+  return peaks
+    .sort((a, b) => a[1] - b[1])
+    .map(([x, y, h]) => mountain(x, y, h, rand, s * 1.15))
+    .join('');
+}
+
 function relief(m, i) {
   const rand = rng(900 + i);
   const s = 2.2 * S;
-  if (m.kind === 'range') {
-    return along(m.pts, s * 1.5)
-      .map(([x, y]) => {
-        const j = (rand() - 0.5) * s;
-        return peak(x + j, y + (rand() - 0.5) * s * 0.8, s * (0.85 + rand() * 0.4)) +
-          (rand() < 0.6 ? peak(x + j + s * 0.9, y + s * 0.7, s * 0.6) : '');
-      })
-      .join('');
-  }
+  if (m.kind === 'range') return range(m, rand, s * 1.6 * (m.size ?? 1));
   if (m.kind === 'hills') {
     const [cx, cy] = m.pts[0];
     const out = [];
@@ -298,9 +363,11 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     .river-bank { fill: none; stroke: #1b2a3a; stroke-opacity: 0.5; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
     .mist-forsaken { opacity: 0.7; }
     .mist-west { opacity: 1; }
-    .peak { fill: #5a4d38; stroke: #e2d5b5; stroke-opacity: 0.55; stroke-width: 1.3; stroke-linejoin: round; }
-    .peak-shade { fill: #1b1812; fill-opacity: 0.45; }
-    .peak-snow { fill: none; stroke: #f0e8d8; stroke-opacity: 0.6; stroke-width: 1.4; }
+    .mtn { fill: #5e503a; }
+    .mtn-shade { fill: #17140f; fill-opacity: 0.55; }
+    .mtn-hatch { fill: none; stroke: #0e0c09; stroke-opacity: 0.6; stroke-width: 1.1; stroke-linecap: round; }
+    .mtn-snow { fill: #ece3cf; fill-opacity: 0.85; }
+    .mtn-ridge { fill: none; stroke: #e2d5b5; stroke-opacity: 0.75; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
     .hill { fill: none; stroke: #e2d5b5; stroke-opacity: 0.4; stroke-width: 1.4; }
     .tree { fill: #2a3a26; stroke: #e2d5b5; stroke-opacity: 0.25; stroke-width: 0.8; }
   </style>

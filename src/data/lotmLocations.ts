@@ -265,7 +265,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     category: 'city',
     // Première mention au vol. 7 (ch. 1312).
     revealVolume: 7,
-    coords: [650, 2550],
+    coords: [625, 2575],
     region: 'Loen Kingdom — Midseashire County',
     wiki: 'Limon City',
     description: 'A city on the eastern coast of the Midseashire, partly destroyed during the World War.',
@@ -724,7 +724,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     name: 'Nation of the Evernight',
     aliases: ['Hornacis Main Peak', 'Hornacis Mountain Range'],
     category: 'poi',
-    coords: [712, 2428],
+    coords: [700, 2442],
     region: 'Hornacis Mountains — main peak',
     wiki: 'Nation of the Evernight',
     description:
