@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/); each section is prepared by `npm run release` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+## [0.1.0] - 2026-12-06
+
+First version of the atlas.
+
+### Features
+
+- **World map**: continents, countries, relief, seas, rivers and parallels, traced from two fan maps. The countries of the Northern Continent, the Southern Continent and the Forsaken Land of the Gods are clickable.
+- **Reading progress**: the last volume read (I to VIII) drives the spoiler protection: a fog over the Western Continent and the Forsaken Land of the Gods until volume VI, places revealed at their first mention, and a chronicle limited to the volumes already read.
+- **Files**: spoiler-free descriptions of places, countries and continents, with a link to the LotM wiki, credited illustrations, and a chronicle of the novel's events.
+- **City maps** of Tingen and Backlund, with their districts and places.
+- **Search** for places and countries, accent-insensitive.
+- **Legend** to show or hide each category of places.
+- **Klein's route**, volume by volume.
+
+### Maintenance
+
+- Continuous integration: typecheck, build, and up-to-date generated maps on every pull request.
+- Release process: `develop` and `main` branches, Conventional Commits, changelog and automatic GitHub releases.

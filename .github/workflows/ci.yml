@@ -1,15 +1,15 @@
-# Vérifications de chaque pull request (et de main après fusion) : une PR qui casse le build,
-# ou qui change une carte générée sans passer par son générateur, ne peut pas être fusionnée.
+# Build checks for every pull request, and for main and develop after a merge. The checks on the
+# pull request itself (title, source branch) are in pr.yml. See CONTRIBUTING.md.
 name: CI
 
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, develop]
 
 jobs:
   build:
-    name: Typecheck et build
+    name: Typecheck and build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,9 +21,9 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
 
-      # Les cartes (SVG) et contours (JSON) versionnés doivent être ceux que produisent les
-      # générateurs à partir de scripts/data/ : on régénère, puis on vérifie que rien ne change.
-      - name: Cartes générées à jour
+      # The committed maps (SVG) and outlines (JSON) must be exactly what the generators produce
+      # from scripts/data/: regenerate them, then check that nothing changed.
+      - name: Generated maps are up to date
         run: |
           npm run generate:map
           npm run generate:cities

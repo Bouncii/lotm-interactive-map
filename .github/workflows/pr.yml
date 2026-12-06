@@ -1,0 +1,35 @@
+# Checks on the pull request itself, run again when its title is edited. See CONTRIBUTING.md.
+name: PR
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  pr-title:
+    name: PR title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Title follows Conventional Commits
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|perf|refactor|docs|style|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: [^ ].*$'
+          if [[ ! "$TITLE" =~ $pattern ]]; then
+            echo "::error::\"$TITLE\" is not a Conventional Commits title, e.g. \"fix(map): fill the gaps in the western fog\"."
+            exit 1
+          fi
+
+  source-branch:
+    name: Source branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull requests into main come from develop
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          if [[ "$BASE" == "main" && "$HEAD" != "develop" ]]; then
+            echo "::error::main only receives pull requests from develop (this one comes from $HEAD)."
+            exit 1
+          fi
