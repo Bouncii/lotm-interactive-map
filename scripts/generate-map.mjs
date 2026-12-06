@@ -20,9 +20,9 @@ const geo = JSON.parse(readFileSync(resolve(here, 'data/world-geometry.json'), '
 // Îlots cités par le roman mais absents des cartes de référence ([x, y], rayon) : sans eux, les
 // lieux qui s'y trouvent (src/data/lotmLocations.ts) seraient posés en pleine mer.
 const EXTRA_ISLETS = [
-  { name: 'Utopia', at: [2668, 1212], r: 11 },
-  { name: 'Inverted Mausoleum', at: [2470, 1180], r: 9 },
-  { name: 'Primitive Island (Sonia Sea)', at: [3060, 1080], r: 15 },
+  { name: 'Utopia', at: [2668, 1212], r: 7 },
+  { name: 'Inverted Mausoleum', at: [2470, 1180], r: 6 },
+  { name: 'Primitive Island (Sonia Sea)', at: [3060, 1080], r: 10 },
 ];
 geo.land.push({
   kind: 'island',
