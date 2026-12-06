@@ -13,7 +13,7 @@ export const CITY_MAPS: CityMap[] = [
   {
     cityId: 'tingen',
     imageUrl: '/maps/cities/tingen.svg',
-    // Plan redessiné d'après la carte de Tingen de l'édition hongkongaise (1349).
+    // Plan dessiné d'après la carte de Tingen de l'édition hongkongaise (1349) : formes générales seulement.
     width: 1600,
     height: 1129,
     labels: [
@@ -24,7 +24,7 @@ export const CITY_MAPS: CityMap[] = [
       { id: 't-south', name: 'South District', kind: 'district', coords: [592, 912] },
       { id: 't-dock', name: 'Docks District', kind: 'district', coords: [720, 896] },
       { id: 't-khoy', name: 'Khoy University', kind: 'district', coords: [536, 1181] },
-      { id: 't-univ', name: 'Tingen University', kind: 'district', coords: [464, 1309] },
+      { id: 't-univ', name: 'Tingen University', kind: 'district', coords: [530, 1335] },
       { id: 't-suburbs', name: 'Outskirts', kind: 'district', coords: [144, 1360] },
       { id: 't-river', name: 'River Tussock', kind: 'sea', coords: [700, 420] },
     ],

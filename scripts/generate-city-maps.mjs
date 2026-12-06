@@ -22,7 +22,7 @@ const CITIES = {
     subtitle: 'Awwa County — Loen Kingdom',
     width: 1600,
     height: 1129,
-    // Plan redessiné par scripts/trace-tingen.py d'après la carte de l'édition hongkongaise.
+    // Plan dessiné par scripts/trace-tingen.py d'après la carte de l'édition hongkongaise (formes générales).
     base: 'tingen-base.jpg',
     note: 'After the map of the Hong Kong edition',
     cartouche: 'left',
