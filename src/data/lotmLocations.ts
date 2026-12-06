@@ -265,7 +265,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     category: 'city',
     // Première mention au vol. 7 (ch. 1312).
     revealVolume: 7,
-    coords: [650, 2550],
+    coords: [625, 2575],
     region: 'Loen Kingdom — Midseashire County',
     wiki: 'Limon City',
     description: 'A city on the eastern coast of the Midseashire, partly destroyed during the World War.',

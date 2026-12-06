@@ -293,6 +293,8 @@ function sharedBorders() {
 const borders = sharedBorders();
 // Fleuves : polylignes (ligne centrale des cours d'eau de la carte détaillée).
 const rivers = geo.rivers.map((line) => `M${line.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join('L')}`).join('');
+// Ruisseaux dessinés à la main (sources de la Tussock), plus fins que les fleuves.
+const streams = (geo.streams ?? []).map((line) => `M${line.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join('L')}`).join('');
 const ice = ringsPath(geo.ice);
 const highlands = (geo.terrain ?? []).map((t) => ringsPath(t.rings)).join('');
 
@@ -361,6 +363,8 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     .border { fill: none; stroke: #8a1c1c; stroke-width: 2.2; stroke-opacity: 0.85; stroke-linejoin: round; stroke-linecap: round; }
     .river { fill: none; stroke: #5b84ad; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
     .river-bank { fill: none; stroke: #1b2a3a; stroke-opacity: 0.5; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .river.stream { stroke-width: 2; }
+    .river-bank.stream { stroke-width: 4; }
     .mist-forsaken { opacity: 0.7; }
     .mist-west { opacity: 1; }
     .mtn { fill: #5e503a; }
@@ -393,7 +397,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   ${mistBanks('west', 72)}
 
   <!-- Rivières, frontières, côtes -->
-  <g clip-path="url(#landClip)"><path d="${rivers}" class="river-bank" /><path d="${rivers}" class="river" /></g>
+  <g clip-path="url(#landClip)"><path d="${rivers}" class="river-bank" /><path d="${streams}" class="river-bank stream" /><path d="${rivers}" class="river" /><path d="${streams}" class="river stream" /></g>
   <path d="${borders}" class="border" clip-path="url(#landClip)" />
   <path d="${allLand}" class="coast" />
 

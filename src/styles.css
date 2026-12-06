@@ -507,7 +507,7 @@ button {
 
 .region-label span {
   position: absolute;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) rotate(var(--angle, 0deg));
   white-space: nowrap;
   font-family: var(--font-display);
   letter-spacing: 0.3em;
@@ -610,6 +610,16 @@ button {
   font-size: calc(12px * var(--label-scale, 1));
   color: #d9a07a;
   opacity: 0.75;
+}
+
+.region-label--river span {
+  font-family: var(--font-body);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.1em;
+  font-size: calc(11px * var(--label-scale, 1));
+  color: #8fb4d4;
+  opacity: 0.85;
 }
 
 /* ---------- Fil d'Ariane (plan de ville) ---------- */

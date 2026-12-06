@@ -97,7 +97,7 @@ export function AtlasMap({
           position={toLatLng(r.coords, image)}
           interactive={false}
           keyboard={false}
-          icon={regionIcon(r.name, r.kind)}
+          icon={regionIcon(r.name, r.kind, r.angle)}
         />
       ))}
 
@@ -188,7 +188,7 @@ function LabelScaler() {
 }
 
 /** Ordre de priorité des étiquettes : les premières sont placées d'abord et gardées. */
-const LABEL_PRIORITY = ['continent', 'country', 'sea', 'mountain', 'district', 'parallel'];
+const LABEL_PRIORITY = ['continent', 'country', 'sea', 'mountain', 'river', 'district', 'parallel'];
 /** Marge autour de chaque étiquette, en pixels écran. */
 const LABEL_GAP = 4;
 

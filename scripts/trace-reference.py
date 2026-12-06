@@ -50,6 +50,8 @@ MOUNTAINS = [
     # Comté de l'Hiver, frontière entre le Loen et le Feysac.
     {'name': "Chaîne d'Amantha", 'kind': 'range', 'src': 2, 'pts': [(552, 578), (575, 582), (600, 588), (630, 598)]},
     {'name': 'Mont Vark', 'kind': 'range', 'src': 2, 'pts': [(598, 625), (622, 626), (648, 628)]},
+    # Mirminsk : au nord-ouest, d'où descend la Tussock (ses sources sont dans HAND_RIVERS).
+    {'name': 'Monts Mirminsk', 'kind': 'range', 'src': 2, 'size': 0.6, 'pts': [(522, 639), (533, 634), (543, 631)]},
     # Pyraez (« Dariège » pour les gens du pays) : frontière entre l'Intis (province de Riston) et le Feynapotter.
     {'name': 'Monts Pyraez', 'kind': 'range', 'src': 2, 'pts': [(386, 732), (395, 718), (406, 704), (418, 690)]},
     {'name': 'Île de Sonia', 'kind': 'range', 'src': 2, 'pts': [(768, 503), (788, 514), (808, 528)]},
@@ -123,6 +125,16 @@ RIVERS = {
             (660, 1283), (657, 1290), (645, 1300), (633, 1298), (630, 1290)],
 }
 
+
+# Cours d'eau dessinés à la main, absents des cartes de référence, en coordonnées du monde (x, y) :
+# lissés mais pas suivis sur l'image, et dessinés plus fins que les fleuves. Sources de la Tussock : ruisseaux descendus des monts Mirminsk,
+# qui rejoignent le cours principal ('awwa' dans RIVERS) en amont de Tingen.
+HAND_RIVERS = {
+    'tussock-ouest': [(2519, 663), (2526, 668), (2533, 670), (2540, 675), (2547, 680), (2553, 682), (2558, 686)],
+    'tussock-nord': [(2554, 659), (2557, 664), (2555, 669), (2551, 673)],
+    'tussock-est': [(2577, 666), (2581, 673), (2579, 681), (2583, 689), (2581, 698), (2585, 706), (2586, 713)],
+    'tussock-sud': [(2528, 688), (2536, 692), (2545, 697), (2553, 699), (2562, 703), (2571, 706)],
+}
 
 # ───────────────────────────── outils raster ─────────────────────────────
 def disk_or(m, r):
@@ -384,6 +396,23 @@ def chaikin(p, n=2):
             q += [(0.75 * x0 + 0.25 * x1, 0.75 * y0 + 0.25 * y1), (0.25 * x0 + 0.75 * x1, 0.25 * y0 + 0.75 * y1)]
         p = q + [p[-1]]
     return p
+
+
+def meander(p, amp=1.0, parts=2):
+    """Ajoute des méandres réguliers à une ligne tracée à la main : chaque segment est recoupé,
+    et ses points intermédiaires décalés alternativement de part et d'autre (amplitude en px)."""
+    out = [p[0]]
+    k = 0
+    for (x0, y0), (x1, y1) in zip(p, p[1:]):
+        dx, dy = x1 - x0, y1 - y0
+        n = (dx * dx + dy * dy) ** 0.5 or 1
+        for i in range(1, parts):
+            t = i / parts
+            k += 1
+            off = amp * (1 if k % 2 else -1)
+            out.append((x0 + dx * t - dy / n * off, y0 + dy * t + dx / n * off))
+        out.append((x1, y1))
+    return out
 
 
 def detail_masks(a):
@@ -673,6 +702,7 @@ def main(md_path, m2_path, out_path):
 
     # --- Fleuves (carte 2) : suivis sur l'image entre les points de passage de RIVERS ---
     out['rivers'] = [[w2(p) for p in chaikin(simplify_line(follow_river(a2, pts), 0.6))] for pts in RIVERS.values()]
+    out['streams'] = [[(round(x, 1), round(y, 1)) for x, y in chaikin(meander(pts), 3)] for pts in HAND_RIVERS.values()]
 
     # --- Reliefs manuels et points nommés ---
     conv = {1: w1, 2: w2}
