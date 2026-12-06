@@ -1,0 +1,30 @@
+# Vérifications de chaque pull request (et de main après fusion) : une PR qui casse le build,
+# ou qui change une carte générée sans passer par son générateur, ne peut pas être fusionnée.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    name: Typecheck et build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+      # Les cartes (SVG) et contours (JSON) versionnés doivent être ceux que produisent les
+      # générateurs à partir de scripts/data/ : on régénère, puis on vérifie que rien ne change.
+      - name: Cartes générées à jour
+        run: |
+          npm run generate:map
+          npm run generate:cities
+          git diff --exit-code -- public/maps src/data
