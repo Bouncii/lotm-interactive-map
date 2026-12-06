@@ -676,6 +676,18 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
       'The Backlund headquarters of the Church of the Evernight Goddess, on Phelps Street in the North Borough. Like the other cathedrals of the capital, it stays open until the early hours so that workers who cannot rest on Sundays can still come to pray.',
   },
   {
+    id: 'boklund-street',
+    name: '160 Böklund Street',
+    aliases: ['Böklund Street', 'Boklund Street', 'Bokland Street'],
+    category: 'poi',
+    cityId: 'backlund',
+    coords: [200, 1100],
+    region: 'Backlund — North Borough',
+    wiki: 'Backlund',
+    description:
+      'A three-story house in the North Borough, with a garden, a stable and servants’ quarters, rented for 315 pounds a year. Saint Samuel Cathedral is twenty minutes away.',
+  },
+  {
     id: 'holy-wind-cathedral',
     name: 'Holy Wind Cathedral',
     category: 'church',

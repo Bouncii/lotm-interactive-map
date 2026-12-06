@@ -400,7 +400,7 @@ export const EVENTS: LoreEvent[] = [
     date: 'April 30, 1350',
     title: 'Dwayne Dantès',
     text: 'Klein returns to Backlund as the wealthy gentleman Dwayne Dantès, aiming to steal the Antigonus Family’s Notebook kept in Saint Samuel Cathedral.',
-    places: ['backlund', 'saint-samuel-cathedral'],
+    places: ['backlund', 'saint-samuel-cathedral', 'boklund-street'],
   },
 
   // ——— Volume 4 : Undying ———
