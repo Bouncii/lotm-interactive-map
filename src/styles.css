@@ -1071,3 +1071,91 @@ button {
 .world-map path.leaflet-interactive:focus {
   outline: none;
 }
+
+/* Chronique : événements du lieu, du plus ancien au plus récent, sur une ligne de temps. */
+.dossier__chronicle {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(107, 86, 52, 0.35);
+}
+
+.chronicle {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 18px;
+  border-left: 1px solid rgba(138, 28, 28, 0.35);
+}
+
+.chronicle__event {
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.chronicle__event:last-child {
+  padding-bottom: 0;
+}
+
+.chronicle__event::before {
+  content: '';
+  position: absolute;
+  left: -23px;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f1e6cc;
+  border: 1.5px solid var(--crimson);
+}
+
+.chronicle__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b5634;
+}
+
+.chronicle__volume {
+  color: var(--crimson);
+  font-weight: 700;
+}
+
+.chronicle__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.chronicle__text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.chronicle__wiki {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--crimson);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(138, 28, 28, 0.3);
+}
+
+.chronicle__wiki:hover {
+  border-bottom-color: var(--crimson);
+}
+
+.chronicle__empty {
+  margin: 0;
+  font-style: italic;
+  font-size: 14px;
+  color: #7a6748;
+}

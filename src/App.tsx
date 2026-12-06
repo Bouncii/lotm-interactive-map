@@ -167,6 +167,7 @@ export default function App() {
         <LoreDrawer
           location={selected}
           country={selectedCountry}
+          volume={volume}
           onClose={closeDrawer}
           onOpenCity={
             selected && citiesWithPlan.has(selected.id) && city?.plan.cityId !== selected.id
