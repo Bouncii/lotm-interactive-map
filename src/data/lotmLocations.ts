@@ -234,6 +234,66 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
       'The port of a small island south of Desi Bay, on the edge of the Berserk Sea, notorious for its frequent disasters, treacherous currents and storms.',
   },
 
+  {
+    id: 'lamud-town',
+    name: 'Lamud Town',
+    aliases: ['Lamud Castle'],
+    category: 'city',
+    coords: [708, 2606],
+    region: 'Loen Kingdom — Awwa County',
+    wiki: 'Lamud Town',
+    description:
+      'A small town at the northwestern edge of Tingen, at least two and a half hours away. Many of its buildings still bear the style of the era before the Fifth Epoch; there are almost no factories, and the surrounding villages live from trade.\n\nOn a nearby mountain stand the ruins of Lamud Castle, once the seat of a Fourth Epoch feudal lord: mossy walls, a crumbling stable and a dry well.',
+  },
+  {
+    id: 'hartlarkh-village',
+    name: 'Hartlarkh Village',
+    category: 'city',
+    // Première mention au vol. 3 (ch. 633).
+    revealVolume: 3,
+    coords: [688, 2690],
+    region: 'Loen Kingdom — East Chester County',
+    wiki: 'Hartlarkh Village',
+    description:
+      'A village of East Chester County known for its dragon-worshiping customs: dragons are painted on many of its buildings. East Chester, whose capital is Stoen City, is where many aristocrats keep mansions for the hunting season.',
+  },
+  {
+    id: 'belltaine-city',
+    name: 'Belltaine City',
+    category: 'city',
+    // Première mention au vol. 7 (ch. 1280).
+    revealVolume: 7,
+    coords: [692, 2536],
+    region: 'Loen Kingdom — Midseashire County',
+    wiki: 'Belltaine City',
+    description:
+      'A city of Midseashire County that rose and declined with its coal mines.',
+  },
+  {
+    id: 'limon-city',
+    name: 'Limon City',
+    category: 'city',
+    // Première mention au vol. 7 (ch. 1312).
+    revealVolume: 7,
+    coords: [650, 2550],
+    region: 'Loen Kingdom — Midseashire County',
+    wiki: 'Limon City',
+    description: 'A city on the eastern coast of the Midseashire, partly destroyed during the World War.',
+  },
+  {
+    id: 'abandoned-castle',
+    name: 'Abandoned Castle',
+    aliases: ['Delaire Forest'],
+    category: 'poi',
+    // Première mention au vol. 5 (ch. 954).
+    revealVolume: 5,
+    coords: [800, 2662],
+    region: 'Loen Kingdom — Delaire Forest, southeast of Backlund',
+    wiki: 'Abandoned Castle',
+    description:
+      'An ancient castle abandoned in the heart of Delaire Forest, in the southeastern outskirts of Backlund. Its origin is unknown; it may be older than the forest itself.',
+  },
+
   // ───────────────────────── Rest of the North Continent ─────────────────────────
   {
     id: 'indaw-harbor',
@@ -554,7 +614,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
   {
     id: 'la-cha-island',
     name: 'La Cha Island',
-    aliases: ['Emerald Island'],
+    aliases: ['Emerald Island', 'Emerald City'],
     category: 'port',
     coords: [1301, 1870],
     region: 'Fog Sea, south of the Aurak Archipelago',
@@ -669,6 +729,78 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
       'A site at the bottom of a deep valley in the Forsaken Land of the Gods, bearing a strange ancient name. A grayish-white building stands there.',
   },
 
+  {
+    id: 'nation-of-the-evernight',
+    name: 'Nation of the Evernight',
+    aliases: ['Hornacis Main Peak', 'Hornacis Mountain Range'],
+    category: 'poi',
+    coords: [712, 2428],
+    region: 'Hornacis Mountains — main peak',
+    wiki: 'Nation of the Evernight',
+    description:
+      'The ruins of a Fourth Epoch nation on the main peak of the Hornacis Mountains, six thousand metres high, which mark the border between Loen and Intis. Its people worshipped the Mother of the Sky, Ruler of the Evernight; its murals are well preserved, but no grave was ever found there.\n\nRumour has it that the treasure of the Antigonus family lies buried among the relics, and many adventurers have died looking for it.',
+  },
+  {
+    id: 'afternoon-town',
+    name: 'Afternoon Town',
+    category: 'poi',
+    // Première mention au vol. 3 (ch. 666).
+    revealVolume: 3,
+    coords: [742, 3874],
+    region: 'Forsaken Land of the Gods — west',
+    wiki: 'Afternoon Town',
+    description:
+      'A town at the foot of a mountain, split into an upper and a lower level, between the City of Silver and the Giant King’s Court. The City of Silver’s records call it the door between reality and myth, where humans and giants once lived together. It is almost always noon there, yet the light has no brightness, and no sign of life remains.',
+  },
+  {
+    id: 'true-creators-temple',
+    name: 'True Creator’s Temple',
+    aliases: ["True Creator's Temple"],
+    category: 'poi',
+    // Première mention au vol. 2 (ch. 292).
+    revealVolume: 2,
+    coords: [790, 3900],
+    region: 'Forsaken Land of the Gods — near the City of Silver',
+    wiki: "True Creator's Temple",
+    description:
+      'A half-collapsed temple on a high artificial platform, within the City of Silver’s exploration range. Its dome and arched entrance look much like the temples of the City of Silver; a cracked altar and a great statue stand in the main hall, between murals more than a thousand years old.',
+  },
+  {
+    id: 'primitive-island-sonia',
+    name: 'Primitive Island (Sonia Sea)',
+    category: 'poi',
+    // Première mention au vol. 3 (ch. 591).
+    revealVolume: 3,
+    coords: [1080, 3060],
+    region: 'Sonia Sea — outskirts of the Rorsted Archipelago',
+    wiki: 'Primitive Island in Sonia Sea',
+    description:
+      'A large island, nearly the size of Blue Mountain Island, far from the main sea routes of the Rorsted Archipelago: at least six hours of sailing through storms and sea monsters. A towering peak rises above dense forest, among which lie ancient ruins with thick walls, narrow windows and the remains of a spire and a clock tower.\n\nBy day the island teems with life; at night, its creatures hide until dawn.',
+  },
+  {
+    id: 'inverted-mausoleum',
+    name: 'Inverted Mausoleum',
+    category: 'poi',
+    // L'île de la mer Berserk n'apparaît qu'au vol. 4 (ch. 914) ; position indicative.
+    revealVolume: 4,
+    coords: [1180, 2470],
+    region: 'Berserk Sea',
+    wiki: 'Inverted Mausoleum',
+    description:
+      'An island of the Berserk Sea bearing an inverted mausoleum: a pyramid standing upside down, almost entirely buried. In the Southern Continent, such a tomb is the symbol of Death, which only the so-called Descendants of Death may build for themselves.',
+  },
+  {
+    id: 'utopia',
+    name: 'Utopia',
+    category: 'poi',
+    // Première mention au vol. 7 (ch. 1327) ; position indicative.
+    revealVolume: 7,
+    coords: [1212, 2668],
+    region: 'Berserk Sea — an uninhabited island',
+    wiki: 'Utopia',
+    description:
+      'A small town of about five thousand people on an island of the Berserk Sea, close to but off the safe shipping lanes. Its stone-and-wood buildings, no more than four stories high, follow the style of Desi Bay. It has a library, a telegraph office, a small hospital, a candy factory and a steam railway; Saint Arianna Cathedral stands by the central square, and a small harbour with a lighthouse lies three kilometres away.',
+  },
   // ───────────────────────── Plan de Backlund ─────────────────────────
   // Positions indicatives : le roman situe ces lieux par quartier, rarement plus finement.
   {
@@ -770,6 +902,20 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     wiki: 'Backlund',
     description:
       'The headquarters of the Backlund Police, on Sivellaus Street at the edge of Empress Borough, hence its nickname.',
+  },
+  {
+    id: 'tudor-trunsoest-ruins',
+    name: 'Tudor-Trunsoest Underground Ruins',
+    aliases: ['Williams Street', '8 Williams Street'],
+    category: 'poi',
+    cityId: 'backlund',
+    // Première mention au vol. 2 (ch. 258).
+    revealVolume: 2,
+    coords: [560, 440],
+    region: 'Backlund — Williams Street, between West and Empress Boroughs',
+    wiki: 'Tudor-Trunsoest Underground Ruins',
+    description:
+      'Williams Street is a residential street in the heart of Backlund, on the border of West and Empress Boroughs. Beneath No. 8, a mansion bought in 1349 by Millet Carter of Midseashire, lies a hall of the Tudor-Trunsoest United Empire of the Fourth Epoch: eight round columns, inverted candlesticks hanging from the dome, two high seats bearing the Tudor and Trunsoest emblems, and seven black stone doors.',
   },
   {
     id: 'royal-museum',

@@ -11,11 +11,31 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fmt, rng } from './lib/procgen.mjs';
+import { fmt, rng, roughen } from './lib/procgen.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(here, '../public/maps/lotm-world.svg');
 const geo = JSON.parse(readFileSync(resolve(here, 'data/world-geometry.json'), 'utf8'));
+
+// Îlots cités par le roman mais absents des cartes de référence ([x, y], rayon) : sans eux, les
+// lieux qui s'y trouvent (src/data/lotmLocations.ts) seraient posés en pleine mer.
+const EXTRA_ISLETS = [
+  { name: 'Utopia', at: [2668, 1212], r: 11 },
+  { name: 'Inverted Mausoleum', at: [2470, 1180], r: 9 },
+  { name: 'Primitive Island (Sonia Sea)', at: [3060, 1080], r: 15 },
+];
+geo.land.push({
+  kind: 'island',
+  rings: EXTRA_ISLETS.map(({ at: [cx, cy], r }, i) => {
+    const base = Array.from({ length: 7 }, (_, k) => {
+      const a = (k / 7) * Math.PI * 2;
+      const rr = r * (k % 2 ? 0.8 : 1.1);
+      return [cx + Math.cos(a) * rr * 1.25, cy + Math.sin(a) * rr];
+    });
+    return roughen(base, 700 + i, 3, 0.35).map(([x, y]) => [+x.toFixed(1), +y.toFixed(1)]);
+  }),
+});
+
 const W = geo.width;
 const H = geo.height;
 const S = W / 1000; // échelle par rapport à la carte 1 d'origine
