@@ -50,8 +50,6 @@ MOUNTAINS = [
     # Comté de l'Hiver, frontière entre le Loen et le Feysac.
     {'name': "Chaîne d'Amantha", 'kind': 'range', 'src': 2, 'pts': [(552, 578), (575, 582), (600, 588), (630, 598)]},
     {'name': 'Mont Vark', 'kind': 'range', 'src': 2, 'pts': [(598, 625), (622, 626), (648, 628)]},
-    # Source de la Tussock, au nord-ouest de Tingen.
-    {'name': 'Mont Mirminsk', 'kind': 'range', 'src': 2, 'pts': [(524, 628), (533, 633), (541, 640)]},
     # Pyraez (« Dariège » pour les gens du pays) : frontière entre l'Intis (province de Riston) et le Feynapotter.
     {'name': 'Monts Pyraez', 'kind': 'range', 'src': 2, 'pts': [(386, 732), (395, 718), (406, 704), (418, 690)]},
     {'name': 'Île de Sonia', 'kind': 'range', 'src': 2, 'pts': [(768, 503), (788, 514), (808, 528)]},
