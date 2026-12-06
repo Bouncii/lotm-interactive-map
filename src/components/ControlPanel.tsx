@@ -1,4 +1,5 @@
-import { Route } from 'lucide-react';
+import { ChevronDown, Route } from 'lucide-react';
+import { useId, useState } from 'react';
 import { CATEGORIES } from '../data/categories';
 import type { LocationCategory, LotmLocation } from '../data/types';
 
@@ -10,13 +11,30 @@ interface Props {
   route?: { steps: number; active: boolean; onToggle: () => void };
 }
 
+/** Écran étroit (mobile) : la légende y couvrirait une bonne part de la carte, elle démarre repliée. */
+const isNarrowScreen = () => window.matchMedia('(max-width: 820px)').matches;
+
 export function ControlPanel({ locations, activeCategories, onToggleCategory, route }: Props) {
+  const [open, setOpen] = useState(() => !isNarrowScreen());
+  const listId = useId();
   // Rien à filtrer (ex. plan de ville sans lieux) : pas de légende vide.
   if (locations.length === 0) return null;
   return (
-    <aside className="control-panel" aria-label="Map filters">
-      <h2 className="panel-heading">Legend</h2>
-      <ul className="filter-list">
+    <aside className={`control-panel${open ? '' : ' is-collapsed'}`} aria-label="Map filters">
+      <h2 className="control-panel__title">
+        <button
+          type="button"
+          className="panel-heading"
+          aria-expanded={open}
+          aria-controls={listId}
+          onClick={() => setOpen((o) => !o)}
+        >
+          Legend
+          <span className="panel-heading__rule" aria-hidden />
+          <ChevronDown className="panel-heading__chevron" size={14} aria-hidden />
+        </button>
+      </h2>
+      <ul className="filter-list" id={listId} hidden={!open}>
         {CATEGORIES.map(({ id, label, icon: Icon }) => {
           const count = locations.filter((l) => l.category === id).length;
           if (count === 0) return null;

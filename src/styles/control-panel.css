@@ -12,8 +12,25 @@
   box-shadow: var(--shadow), inset 0 0 0 4px rgba(11, 14, 20, 0.6), inset 0 0 0 5px rgba(197, 160, 89, 0.18);
 }
 
-.panel-heading {
+.control-panel__title {
   margin: 0 0 8px;
+}
+
+.control-panel.is-collapsed {
+  width: auto;
+}
+
+.control-panel.is-collapsed .control-panel__title {
+  margin: 0;
+}
+
+/* Titre « Legend », bouton qui replie ou déplie la liste. */
+.panel-heading {
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 500;
@@ -25,15 +42,20 @@
   gap: 8px;
 }
 
-.panel-heading::after {
-  content: '';
+.panel-heading__rule {
   flex: 1;
+  min-width: 24px;
   height: 1px;
   background: linear-gradient(90deg, var(--gold-dim), transparent);
 }
 
-.panel-heading:not(:first-child) {
-  margin-top: 16px;
+.panel-heading__chevron {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.is-collapsed .panel-heading__chevron {
+  transform: rotate(-90deg);
 }
 
 .filter-list {
@@ -42,6 +64,10 @@
   padding: 0;
   display: grid;
   gap: 4px;
+}
+
+.filter-list[hidden] {
+  display: none;
 }
 
 .filter {
