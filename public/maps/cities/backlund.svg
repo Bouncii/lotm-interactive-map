@@ -22,6 +22,7 @@
     .park { fill: #23301f; stroke: #c5a059; stroke-opacity: 0.3; }
     .field { fill: #2a2a1e; stroke: #4a4030; stroke-opacity: 0.6; }
     .tree { fill: #24311f; stroke: #e2d5b5; stroke-opacity: 0.15; }
+    
     .title { font: 700 40px 'Cinzel', serif; fill: #e2d5b5; letter-spacing: 8px; }
     .subtitle { font: italic 18px 'IM Fell English', serif; fill: #c5a059; }
     .note { font: italic 13px 'IM Fell English', serif; fill: #b8ab8c; }
@@ -49,7 +50,6 @@
   <path d="M-20.0,560.0L6.8,559.3L33.5,555.9L60.4,558.1L87.1,554.0L114.1,553.6L140.5,559.5L167.4,556.3L194.1,561.3L220.6,567.1L247.8,566.9L274.6,570.8L300.4,578.8L325.9,587.6L351.4,596.6L377.7,604.1L400.0,620.0L423.7,631.2L449.9,633.4L475.0,639.6L500.8,641.6L525.8,648.0L551.0,653.8L574.7,664.3L600.2,669.2L626.5,672.1L651.6,680.7L678.1,684.0L704.2,678.4L730.0,684.1L753.3,696.5L777.6,706.4L800.0,720.0L823.8,710.8L848.5,704.9L874.0,707.9L899.4,703.5L924.6,701.8L949.9,701.8L974.7,706.9L999.9,708.7L1023.5,698.3L1049.1,696.0L1074.1,691.8L1099.3,688.7L1125.0,689.0L1149.4,696.9L1174.7,698.4L1200.0,700.0L1218.5,706.2L1237.8,709.0L1257.2,712.1L1275.1,719.9L1293.0,728.2L1309.8,738.6L1328.7,744.0L1348.4,746.1L1365.3,756.3L1384.0,762.7L1402.8,769.4L1422.7,769.7L1442.4,769.1L1461.4,774.7L1480.8,776.9L1500.0,780.0L1520.5,783.2L1541.2,781.7L1561.6,778.3L1581.0,771.0L1600.3,763.3L1617.7,752.2L1637.9,747.8L1658.5,745.5L1678.7,749.0L1698.9,752.7L1719.7,753.6L1739.7,747.7L1759.7,751.4L1779.5,756.0L1799.4,761.3L1820.0,760.0" fill="none" stroke="url(#water)" stroke-width="80" stroke-linecap="round" />
   <line x1="300" y1="530" x2="320" y2="690" class="bridge" /><line x1="300" y1="530" x2="320" y2="690" class="bridge bridge-core" /><line x1="640" y1="620" x2="650" y2="800" class="bridge" /><line x1="640" y1="620" x2="650" y2="800" class="bridge bridge-core" /><line x1="1000" y1="620" x2="990" y2="800" class="bridge" /><line x1="1000" y1="620" x2="990" y2="800" class="bridge bridge-core" /><line x1="1350" y1="650" x2="1370" y2="830" class="bridge" /><line x1="1350" y1="650" x2="1370" y2="830" class="bridge bridge-core" />
 
-  <!-- Cartouche -->
   <g transform="translate(1370 1070)">
     <rect width="400" height="105" fill="#0b0e14" fill-opacity="0.85" stroke="#c5a059" stroke-width="2" />
     <rect x="7" y="7" width="386" height="91" fill="none" stroke="#c5a059" stroke-opacity="0.45" />
@@ -57,7 +57,6 @@
     <text x="200" y="74" text-anchor="middle" class="subtitle">Capital of the Loen Kingdom</text>
     <text x="200" y="92" text-anchor="middle" class="note">Schematic map</text>
   </g>
-
   <rect x="5" y="5" width="1790" height="1190" fill="none" stroke="#c5a059" stroke-width="3" />
   <rect x="14" y="14" width="1772" height="1172" fill="none" stroke="#c5a059" stroke-opacity="0.4" />
 </svg>

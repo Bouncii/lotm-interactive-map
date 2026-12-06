@@ -8,39 +8,24 @@
  * Les quartiers suivent ce que dit le roman quand c'est connu (Tussock, docks,
  * quartier universitaire…). Leur disposition exacte reste indicative.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { closedPath, fmt, openPath, rng, roughen, roughenLine } from './lib/procgen.mjs';
 
-const OUT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../public/maps/cities');
+const HERE = dirname(fileURLToPath(import.meta.url));
+const OUT_DIR = resolve(HERE, '../public/maps/cities');
 
 const CITIES = {
   tingen: {
     title: 'TINGEN',
     subtitle: 'Awwa County — Loen Kingdom',
     width: 1600,
-    height: 1100,
-    seed: 1000,
-    river: { pts: [[900, -20], [880, 250], [950, 450], [905, 650], [985, 850], [950, 1120]], width: 70 },
-    bridges: [[[820, 180], [960, 200]], [[860, 520], [1010, 510]], [[880, 760], [1050, 780]]],
-    roads: [
-      [[60, 420], [600, 440], [1500, 400]],
-      [[600, 40], [620, 600], [560, 1080]],
-      [[200, 980], [700, 760], [1200, 700], [1580, 900]],
-      [[1100, 60], [1200, 560]],
-    ],
-    districts: [
-      { pts: [[300, 40], [860, 40], [870, 260], [700, 280], [420, 280], [300, 200]], tint: '#2e2a22', angle: 0.05 },
-      { pts: [[60, 200], [300, 200], [420, 280], [400, 620], [250, 650], [60, 600]], tint: '#2b2820', angle: -0.08 },
-      { pts: [[420, 280], [700, 280], [870, 260], [880, 450], [860, 560], [600, 600], [400, 620]], tint: '#3a3122', angle: 0.12 },
-      { pts: [[60, 600], [250, 650], [400, 620], [450, 880], [250, 1000], [60, 950]], tint: '#2a2c28', angle: 0.2 },
-      { pts: [[400, 620], [600, 600], [860, 560], [880, 650], [910, 900], [700, 1000], [450, 880]], tint: '#2c2820', angle: -0.15 },
-      { pts: [[990, 60], [1450, 80], [1500, 500], [1100, 560], [990, 430], [970, 250]], tint: '#2b2820', angle: 0.1 },
-      { pts: [[990, 470], [1100, 580], [1220, 700], [1030, 880], [1000, 700]], tint: '#262a2e', angle: 0.35 },
-    ],
-    parks: [[[300, 860], 50], [[700, 420], 40], [[1250, 300], 45]],
-    countryside: true,
+    height: 1129,
+    // Plan redessiné par scripts/trace-tingen.py d'après la carte de l'édition hongkongaise.
+    base: 'tingen-base.jpg',
+    note: 'After the map of the Hong Kong edition',
+    cartouche: 'left',
   },
   backlund: {
     title: 'BACKLUND',
@@ -151,7 +136,41 @@ function countryside(c, rand) {
   return out.join('');
 }
 
+/**
+ * Plan tiré d'une carte existante : l'image de fond (scripts/data/) est intégrée en data URI,
+ * car un SVG affiché comme image ne charge pas de ressources externes.
+ */
+function tracedSvg(c) {
+  const b64 = readFileSync(resolve(HERE, 'data', c.base)).toString('base64');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${c.width} ${c.height}" width="${c.width}" height="${c.height}">
+  <style>${STYLE}</style>
+  <image width="${c.width}" height="${c.height}" preserveAspectRatio="none" href="data:image/jpeg;base64,${b64}" xlink:href="data:image/jpeg;base64,${b64}" />
+${frame(c)}
+</svg>
+`;
+}
+
+function frame(c) {
+  const x = c.cartouche === 'left' ? 30 : c.width - 430;
+  return `  <g transform="translate(${x} ${c.height - 130})">
+    <rect width="400" height="105" fill="#0b0e14" fill-opacity="0.85" stroke="#c5a059" stroke-width="2" />
+    <rect x="7" y="7" width="386" height="91" fill="none" stroke="#c5a059" stroke-opacity="0.45" />
+    <text x="200" y="48" text-anchor="middle" class="title">${c.title}</text>
+    <text x="200" y="74" text-anchor="middle" class="subtitle">${c.subtitle}</text>
+    <text x="200" y="92" text-anchor="middle" class="note">${c.note ?? 'Schematic map'}</text>
+  </g>
+  <rect x="5" y="5" width="${c.width - 10}" height="${c.height - 10}" fill="none" stroke="#c5a059" stroke-width="3" />
+  <rect x="14" y="14" width="${c.width - 28}" height="${c.height - 28}" fill="none" stroke="#c5a059" stroke-opacity="0.4" />`;
+}
+
+const STYLE = `
+    .title { font: 700 40px 'Cinzel', serif; fill: #e2d5b5; letter-spacing: 8px; }
+    .subtitle { font: italic 18px 'IM Fell English', serif; fill: #c5a059; }
+    .note { font: italic 13px 'IM Fell English', serif; fill: #b8ab8c; }`;
+
 function citySvg(id, c) {
+  if (c.base) return tracedSvg(c);
   const rand = rng(c.seed);
   const riverPts = roughenLine(c.river.pts, c.seed + 1, 4, 0.18);
   const riverD = openPath(riverPts);
@@ -182,9 +201,7 @@ function citySvg(id, c) {
     .park { fill: #23301f; stroke: #c5a059; stroke-opacity: 0.3; }
     .field { fill: #2a2a1e; stroke: #4a4030; stroke-opacity: 0.6; }
     .tree { fill: #24311f; stroke: #e2d5b5; stroke-opacity: 0.15; }
-    .title { font: 700 40px 'Cinzel', serif; fill: #e2d5b5; letter-spacing: 8px; }
-    .subtitle { font: italic 18px 'IM Fell English', serif; fill: #c5a059; }
-    .note { font: italic 13px 'IM Fell English', serif; fill: #b8ab8c; }
+    ${STYLE}
   </style>
 
   <rect width="${c.width}" height="${c.height}" fill="url(#bg)" />
@@ -203,17 +220,7 @@ function citySvg(id, c) {
     .map(([[x1, y1], [x2, y2]]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="bridge" /><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="bridge bridge-core" />`)
     .join('')}
 
-  <!-- Cartouche -->
-  <g transform="translate(${c.width - 430} ${c.height - 130})">
-    <rect width="400" height="105" fill="#0b0e14" fill-opacity="0.85" stroke="#c5a059" stroke-width="2" />
-    <rect x="7" y="7" width="386" height="91" fill="none" stroke="#c5a059" stroke-opacity="0.45" />
-    <text x="200" y="48" text-anchor="middle" class="title">${c.title}</text>
-    <text x="200" y="74" text-anchor="middle" class="subtitle">${c.subtitle}</text>
-    <text x="200" y="92" text-anchor="middle" class="note">Schematic map</text>
-  </g>
-
-  <rect x="5" y="5" width="${c.width - 10}" height="${c.height - 10}" fill="none" stroke="#c5a059" stroke-width="3" />
-  <rect x="14" y="14" width="${c.width - 28}" height="${c.height - 28}" fill="none" stroke="#c5a059" stroke-opacity="0.4" />
+${frame(c)}
 </svg>
 `;
 }
