@@ -19,17 +19,18 @@ Work happens on branches off `develop`, merged through pull requests; `main` onl
 
 ## Deployment
 
-The atlas is live at **https://lotm.bounci.fr**, deployed from `main` (each commit on it is a release).
+The atlas is live at **https://lotm.bounci.fr/interactive-map/**, deployed from `main` (each commit on it is a release).
 
 To host it yourself, with Docker:
 
 ```bash
-cp .env.example .env          # set LOTM_PORT, the port published on 127.0.0.1
+cp .env.example .env          # LOTM_PORT (published on 127.0.0.1) and BASE_PATH (URL path)
 docker compose up -d --build  # also to deploy a new version, after git pull
 ```
 
-- [`Dockerfile`](Dockerfile): Node builds the site, then a non-root nginx serves `dist/` on port 8080 ([`deploy/nginx.conf`](deploy/nginx.conf): hashed assets cached for a year, everything else revalidated).
+- [`Dockerfile`](Dockerfile): Node builds the site for its `BASE_PATH`, then a non-root nginx serves it on port 8080 ([`deploy/nginx.conf`](deploy/nginx.conf): hashed assets cached for a year, everything else revalidated).
 - [`docker-compose.yml`](docker-compose.yml): publishes the container on `127.0.0.1` only; put a reverse proxy in front of it for HTTPS (with Caddy: `example.com { reverse_proxy 127.0.0.1:<LOTM_PORT> }`).
+- `BASE_PATH` is also read by `npm run build` (see [`vite.config.ts`](vite.config.ts)); files of `public/` are referenced through `publicUrl()` so that they follow it.
 
 ## Features
 

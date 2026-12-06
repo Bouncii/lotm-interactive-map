@@ -1,4 +1,5 @@
 import type { MapImage } from '../data/types';
+import { publicUrl } from './paths';
 
 /**
  * Image de fond de la carte du monde.
@@ -11,7 +12,7 @@ import type { MapImage } from '../data/types';
  * Les plans de ville se configurent dans src/data/cityMaps.ts.
  */
 export const WORLD_MAP: MapImage = {
-  imageUrl: '/maps/lotm-world.svg',
+  imageUrl: publicUrl('maps/lotm-world.svg'),
   width: 5000,
   height: 2570,
 };

@@ -5,7 +5,10 @@ name: lotm-interactive-map
 
 services:
   web:
-    build: .
+    build:
+      context: .
+      args:
+        BASE_PATH: ${BASE_PATH:-/}
     ports:
       - "127.0.0.1:${LOTM_PORT:-8080}:8080"
     restart: unless-stopped
