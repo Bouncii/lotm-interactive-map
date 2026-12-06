@@ -946,8 +946,9 @@ export const EVENTS: LoreEvent[] = [
     volume: 8,
     chapters: '1372-1381',
     title: 'Apotheosis on the peak',
-    text: 'Klein chooses the main peak of the Hornacis Mountains for his apotheosis, grafting it onto the Astral World through the Sefirah Castle to spare the real world. Antigonus loses the Uniqueness of the Fool pathway to him and finally regains his senses.',
+    text: 'Klein chooses the main peak of the Hornacis Mountains for his apotheosis, grafting Antigonus’s palace onto the Astral World to spare the real world. As he steals the Uniqueness of the Fool, the gods go to war. Adam envisions the Uniquenesses of the Sun, the Tyrant and the White Tower, becomes half a Great Old One and traps the Eternal Blazing Sun, the Lord of Storms and the God of Knowledge and Wisdom in their Divine Kingdoms. Amon, grown as large as a mountain, tries to swallow the palace, but the Evernight Goddess stops him and finally erases him. The Earth Mother fends off the Primordial Demoness, and the God of Steam and Machinery contains the flood of information unleashed by the Hidden Sage. The Fool is born; Antigonus, freed of the Uniqueness, regains his senses.',
     places: ['nation-of-the-evernight'],
+    wiki: "Klein's Apotheosis Ritual",
   },
   // ——— Ajouts : relecture complète des chronologies du wiki ———
   {
