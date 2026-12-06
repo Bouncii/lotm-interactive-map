@@ -4,10 +4,10 @@ import type { CityMap } from './types';
  * Plans de ville. Une ville listée ici devient cliquable depuis la carte du monde
  * et ouvre son plan ; les lieux de lotmLocations.ts avec `cityId: '<id>'` y sont placés.
  *
- * Pour ajouter un plan : déposez l'image dans public/maps/cities/, ajoutez une entrée
- * ci-dessous avec ses dimensions en pixels, puis placez vos lieux avec `cityId`.
- * Tingen suit la carte de l'édition hongkongaise ; Backlund est une interprétation d'après
- * le roman et des cartes de fans (voir scripts/generate-city-maps.mjs).
+ * Les plans sont générés par `npm run generate:cities` (un module par ville dans
+ * scripts/cities/). Pour en ajouter un : écrivez son module, ajoutez une entrée ci-dessous
+ * avec ses dimensions en pixels, puis placez vos lieux avec `cityId`. Tingen suit la carte de
+ * l'édition hongkongaise ; Backlund est une interprétation d'après le roman et des cartes de fans.
  */
 export const CITY_MAPS: CityMap[] = [
   {

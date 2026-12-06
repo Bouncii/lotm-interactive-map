@@ -50,8 +50,11 @@ src/
   styles/              une feuille par partie de l'interface, réunies par index.css
 scripts/
   generate-map.mjs     carte du monde ; le détail est dans scripts/world/
-  generate-city-maps.mjs, trace-reference.py, trace-tingen.py
-  lib/                 outils partagés (hasard à graine fixe, géométrie)
+  generate-city-maps.mjs  plans de ville ; un module par ville dans scripts/cities/
+  trace-reference.py   extrait la géométrie du monde des cartes de référence
+  trace-tingen.py      extrait la géométrie de Tingen de la carte du roman
+  data/                géométries extraites (monde, Tingen), lues par les générateurs
+  lib/                 outils partagés (hasard à graine fixe, géométrie, contours)
 ```
 
 ## Données
@@ -118,17 +121,17 @@ Les images de référence ne sont pas versionnées ; seule la géométrie extrai
 ### Plans de ville
 
 ```bash
-# Tingen : redessine le fond d'après la carte source (Python 3 + numpy + Pillow)
+# Tingen : extraire la géométrie de la carte source (Python 3 + numpy + Pillow)
 python -I scripts/trace-tingen.py <Map_of_Tingen_Clean_Version.webp>
-# Les deux plans : cadre, cartouche et SVG final
+# Les deux plans, dessinés en SVG avec leur cartouche et leur cadre
 npm run generate:cities
 ```
 
 - **Tingen** : le plan est redessiné d'après la carte de Tingen de l'édition hongkongaise du roman (*Map of Tingen Clean Version*, sur le wiki LotM).
-  - La silhouette de la ville, les faubourgs et les parcs sont extraits de la carte source.
+  - La silhouette de la ville, les faubourgs et les parcs sont extraits de la carte source. Comme pour la carte du monde, l'image source n'est pas versionnée : seule la géométrie extraite l'est (`scripts/data/tingen-geometry.json`), et `scripts/cities/tingen.mjs` la dessine.
   - Les fleuves, les avenues et l'orientation des quartiers sont définis en tête de `trace-tingen.py`.
   - Les lieux sont placés d'après la carte interactive du wiki (*Map:Tingen City*).
-- **Backlund** : le plan est une interprétation, générée par `generate-city-maps.mjs`.
+- **Backlund** : le plan est une interprétation, générée par `scripts/cities/backlund.mjs`.
   - La disposition suit le roman et une carte schématique publiée sur r/LordofTheMysteries : la Tussock coupe la ville en deux et n'a qu'un seul pont.
   - Les proportions des quartiers viennent d'une carte de fan tirée d'un MMO.
   - Les lieux sont placés dans le bon quartier, à une position indicative.

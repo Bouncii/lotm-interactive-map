@@ -3,8 +3,9 @@ hongkongaise du roman (« Map of Tingen Clean Version », wiki LotM).
 
     python -I scripts/trace-tingen.py <carte_source>
 
-Écrit scripts/data/tingen-base.jpg, que scripts/generate-city-maps.mjs encadre
-(titre, cadre) pour produire public/maps/cities/tingen.svg.
+Écrit scripts/data/tingen-geometry.json : les formes du plan, en pixels du plan final
+(1600 px de large). scripts/generate-city-maps.mjs les dessine en SVG, avec le cartouche et le
+cadre, pour produire public/maps/cities/tingen.svg.
 
 Le plan n'est pas une copie de la carte : on ne lui emprunte que les formes générales.
   - silhouette de la ville, faubourgs et parcs : extraits de la carte source, puis lissés ;
@@ -12,6 +13,7 @@ Le plan n'est pas une copie de la carte : on ne lui emprunte que les formes gén
   - îlots : grille de pâtés de maisons, orientée par quartier, découpée par la silhouette.
 Coordonnées exprimées pour la carte source ramenée à 1000 px de large, en (x, y).
 """
+import json
 import math
 import random
 import sys
@@ -21,8 +23,11 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'lib'))  # -I n'ajoute pas le dossier du script
+from contours import marching_squares, ring_area, simplify  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'scripts/data/tingen-base.jpg'
+OUT = ROOT / 'scripts/data/tingen-geometry.json'
 
 OUT_W = 1600  # largeur du plan (viewBox du SVG)
 SS = 2  # suréchantillonnage, pour l'anticrénelage
@@ -69,7 +74,7 @@ ROADS = [
 ]
 PLAZA = ((577, 263), 9)  # place centrale
 
-# Quartiers : germe (x, y), orientation de la grille (rad), teinte du sol.
+# Quartiers : germe (x, y), orientation de la grille (rad), teinte du sol (RVB).
 DISTRICTS = [
     ((500, 110), 0.02, (46, 42, 34)),  # North
     ((360, 300), -0.04, (43, 40, 32)),  # West
@@ -79,16 +84,6 @@ DISTRICTS = [
     ((560, 445), 0.06, (42, 44, 40)),  # Docks
     ((830, 300), 0.0, (38, 42, 46)),  # universités
 ]
-
-BG_IN, BG_OUT = np.array([31, 28, 23]), np.array([13, 14, 18])
-BLOCK, BLOCK_EDGE = (74, 64, 48), (11, 14, 20)
-WATER, BANK = (22, 32, 46), (112, 92, 58)
-PARK, PARK_EDGE = (35, 48, 31), (90, 84, 52)
-GOLD = np.array([197, 160, 89])
-ROAD_OUT, ROAD_CORE = (107, 90, 58), (26, 23, 18)
-BRIDGE, BRIDGE_CORE = (197, 160, 89), (74, 64, 48)
-FIELD, FIELD_EDGE, TREE = (33, 33, 26), (52, 47, 37), (31, 42, 28)
-
 
 # --------------------------------------------------------------------------- masques
 def blur(a, r):
@@ -231,6 +226,36 @@ def upscale(mask, size, radius):
     return np.asarray(im.filter(ImageFilter.GaussianBlur(radius))) > 127
 
 
+def mask_rings(mask, tol=0.6, min_area=6):
+    """Contours d'un masque (pixels de travail), lissés d'un léger flou puis simplifiés."""
+    field = np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1)), dtype=float) / 255
+    rings = (simplify(r, tol) for r in marching_squares(field, sigma=0))
+    return [r for r in rings if r and ring_area(r) >= min_area]
+
+
+def voronoi_cell(i, seeds, W, H):
+    """Cellule de Voronoï du germe i dans le rectangle [0, W] x [0, H] (Sutherland-Hodgman)."""
+    poly = [(0, 0), (W, 0), (W, H), (0, H)]
+    si = seeds[i]
+    for j, sj in enumerate(seeds):
+        if j == i:
+            continue
+        n = (sj[0] - si[0], sj[1] - si[1])
+        c = ((sj[0] ** 2 + sj[1] ** 2) - (si[0] ** 2 + si[1] ** 2)) / 2  # côté de i : p·n <= c
+        side = lambda p: p[0] * n[0] + p[1] * n[1] - c
+        out = []
+        for k, cur in enumerate(poly):
+            prev = poly[k - 1]
+            a, b = side(prev), side(cur)
+            if (a <= 0) != (b <= 0):
+                t = a / (a - b)
+                out.append((prev[0] + (cur[0] - prev[0]) * t, prev[1] + (cur[1] - prev[1]) * t))
+            if b <= 0:
+                out.append(cur)
+        poly = out
+    return poly
+
+
 def main():
     city_s, suburbs_s, park_s, (w, h) = source_masks(sys.argv[1])
     W, H = round(w * K), round(h * K)
@@ -264,29 +289,17 @@ def main():
     near_river = morph(water_only, 41 * SS, 'max')
     city |= morph(city, 41 * SS, 'max') & near_river & ~water_only & ~park
 
-    # Fond : dégradé radial.
-    yy, xx = np.mgrid[0:H, 0:W]
-    d = np.sqrt(((xx - W * 0.55) / W) ** 2 + ((yy - H * 0.45) / H) ** 2) / 0.75
-    t = np.clip(d, 0, 1)[..., None]
-    img = BG_IN * (1 - t) + BG_OUT * t
-
-    # Sol des quartiers (Voronoï des germes) et liseré doré de la silhouette.
-    seeds = np.array([P(s) for s, _, _ in DISTRICTS])
+    # Quartiers : cellules de Voronoï des germes ; `owner` donne le quartier de chaque pixel.
+    seeds = [P(s) for s, _, _ in DISTRICTS]
     q = 8
     gy, gx = np.mgrid[0:H:q, 0:W:q]
-    dist = (gx[..., None] - seeds[:, 0]) ** 2 + (gy[..., None] - seeds[:, 1]) ** 2
-    owner_small = dist.argmin(axis=2).astype(np.uint8)
-    owner = np.asarray(Image.fromarray(owner_small).resize((W, H), Image.NEAREST))
-    tints = np.array([c for _, _, c in DISTRICTS], dtype=float)
+    sa = np.array(seeds)
+    dist = (gx[..., None] - sa[:, 0]) ** 2 + (gy[..., None] - sa[:, 1]) ** 2
+    owner = np.asarray(Image.fromarray(dist.argmin(axis=2).astype(np.uint8)).resize((W, H), Image.NEAREST))
     ground = city & ~water_only
-    img[ground] = tints[owner[ground]]
-    edge = morph(ground, 5 * SS, 'max') & ~ground & ~water_only
-    img[edge] = img[edge] * 0.55 + GOLD * 0.45
-
-    canvas = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
-    draw = ImageDraw.Draw(canvas)
 
     # Campagne : champs et bosquets autour de la ville.
+    fields, trees = [], []
     near_city = morph(city | suburbs, 31, 'max')
     for _ in range(170):
         x, y = rand.uniform(0, W), rand.uniform(0, H)
@@ -294,61 +307,36 @@ def main():
             continue
         if rand.random() < 0.5:
             fw, fh, a = rand.uniform(30, 70) * SS * 0.7, rand.uniform(20, 40) * SS * 0.7, math.radians(rand.uniform(-20, 20))
-            pts = [(x + dx * math.cos(a) - dy * math.sin(a), y + dx * math.sin(a) + dy * math.cos(a))
-                   for dx, dy in ((0, 0), (fw, 0), (fw, fh), (0, fh))]
-            draw.polygon(pts, fill=FIELD, outline=FIELD_EDGE)
+            fields.append([(x + dx * math.cos(a) - dy * math.sin(a), y + dx * math.sin(a) + dy * math.cos(a))
+                           for dx, dy in ((0, 0), (fw, 0), (fw, fh), (0, fh))])
         else:
-            r = rand.uniform(4, 9) * SS
-            draw.ellipse([x - r, y - r, x + r, y + r], fill=TREE)
-
-    # Parcs, étang et place centrale.
-    park_img = Image.fromarray((park * 255).astype(np.uint8))
-    canvas.paste(PARK, mask=park_img)
-    park_edge = Image.fromarray(((morph(park, 3 * SS, 'max') & ~park) * 255).astype(np.uint8))
-    canvas.paste(PARK_EDGE, mask=park_edge)
-    draw.ellipse([lx - rx - 3 * SS, ly - ry - 3 * SS, lx + rx + 3 * SS, ly + ry + 3 * SS], fill=BANK)
-    draw.ellipse([lx - rx, ly - ry, lx + rx, ly + ry], fill=WATER)
+            trees.append((x, y, rand.uniform(4, 9) * SS))
 
     # Îlots : grille orientée par quartier, découpée par la silhouette (rétrécie d'une marge).
+    blocks = []
     inner = morph(city, 9 * SS, 'min')
     step = 22 * SS
     for idx, (seed, angle, _) in enumerate(DISTRICTS):
         cx, cy = P(seed)
-        ca, sa = math.cos(angle), math.sin(angle)
+        ca, sa_ = math.cos(angle), math.sin(angle)
         span = max(W, H)
         for gxi in np.arange(-span, span, step):
             for gyi in np.arange(-span, span, step * 0.8):
-                x = cx + gxi * ca - gyi * sa
-                y = cy + gxi * sa + gyi * ca
+                x = cx + gxi * ca - gyi * sa_
+                y = cy + gxi * sa_ + gyi * ca
                 if not (0 <= x < W and 0 <= y < H) or owner[int(y), int(x)] != idx:
                     continue
                 bw = step * rand.uniform(0.58, 0.82)
                 bh = step * 0.8 * rand.uniform(0.55, 0.8)
-                corners = [(x + dx * ca - dy * sa, y + dx * sa + dy * ca)
+                corners = [(x + dx * ca - dy * sa_, y + dx * sa_ + dy * ca)
                            for dx, dy in ((-bw / 2, -bh / 2), (bw / 2, -bh / 2), (bw / 2, bh / 2), (-bw / 2, bh / 2))]
                 ok = all(0 <= px < W and 0 <= py < H and inner[int(py), int(px)] and not keep_out[int(py), int(px)]
                          and not park[int(py), int(px)] for px, py in corners + [(x, y)])
                 if ok and rand.random() > 0.08:
-                    draw.polygon(corners, fill=BLOCK, outline=BLOCK_EDGE, width=SS + 1)
+                    blocks.append(corners)
 
-    # Faubourgs : les bâtiments isolés de la carte, lissés.
-    canvas.paste(BLOCK_EDGE, mask=Image.fromarray((morph(suburbs, 2 * SS + 1, 'max') * 255).astype(np.uint8)))
-    canvas.paste(BLOCK, mask=Image.fromarray((suburbs * 255).astype(np.uint8)))
-
-    # Avenues.
-    for r in roads:
-        polyline(draw, r, ROAD_OUT, 9 * SS)
-    for r in roads:
-        polyline(draw, r, ROAD_CORE, 5 * SS)
-    cxp, cyp = P(PLAZA[0])
-    pr = PLAZA[1] * K
-    draw.ellipse([cxp - pr, cyp - pr, cxp + pr, cyp + pr], fill=PARK, outline=PARK_EDGE, width=2 * SS)
-
-    # Fleuves, puis ponts là où une avenue les franchit.
-    for curve, widths in rivers:
-        thick(draw, curve, widths, BANK, extra=6 * SS)
-    for curve, widths in rivers:
-        thick(draw, curve, widths, WATER)
+    # Ponts : là où une avenue franchit un fleuve, un peu au-delà des berges.
+    bridges = []
     for r in roads:
         dense = []
         for (x1, y1), (x2, y2) in zip(r, r[1:]):
@@ -363,15 +351,32 @@ def main():
             j = i
             while j + 1 < len(dense) and inside[j + 1]:
                 j += 1
-            a, b = max(0, i - 6 * SS), min(len(dense) - 1, j + 6 * SS)
-            draw.line([dense[a], dense[b]], fill=BRIDGE, width=12 * SS)
-            draw.line([dense[a], dense[b]], fill=BRIDGE_CORE, width=7 * SS)
+            bridges.append([dense[max(0, i - 6 * SS)], dense[min(len(dense) - 1, j + 6 * SS)]])
             i = j + 1
 
-    out = canvas.resize((OUT_W, round(H / SS)), Image.LANCZOS)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    out.save(OUT, quality=90, optimize=True)
-    print(f'Plan écrit : {OUT} ({out.width} x {out.height})')
+    # Export, en pixels du plan final (1 px de travail = 1/SS px).
+    v = lambda n: round(n / SS, 1)
+    pt = lambda p: [v(p[0]), v(p[1])]
+    pts = lambda ring: [pt(p) for p in ring]
+    geometry = {
+        'width': OUT_W,
+        'height': round(H / SS),
+        'districts': [{'tint': '#%02x%02x%02x' % tint, 'cell': pts(voronoi_cell(i, seeds, W, H))}
+                      for i, (_, _, tint) in enumerate(DISTRICTS)],
+        'ground': [pts(r) for r in mask_rings(ground)],
+        'parks': [pts(r) for r in mask_rings(park)],
+        'suburbs': [pts(r) for r in mask_rings(suburbs, tol=0.4, min_area=2)],
+        'lake': {'at': pt((lx, ly)), 'r': [v(rx), v(ry)]},
+        'fields': [pts(f) for f in fields],
+        'trees': [[v(x), v(y), v(r)] for x, y, r in trees],
+        'blocks': [pts(b) for b in blocks],
+        'roads': [pts(r) for r in roads],
+        'plaza': {'at': pt(P(PLAZA[0])), 'r': v(PLAZA[1] * K)},
+        'rivers': [{'line': pts(c), 'widths': [v(x) for x in ws]} for c, ws in rivers],
+        'bridges': [pts(b) for b in bridges],
+    }
+    OUT.write_text(json.dumps(geometry, separators=(',', ':')), encoding='utf-8')
+    print(f'Géométrie écrite : {OUT} ({len(blocks)} îlots, {len(geometry["ground"])} contours de ville)')
 
 
 if __name__ == '__main__':
