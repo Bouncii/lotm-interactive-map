@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/); each section is prepared by `npm run release` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
+## [0.3.0] - 2026-12-06
+
+### Features
+
+- **seo:** help search engines find and describe the atlas. (#14) (be613a5)
+
 ## [0.2.1] - 2026-12-06
 
 ### Bug fixes
