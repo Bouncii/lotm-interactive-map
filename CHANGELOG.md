@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/); each section is prepared by `npm run release` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
+## [0.2.0] - 2026-12-06
+
+### Features
+
+- **analytics:** measure audience and interactions with Umami (#8) (5d5b4b7)
+
 ## [0.1.1] - 2026-12-06
 
 ### Maintenance
