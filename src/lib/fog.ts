@@ -18,8 +18,12 @@ export const FOG = {
   blur: 110,
   /** Rayon dégagé autour de la boussole (px de carte). */
   compassClear: 150,
-  /** Lieux affichés par-dessus le brouillard, même avant le tome qui le lève. */
-  visibleIds: ['city-of-silver', 'giant-kings-court'],
+  /**
+   * Lieux affichés par-dessus le brouillard, même avant le tome qui le lève : la Cité d'Argent et
+   * les sites qu'elle explore, connus du lecteur dès les volumes 2 et 3 (chacun reste soumis à son
+   * propre `revealVolume`).
+   */
+  visibleIds: ['city-of-silver', 'giant-kings-court', 'afternoon-town', 'true-creators-temple'],
   /** Nappes ajoutées à la main : [x, y, rayon x, rayon y] en px de carte. */
   extra: [
     [560, 1820, 620, 330], // l'Ouest descend plus bas, vers le sud
