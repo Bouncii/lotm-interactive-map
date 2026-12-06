@@ -1,0 +1,11 @@
+# Production: one container, reachable only from the server itself; Caddy proxies
+# lotm.bounci.fr to it. See the Deployment section of README.md.
+name: bounci-lotm
+
+services:
+  lotm:
+    build: .
+    container_name: bounci-lotm
+    ports:
+      - "127.0.0.1:3011:8080"
+    restart: unless-stopped

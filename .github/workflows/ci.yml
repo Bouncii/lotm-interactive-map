@@ -28,3 +28,17 @@ jobs:
           npm run generate:map
           npm run generate:cities
           git diff --exit-code -- public/maps src/data
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The production image (see Dockerfile) must build, and nginx must serve the atlas.
+      - run: docker build -t bounci-lotm .
+      - name: The container serves the atlas
+        run: |
+          docker run -d --name lotm -p 8080:8080 bounci-lotm
+          sleep 2
+          curl -fsS http://localhost:8080/ | grep -q '<div id="root">'
+          curl -fsS -o /dev/null http://localhost:8080/maps/lotm-world.svg
