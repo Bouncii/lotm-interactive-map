@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/); each section is prepared by `npm run release` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
+## [0.1.1] - 2026-12-06
+
+### Maintenance
+
+- **docker:** deploy the atlas with Docker under a configurable base path (#5) (2dab0fb)
+
 ## [0.1.0] - 2026-12-06
 
 First version of the atlas.
