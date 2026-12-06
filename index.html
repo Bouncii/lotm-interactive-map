@@ -24,6 +24,50 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&display=swap"
       rel="stylesheet"
     />
+    <!-- Painted before the app's stylesheet arrives: the page is dark from the very first frame. -->
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #0b0e14;
+        color: #b8ab8c;
+      }
+      .intro {
+        display: grid;
+        place-content: center;
+        gap: 12px;
+        height: 100vh;
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 24px;
+        box-sizing: border-box;
+        text-align: center;
+        font-family: 'IM Fell English', Garamond, Georgia, serif;
+        animation: intro-in 0.6s ease 0.3s both;
+      }
+      .intro h1 {
+        margin: 0;
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 24px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #c5a059;
+      }
+      .intro p {
+        margin: 0;
+        line-height: 1.5;
+      }
+      .intro__loading {
+        font-style: italic;
+      }
+      /* Shown only if the app takes a while to start: a quick load just stays dark. */
+      @keyframes intro-in {
+        from {
+          opacity: 0;
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="root">

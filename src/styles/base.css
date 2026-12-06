@@ -55,37 +55,6 @@ body {
   overflow: hidden;
 }
 
-/* Présentation de l'atlas (index.html), affichée jusqu'au démarrage de l'application. */
-.intro {
-  display: grid;
-  place-content: center;
-  gap: 12px;
-  height: 100%;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 24px;
-  text-align: center;
-}
-
-.intro h1 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 24px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.intro p {
-  margin: 0;
-  line-height: 1.5;
-  color: var(--parchment-dim);
-}
-
-.intro__loading {
-  font-style: italic;
-}
-
 button {
   font: inherit;
   color: inherit;
