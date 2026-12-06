@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/); each section is prepared by `npm run release` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
+## [0.2.1] - 2026-12-06
+
+### Bug fixes
+
+- **legend:** make the legend collapsible, folded by default on mobile (#11) (275ae6f)
+
 ## [0.2.0] - 2026-12-06
 
 ### Features
