@@ -1,0 +1,9 @@
+/* Feuilles de style de l'atlas, une par partie de l'interface. L'ordre compte : base d'abord. */
+@import './base.css';
+@import './topbar.css';
+@import './volume-selector.css';
+@import './search.css';
+@import './map.css';
+@import './breadcrumb.css';
+@import './control-panel.css';
+@import './drawer.css';

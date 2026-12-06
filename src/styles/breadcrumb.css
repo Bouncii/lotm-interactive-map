@@ -1,0 +1,45 @@
+/* ---------- Fil d'Ariane (plan de ville) ---------- */
+.breadcrumb {
+  position: absolute;
+  z-index: 1000;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 6px;
+  background: rgba(18, 23, 34, 0.92);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+.breadcrumb__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: 14px;
+}
+
+.breadcrumb__back:hover {
+  border-color: var(--gold);
+  background: rgba(197, 160, 89, 0.12);
+}
+
+.breadcrumb__sep {
+  color: var(--gold-dim);
+}
+
+.breadcrumb__current {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  padding-right: 6px;
+}

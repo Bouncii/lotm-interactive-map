@@ -1,0 +1,343 @@
+/* ---------- Tiroir : dossier de lore ---------- */
+.drawer {
+  position: absolute;
+  z-index: 1050;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--drawer-w);
+  transform: translateX(105%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.7);
+}
+
+.drawer.is-open {
+  transform: none;
+}
+
+.dossier {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  padding: 28px 28px 24px;
+  color: #2a2116;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 250, 235, 0.5), transparent 60%),
+    radial-gradient(ellipse at 90% 90%, rgba(120, 90, 40, 0.25), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(90, 70, 40, 0.06) 27px 28px),
+    var(--parchment);
+  border-left: 6px double var(--gold-dim);
+  box-shadow: inset 0 0 60px rgba(90, 60, 20, 0.45);
+  scrollbar-color: var(--gold-dim) transparent;
+}
+
+.dossier__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(42, 33, 22, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: #2a2116;
+}
+
+.dossier__close:hover {
+  background: rgba(138, 28, 28, 0.12);
+  color: var(--crimson);
+}
+
+.dossier__header {
+  padding-bottom: 14px;
+  border-bottom: 2px solid rgba(42, 33, 22, 0.7);
+  margin-bottom: 14px;
+}
+
+.dossier__stamp {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 2px 8px;
+  border: 2px solid var(--crimson);
+  color: var(--crimson);
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  transform: rotate(-3deg);
+  opacity: 0.85;
+}
+
+.dossier__category {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--cat) 60%, #2a2116);
+}
+
+.dossier__title {
+  margin: 4px 0 2px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.15;
+  color: #1c150c;
+}
+
+.dossier__aliases {
+  margin: 0;
+  font-style: italic;
+  font-size: 14px;
+  color: #5a4a32;
+}
+
+.dossier__facts {
+  margin: 0 0 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.dossier__facts > div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.dossier__facts dt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b5634;
+}
+
+.dossier__facts dd {
+  margin: 0;
+  font-size: 15px;
+}
+
+.dossier__section {
+  margin-top: 18px;
+}
+
+.dossier__section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.dossier__section h3::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(138, 28, 28, 0.35);
+}
+
+.dossier__description {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+
+.dossier__description + .dossier__description {
+  margin-top: 12px;
+}
+
+.dossier__wiki {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: var(--crimson);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(138, 28, 28, 0.35);
+}
+
+.dossier__wiki:hover {
+  border-bottom-color: var(--crimson);
+}
+
+.dossier__wiki-page {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-body, inherit);
+  font-style: italic;
+  color: #7a6748;
+}
+
+.dossier__wiki-page::before {
+  content: '— ';
+}
+
+.dossier__description:first-child::first-letter {
+  float: left;
+  margin: 4px 8px 0 0;
+  font-family: var(--font-display);
+  font-size: 46px;
+  line-height: 0.8;
+  color: var(--crimson);
+}
+
+.dossier__footer {
+  margin-top: 24px;
+  text-align: center;
+  font-style: italic;
+  font-size: 13px;
+  color: #7a6748;
+}
+
+.dossier__open-city {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border: 1px solid var(--crimson);
+  border-radius: var(--radius);
+  background: rgba(138, 28, 28, 0.08);
+  color: var(--crimson);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dossier__open-city:hover {
+  background: rgba(138, 28, 28, 0.16);
+}
+
+/* Chronique : événements du lieu, du plus ancien au plus récent, sur une ligne de temps. */
+.dossier__chronicle {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(107, 86, 52, 0.35);
+}
+
+.chronicle {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 18px;
+  border-left: 1px solid rgba(138, 28, 28, 0.35);
+}
+
+.chronicle__event {
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.chronicle__event:last-child {
+  padding-bottom: 0;
+}
+
+.chronicle__event::before {
+  content: '';
+  position: absolute;
+  left: -23px;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f1e6cc;
+  border: 1.5px solid var(--crimson);
+}
+
+.chronicle__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b5634;
+}
+
+.chronicle__volume {
+  color: var(--crimson);
+  font-weight: 700;
+}
+
+.chronicle__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.chronicle__text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.chronicle__wiki {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--crimson);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(138, 28, 28, 0.3);
+}
+
+.chronicle__wiki:hover {
+  border-bottom-color: var(--crimson);
+}
+
+.chronicle__empty {
+  margin: 0;
+  font-style: italic;
+  font-size: 14px;
+  color: #7a6748;
+}
+
+/* Illustration du lieu, entre la description et la chronique. */
+.dossier__figure {
+  margin: 22px 0 0;
+}
+
+.dossier__figure img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border: 1px solid rgba(107, 86, 52, 0.45);
+  box-shadow: 0 2px 8px rgba(40, 28, 10, 0.25);
+  filter: sepia(0.15);
+}
+
+.dossier__figure figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  font-style: italic;
+  color: #7a6748;
+}
+
+.dossier__figure figcaption a {
+  color: var(--crimson);
+}

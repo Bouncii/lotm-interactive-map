@@ -1,0 +1,283 @@
+/* ---------- Carte ---------- */
+.world-map {
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+  font-family: var(--font-body);
+}
+
+.leaflet-container {
+  background: var(--night);
+}
+
+.leaflet-control-zoom {
+  border: 1px solid var(--gold-dim) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.leaflet-control-zoom a {
+  background: var(--night-2) !important;
+  color: var(--gold) !important;
+  border-bottom-color: var(--gold-dim) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--night-3) !important;
+}
+
+.leaflet-bottom.leaflet-right {
+  transition: right 0.4s ease;
+}
+
+.has-drawer .leaflet-bottom.leaflet-right {
+  right: var(--drawer-w);
+}
+
+/*
+ * Chaque marqueur et étiquette sur son propre calque GPU : pendant un zoom, Leaflet
+ * les déplace par transform, qui devient alors un simple déplacement de calque au lieu
+ * d'un re-dessin des textes et de leurs ombres à chaque image.
+ */
+.leaflet-marker-icon {
+  will-change: transform;
+}
+
+/* Marqueurs */
+.lotm-marker-wrapper {
+  background: none;
+  border: 0;
+}
+
+.lotm-marker {
+  --s: var(--marker-scale, 1);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  transform: scale(var(--s));
+  transition: transform 0.25s ease;
+  /*
+   * Calque GPU propre à l'icône : sinon, quand sa taille change en fin de zoom, l'icône
+   * (ombre floutée, dégradé, glyphe SVG) est redessinée à chaque image de la transition.
+   */
+  will-change: transform;
+}
+
+.lotm-marker__ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--night-3), var(--night));
+  border: 1.5px solid var(--cat);
+  box-shadow: 0 0 0 3px rgba(11, 14, 20, 0.7), 0 2px 8px rgba(0, 0, 0, 0.7);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.lotm-marker__ring::after {
+  /* deuxième anneau, façon sceau */
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed var(--cat);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.lotm-marker__glyph {
+  position: relative;
+  display: grid;
+  color: var(--cat);
+}
+
+.lotm-marker:hover {
+  transform: scale(calc(var(--s) * 1.15));
+}
+
+.lotm-marker:hover .lotm-marker__ring,
+.lotm-marker.is-selected .lotm-marker__ring {
+  box-shadow:
+    0 0 0 3px rgba(11, 14, 20, 0.7),
+    0 0 18px 4px color-mix(in srgb, var(--cat) 70%, transparent),
+    0 0 40px 8px color-mix(in srgb, var(--cat) 25%, transparent);
+}
+
+.lotm-marker:hover .lotm-marker__ring::after,
+.lotm-marker.is-selected .lotm-marker__ring::after {
+  /* Animée seulement quand visible : 15 animations permanentes pèsent sur chaque image. */
+  animation: sigil-spin 12s linear infinite;
+  opacity: 0.8;
+}
+
+.lotm-marker.is-selected {
+  transform: scale(calc(var(--s) * 1.25));
+}
+
+/* Étiquettes de régions */
+.region-label {
+  background: none;
+  border: 0;
+  pointer-events: none;
+}
+
+.region-label.is-hidden {
+  visibility: hidden;
+}
+
+.region-label span {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--angle, 0deg));
+  white-space: nowrap;
+  font-family: var(--font-display);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  opacity: 0.55;
+  text-shadow: 0 0 6px var(--night), 0 0 2px var(--night);
+}
+
+.region-label span {
+  font-size: calc(13px * var(--label-scale, 1));
+}
+
+.region-label--continent span {
+  font-size: calc(16px * var(--label-scale, 1));
+  opacity: 0.45;
+  letter-spacing: 0.45em;
+}
+
+.region-label--country span {
+  font-size: calc(12px * var(--label-scale, 1));
+  color: var(--gold);
+}
+
+/* Info-bulles */
+.lotm-tooltip.leaflet-tooltip {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  background: var(--night-2);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.lotm-tooltip strong {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.lotm-tooltip em {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.leaflet-tooltip-top.lotm-tooltip::before {
+  border-top-color: var(--gold-dim);
+}
+
+/* Ville disposant d'un plan */
+.lotm-marker.has-plan .lotm-marker__ring {
+  inset: 2px;
+  border-width: 2px;
+  box-shadow: 0 0 0 3px rgba(11, 14, 20, 0.7), 0 0 0 5px var(--cat), 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.lotm-marker__plan {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--crimson);
+  border: 1px solid var(--gold);
+  color: var(--parchment);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.region-label--district span {
+  font-size: calc(13px * var(--label-scale, 1));
+  color: var(--gold);
+  opacity: 0.7;
+  letter-spacing: 0.25em;
+}
+
+.region-label--sea span {
+  font-family: var(--font-body);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.2em;
+  font-size: calc(15px * var(--label-scale, 1));
+  color: #7fa3c4;
+  opacity: 0.7;
+}
+
+.region-label--mountain span {
+  font-family: var(--font-body);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.08em;
+  font-size: calc(12px * var(--label-scale, 1));
+  color: #d9a07a;
+  opacity: 0.75;
+}
+
+.region-label--river span {
+  font-family: var(--font-body);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.1em;
+  font-size: calc(11px * var(--label-scale, 1));
+  color: #8fb4d4;
+  opacity: 0.85;
+}
+
+.region-label--parallel span {
+  font-family: var(--font-body);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.06em;
+  font-size: calc(11px * var(--label-scale, 1));
+  opacity: 0.4;
+}
+
+/* Crédits des cartes de référence */
+.leaflet-control-attribution.leaflet-control {
+  background: rgba(11, 14, 20, 0.75);
+  color: var(--parchment-dim, #b8ab8c);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-top-left-radius: 4px;
+}
+
+/* Trajet de Klein : flèche de sens au milieu de chaque étape */
+.route-arrow svg {
+  display: block;
+  overflow: visible;
+}
+
+.route-arrow path {
+  fill: none;
+  stroke: #f0d49a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px #1a140c);
+}
+
+/* Pays cliquables : pas de cadre de focus du navigateur autour du tracé. */
+.world-map path.leaflet-interactive:focus {
+  outline: none;
+}

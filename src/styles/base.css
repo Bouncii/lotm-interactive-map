@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Thème : victorien · steampunk · occulte
+   ========================================================================== */
+:root {
+  --night: #0b0e14;
+  --night-2: #121722;
+  --night-3: #1a2130;
+  --parchment: #e2d5b5;
+  --parchment-dim: #b8ab8c;
+  --gold: #c5a059;
+  --gold-dim: #8a6d35;
+  --crimson: #8a1c1c;
+  --crimson-bright: #b52a2a;
+  --mist: #9aa0b4;
+
+  --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-body: 'IM Fell English', Garamond, Georgia, serif;
+
+  --topbar-h: 76px;
+  --drawer-w: min(440px, 92vw);
+  --radius: 4px;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+
+  /* Couleurs par catégorie */
+  --cat-capital: #e0574a;
+  --cat-city: var(--gold);
+  --cat-port: #5f8fb8;
+  --cat-church: #b48ee0;
+  --cat-poi: #6fc29a;
+  --cat-country: #c5a059;
+  --cat-route: #f0d49a;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--night);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.cat-capital { --cat: var(--cat-capital); }
+.cat-city { --cat: var(--cat-city); }
+.cat-port { --cat: var(--cat-port); }
+.cat-church { --cat: var(--cat-church); }
+.cat-poi { --cat: var(--cat-poi); }
+.cat-country { --cat: var(--cat-country); }
+.cat-route { --cat: var(--cat-route); }
+
+/* ---------- Mise en page ---------- */
+.app {
+  display: grid;
+  grid-template-rows: var(--topbar-h) 1fr;
+  height: 100%;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 400;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(5, 7, 10, 0.75) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
