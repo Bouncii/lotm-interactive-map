@@ -1,0 +1,14 @@
+# Production: one container serving the built atlas. It is published on the loopback interface
+# only, for a reverse proxy (Caddy, nginx…) to put HTTPS in front of it. Settings specific to
+# a server go in a .env file next to this one (see .env.example).
+name: lotm-interactive-map
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        BASE_PATH: ${BASE_PATH:-/}
+    ports:
+      - "127.0.0.1:${LOTM_PORT:-8080}:8080"
+    restart: unless-stopped

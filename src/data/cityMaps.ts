@@ -1,3 +1,4 @@
+import { publicUrl } from '../config/paths';
 import type { CityMap } from './types';
 
 /**
@@ -12,7 +13,7 @@ import type { CityMap } from './types';
 export const CITY_MAPS: CityMap[] = [
   {
     cityId: 'tingen',
-    imageUrl: '/maps/cities/tingen.svg',
+    imageUrl: publicUrl('maps/cities/tingen.svg'),
     // Plan dessiné d'après la carte de Tingen de l'édition hongkongaise (1349) : formes générales seulement.
     width: 1600,
     height: 1129,
@@ -30,7 +31,7 @@ export const CITY_MAPS: CityMap[] = [
   },
   {
     cityId: 'backlund',
-    imageUrl: '/maps/cities/backlund.svg',
+    imageUrl: publicUrl('maps/cities/backlund.svg'),
     // Interprétation d'après le roman et deux cartes de fans (voir generate-city-maps.mjs).
     width: 1800,
     height: 1720,

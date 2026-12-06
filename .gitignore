@@ -4,3 +4,4 @@ dist
 .vite
 *.tsbuildinfo
 __pycache__/
+.env

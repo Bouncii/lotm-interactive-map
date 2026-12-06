@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | `main` | Production: every commit on it is a released version | Pull requests from `develop` only |
 | `develop` | Integration: the next version being prepared | Pull requests from work branches |
-| `feat/…`, `fix/…`, `refactor/…`, `docs/…`, `chore/…`, `ci/…`, `release/v…` | One change each, branched off `develop` | — |
+| `feat/…`, `fix/…`, `refactor/…`, `docs/…`, `build/…`, `chore/…`, `ci/…`, `release/v…` | One change each, branched off `develop` | — |
 
 ```bash
 git switch develop && git pull
