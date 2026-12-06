@@ -426,6 +426,15 @@ export const EVENTS: LoreEvent[] = [
     wiki: 'Sea of Ruins',
   },
   {
+    id: 'ruins-sea-passage',
+    volume: 3,
+    chapters: '669',
+    title: 'The passage to the Forsaken Land',
+    text: 'Klein understands what the palaces frozen in the sunset, seen on the opposite peak of the dream world, really are: the shadow of the Giant King’s Court. The Sea of Ruins cuts the Forsaken Land of the Gods off from the rest of the world, and this shadow, hidden in the dream, is its only entrance.',
+    places: ['sea-of-ruins', 'giant-kings-court'],
+    wiki: 'Sea of Ruins',
+  },
+  {
     id: 'afternoon-town',
     volume: 3,
     chapters: '661-673',
@@ -703,6 +712,24 @@ export const EVENTS: LoreEvent[] = [
     wiki: '1350 World War',
   },
   {
+    id: 'sun-god-last-dream',
+    volume: 6,
+    chapters: '1153',
+    title: 'My father’s final dream',
+    text: 'Amon reveals to Klein that the dream world of the Sea of Ruins is the last dream of his father, the Ancient Sun God, and that it lies where “He” perished: behind the last door at the bottom of the black cloister, the god’s body is torn apart and stains the sea with blood. Through a loophole in this dream, Amon takes Klein into the Forsaken Land of the Gods.',
+    places: ['sea-of-ruins'],
+    wiki: 'Sea of Ruins',
+  },
+  {
+    id: 'sun-god-sea',
+    volume: 6,
+    chapters: '1263',
+    title: 'Born of a god’s death',
+    text: 'Klein learns that the death of the Ancient Sun God created the Sea of Ruins: it cut the Forsaken Land of the Gods off from the rest of the world, and even from the spirit world. From then on, its people had to survive on their own.',
+    places: ['sea-of-ruins', 'giant-kings-court'],
+    wiki: 'Forsaken Land of the Gods',
+  },
+  {
     id: 'chernobyl-arrival',
     volume: 6,
     chapters: '1163-1180',
@@ -832,7 +859,7 @@ export const EVENTS: LoreEvent[] = [
     date: 'February 1352',
     title: 'Out of the darkness',
     text: 'Derrick leads Beyonders of the City of Silver through the grayish-blue door, where they see a ship for the first time — carrying Danitz.',
-    places: ['city-of-silver'],
+    places: ['city-of-silver', 'giant-kings-court', 'sea-of-ruins'],
   },
   {
     id: 'combat-church-taken',
@@ -927,7 +954,7 @@ export const EVENTS: LoreEvent[] = [
     date: 'February 18, 1352',
     title: 'The New City of Silver',
     text: 'The remaining people of the City of Silver and Moon City move to the Rorsted Archipelago and settle near Bayam, in the New City of Silver and New Moon City, where the Church of the Fool is founded.',
-    places: ['fools-cathedral', 'city-of-silver', 'moon-city', 'bayam'],
+    places: ['fools-cathedral', 'city-of-silver', 'moon-city', 'bayam', 'sea-of-ruins'],
   },
   {
     id: 'roselle-sealed',
