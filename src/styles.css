@@ -28,6 +28,7 @@
   --cat-church: #b48ee0;
   --cat-poi: #6fc29a;
   --cat-country: #c5a059;
+  --cat-route: #f0d49a;
 
   color-scheme: dark;
 }
@@ -71,6 +72,7 @@ button {
 .cat-church { --cat: var(--cat-church); }
 .cat-poi { --cat: var(--cat-poi); }
 .cat-country { --cat: var(--cat-country); }
+.cat-route { --cat: var(--cat-route); }
 
 /* ---------- Mise en page ---------- */
 .app {
@@ -781,6 +783,26 @@ button {
   font-family: var(--font-display);
   font-size: 11px;
   color: var(--parchment-dim);
+}
+
+/* Trajet de Klein : flèche de sens au milieu de chaque étape */
+.route-arrow svg {
+  display: block;
+  overflow: visible;
+}
+
+.route-arrow path {
+  fill: none;
+  stroke: #f0d49a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px #1a140c);
+}
+
+.filter-list__separator {
+  margin: 6px 4px;
+  border-top: 1px solid rgba(197, 160, 89, 0.18);
 }
 
 /* ---------- Tiroir : dossier de lore ---------- */

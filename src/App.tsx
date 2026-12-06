@@ -14,10 +14,12 @@ import { REGION_LABELS } from './data/regions';
 import type { LocationCategory, LotmLocation, VolumeId } from './data/types';
 import { MAX_VOLUME } from './data/volumes';
 import { FOG, isFogActive, isUnderFog } from './lib/fog';
+import { kleinRoute } from './lib/route';
 import type { SearchTarget } from './lib/search';
 import { useCityRoute } from './lib/useCityRoute';
 import { usePersistentState } from './lib/usePersistentState';
 
+const isBoolean = (v: unknown): v is boolean => typeof v === 'boolean';
 const isVolume = (v: unknown): v is VolumeId => typeof v === 'number' && v >= 1 && v <= MAX_VOLUME;
 
 const locationById = new Map(LOTM_LOCATIONS.map((l) => [l.id, l]));
@@ -42,6 +44,10 @@ export default function App() {
   // les lieux qui sont des spoilers (`revealVolume`) et filtre la chronique des fiches.
   const [volume, setVolume] = usePersistentState<VolumeId>('lotm.volume', 1, isVolume);
   const fog = isFogActive(volume);
+  // Trajet de Klein : désactivé par défaut, activable dans la légende de la carte du monde.
+  const [showRoute, setShowRoute] = usePersistentState('lotm.route', false, isBoolean);
+  const route = useMemo(() => kleinRoute(volume, locationById), [volume]);
+  const toggleRoute = useCallback(() => setShowRoute((v) => !v), [setShowRoute]);
   /** Lieux connus au tome choisi : pas encore révélés ou sous le brouillard = cachés. */
   const knownLocations = useMemo(
     () =>
@@ -51,9 +57,12 @@ export default function App() {
     [fog, volume],
   );
   const worldLabels = useMemo(
-    () => (fog ? REGION_LABELS.filter(
+    () =>
+      fog
+        ? REGION_LABELS.filter(
             (r) => r.kind === 'parallel' || FOG.visibleLabels.includes(r.id) || !isUnderFog(r.coords, WORLD_MAP),
-          ) : REGION_LABELS),
+          )
+        : REGION_LABELS,
     [fog],
   );
   const [activeCategories, setActiveCategories] = useState<Set<LocationCategory>>(
@@ -172,6 +181,7 @@ export default function App() {
           countries={city ? undefined : COUNTRY_SHAPES}
           selectedCountryId={selectedCountry?.id ?? null}
           onSelectCountry={selectCountry}
+          route={!city && showRoute ? route : undefined}
         />
         <div className="vignette" aria-hidden />
         {city && <Breadcrumb cityName={city.loc.name} onBack={backToWorld} />}
@@ -179,6 +189,9 @@ export default function App() {
           locations={viewLocations}
           activeCategories={activeCategories}
           onToggleCategory={toggleCategory}
+          route={
+            city ? undefined : { steps: route.filter((s) => s.current).length, active: showRoute, onToggle: toggleRoute }
+          }
         />
         <LoreDrawer
           location={selected}

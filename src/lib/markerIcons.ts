@@ -46,6 +46,23 @@ export function locationIcon(category: LocationCategory, selected: boolean, hasP
   return icon;
 }
 
+const arrowCache = new Map<number, L.DivIcon>();
+
+/** Flèche de sens du trajet de Klein, tournée de `angle` degrés (sens horaire depuis l'est). */
+export function routeArrowIcon(angle: number) {
+  let icon = arrowCache.get(angle);
+  if (!icon) {
+    icon = L.divIcon({
+      className: 'route-arrow',
+      html: `<svg viewBox="-6 -6 12 12" width="14" height="14" style="transform: rotate(${angle}deg)"><path d="M-3,-4 L3,0 L-3,4" /></svg>`,
+      iconSize: [14, 14],
+      iconAnchor: [7, 7],
+    });
+    arrowCache.set(angle, icon);
+  }
+  return icon;
+}
+
 const regionCache = new Map<string, L.DivIcon>();
 
 /** Étiquette textuelle non interactive (pays, continent…), éventuellement inclinée de `angle` degrés. */

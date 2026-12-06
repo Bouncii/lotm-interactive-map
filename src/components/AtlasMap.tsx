@@ -1,12 +1,13 @@
 import L from 'leaflet';
-import { useEffect } from 'react';
-import { MapContainer, Marker, Polygon, Tooltip, ZoomControl, useMap, useMapEvents } from 'react-leaflet';
+import { Fragment, useEffect } from 'react';
+import { MapContainer, Marker, Polygon, Polyline, Tooltip, ZoomControl, useMap, useMapEvents } from 'react-leaflet';
 import { WORLD_ATTRIBUTION, WORLD_MAP, ZOOM } from '../config/map';
 import { categoryById } from '../data/categories';
 import { countryById } from '../data/countries';
 import type { LocationCategory, LotmLocation, MapImage, MapPoint, RegionLabel } from '../data/types';
 import { boundsOf, toLatLng, toMapPoint } from '../lib/coords';
-import { locationIcon, regionIcon } from '../lib/markerIcons';
+import { locationIcon, regionIcon, routeArrowIcon } from '../lib/markerIcons';
+import type { RouteSegment } from '../lib/route';
 import { fogCanvas } from '../lib/fog';
 import { createSvgTileLayer, createUnderlay } from '../lib/svgTileLayer';
 
@@ -34,6 +35,8 @@ interface Props {
   countries?: { id: string; rings: [number, number][][] }[];
   selectedCountryId: string | null;
   onSelectCountry: (id: string) => void;
+  /** Trajet de Klein (carte du monde, si activé dans la légende). */
+  route?: RouteSegment[];
 }
 
 export function AtlasMap({
@@ -49,6 +52,7 @@ export function AtlasMap({
   countries,
   selectedCountryId,
   onSelectCountry,
+  route,
 }: Props) {
   const bounds = boundsOf(image);
   const filtered = locations.filter((l) => activeCategories.has(l.category));
@@ -91,6 +95,8 @@ export function AtlasMap({
         </Polygon>
       ))}
 
+      {route && <KleinRoute segments={route} image={image} />}
+
       {labels.map((r) => (
         <Marker
           key={r.id}
@@ -121,6 +127,42 @@ export function AtlasMap({
     </MapContainer>
   );
 }
+
+/**
+ * Trajet de Klein : les étapes du volume choisi en trait plein (pointillés pour un voyage
+ * surnaturel ou au chemin inconnu), avec une flèche de sens ; celles des volumes déjà lus en fantôme.
+ */
+function KleinRoute({ segments, image }: { segments: RouteSegment[]; image: MapImage }) {
+  const ordered = [...segments].sort((a, b) => Number(a.current) - Number(b.current));
+  return (
+    <>
+      {ordered.map((s) => {
+        const positions = s.points.map((p) => toLatLng(p, image));
+        const dash = s.beyonder ? '2 9' : undefined;
+        return s.current ? (
+          <Fragment key={s.key}>
+            <Polyline positions={positions} interactive={false} pathOptions={{ ...ROUTE_STYLE.casing }} />
+            <Polyline positions={positions} interactive={false} pathOptions={{ ...ROUTE_STYLE.current, dashArray: dash }} />
+            <Marker
+              position={toLatLng(s.mid, image)}
+              icon={routeArrowIcon(Math.round(s.angle))}
+              interactive={false}
+              keyboard={false}
+            />
+          </Fragment>
+        ) : (
+          <Polyline key={s.key} positions={positions} interactive={false} pathOptions={{ ...ROUTE_STYLE.past, dashArray: dash }} />
+        );
+      })}
+    </>
+  );
+}
+
+const ROUTE_STYLE = {
+  casing: { color: '#1a140c', weight: 6, opacity: 0.55, lineCap: 'round', lineJoin: 'round' },
+  current: { color: '#f0d49a', weight: 2.6, opacity: 0.95, lineCap: 'round', lineJoin: 'round' },
+  past: { color: '#f0d49a', weight: 1.6, opacity: 0.28, lineCap: 'round', lineJoin: 'round' },
+} satisfies Record<string, L.PathOptions>;
 
 /** Pays cliquables : invisibles au repos, éclairés au survol et quand ils sont sélectionnés. */
 const COUNTRY_STYLE = {

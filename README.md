@@ -26,6 +26,7 @@ npm run build      # build de production dans dist/
 - **Plans de ville** : cliquer sur une ville marquée d'un badge (Tingen, Backlund) ouvre son plan, avec ses quartiers et ses lieux. L'URL suit la navigation (`#/city/tingen`), donc le bouton Retour du navigateur fonctionne.
 - **Recherche** : lieux (par nom, alias ou région) et pays (par nom ou alias), insensible aux accents. Elle bascule sur la bonne carte si besoin, recentre la carte et ouvre la fiche.
 - **Légende** : affiche ou masque chaque catégorie de lieux (capitales, villes, ports et îles, sièges d'Églises, points d'intérêt).
+- **Trajet de Klein** : calque désactivé par défaut, activable dans la légende de la carte du monde. Il trace les voyages de Klein pendant le volume choisi, avec une flèche de sens ; les voyages surnaturels ou au chemin inconnu sont en pointillés, et ceux des volumes déjà lus restent en fantôme. Les étapes sont dans `src/data/kleinRoute.ts`.
 
 ## Données
 
