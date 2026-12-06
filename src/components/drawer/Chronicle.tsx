@@ -2,6 +2,7 @@ import { BookOpen, ExternalLink } from 'lucide-react';
 import type { LoreEvent } from '../../data/events';
 import type { VolumeId } from '../../data/types';
 import { VOLUMES, toRoman } from '../../data/volumes';
+import { track } from '../../lib/analytics';
 import { wikiUrl } from './entry';
 
 const volumeTitle = (v: VolumeId) => VOLUMES[v - 1].title;
@@ -27,7 +28,13 @@ export function Chronicle({ events, volume }: { events: LoreEvent[]; volume: Vol
               <h4 className="chronicle__title">{e.title}</h4>
               <p className="chronicle__text">{e.text}</p>
               {e.wiki && (
-                <a className="chronicle__wiki" href={wikiUrl(e.wiki)} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="chronicle__wiki"
+                  href={wikiUrl(e.wiki)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track('Wiki link', { page: e.wiki! })}
+                >
                   <ExternalLink size={12} /> {e.wiki}
                 </a>
               )}

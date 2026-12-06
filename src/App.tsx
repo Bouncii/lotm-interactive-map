@@ -14,9 +14,10 @@ import { locationById } from './data/lotmLocations';
 import { REGION_LABELS } from './data/regions';
 import type { LocationCategory, LotmLocation, MapPoint, VolumeId } from './data/types';
 import { MAX_VOLUME } from './data/volumes';
+import { track } from './lib/analytics';
 import { isFogActive } from './lib/fog';
 import { kleinRoute } from './lib/route';
-import type { SearchTarget } from './lib/search';
+import { targetName, type SearchTarget } from './lib/search';
 import { useCityRoute } from './lib/useCityRoute';
 import { usePersistentState } from './lib/usePersistentState';
 import { clickableCountries, knownCountries, knownLocations, worldLabels } from './lib/visibility';
@@ -32,6 +33,13 @@ export default function App() {
   // Progression de lecture : elle lève le brouillard anti-spoil, révèle les lieux qui sont des
   // spoilers et filtre la chronique des fiches (voir src/lib/visibility.ts).
   const [volume, setVolume] = usePersistentState<VolumeId>('lotm.volume', 1, isVolume);
+  const changeVolume = useCallback(
+    (v: VolumeId) => {
+      setVolume(v);
+      track('Reading volume', { volume: v });
+    },
+    [setVolume],
+  );
   const visible = useMemo(
     () => ({
       locations: knownLocations(volume),
@@ -45,7 +53,10 @@ export default function App() {
   // Trajet de Klein : désactivé par défaut, activable dans la légende de la carte du monde.
   const [showRoute, setShowRoute] = usePersistentState('lotm.route', false, isBoolean);
   const route = useMemo(() => kleinRoute(volume), [volume]);
-  const toggleRoute = useCallback(() => setShowRoute((v) => !v), [setShowRoute]);
+  const toggleRoute = useCallback(() => {
+    setShowRoute(!showRoute);
+    track('Klein route', { shown: !showRoute });
+  }, [showRoute, setShowRoute]);
 
   const [activeCategories, setActiveCategories] = useState<Set<LocationCategory>>(
     () => new Set(CATEGORIES.map((c) => c.id)),
@@ -84,6 +95,16 @@ export default function App() {
   const selectCountry = useCallback((id: string) => setSelectedId(countryKey(id)), []);
   const closeDrawer = useCallback(() => setSelectedId(null), []);
 
+  // Mesure d'audience (voir src/lib/analytics.ts) : fiches et plans de ville ouverts.
+  const openedFile = selected?.name ?? selectedCountry?.name;
+  useEffect(() => {
+    if (openedFile) track('Open file', { name: openedFile });
+  }, [openedFile]);
+  const openedCity = city?.loc.name;
+  useEffect(() => {
+    if (openedCity) track('Open city map', { city: openedCity });
+  }, [openedCity]);
+
   // Recentrage de la caméra. Le focus est lié à une carte : il n'est jamais rejoué sur une autre.
   const [focus, setFocus] = useState<{ view: string | null; focus: FocusRequest } | null>(null);
   const requestFocus = (view: string | null, point: MapPoint, zoom: number) =>
@@ -104,6 +125,7 @@ export default function App() {
   /** Recherche : bascule sur la bonne carte si besoin, puis recentre (sur son nom pour un pays). */
   const focusTarget = useCallback(
     (target: SearchTarget) => {
+      track('Search', { result: targetName(target) });
       if (target.kind === 'country') {
         const { id } = target.country;
         setSelectedId(countryKey(id));
@@ -131,7 +153,7 @@ export default function App() {
     <div className={`app${selected || selectedCountry ? ' has-drawer' : ''}`}>
       <header className="topbar">
         <Brand />
-        <VolumeSelector volume={volume} onChange={setVolume} />
+        <VolumeSelector volume={volume} onChange={changeVolume} />
         <SearchBar locations={visible.locations} countries={visible.countries} onPick={focusTarget} />
       </header>
 
