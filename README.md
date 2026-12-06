@@ -28,19 +28,46 @@ npm run build      # build de production dans dist/
 - **Légende** : affiche ou masque chaque catégorie de lieux (capitales, villes, ports et îles, sièges d'Églises, points d'intérêt).
 - **Trajet de Klein** : calque désactivé par défaut, activable dans la légende de la carte du monde. Il trace les voyages de Klein pendant le volume choisi, avec une flèche de sens ; les voyages surnaturels ou au chemin inconnu sont en pointillés, et ceux des volumes déjà lus restent en fantôme. Les étapes sont dans `src/data/kleinRoute.ts`.
 
+## Structure du code
+
+```
+src/
+  App.tsx              état de l'application : volume, carte affichée, sélection, recherche
+  main.tsx             point d'entrée (vérifie la cohérence des données en dev)
+  config/map.ts        image de la carte du monde, crédits, niveaux de zoom
+  data/                données du roman (voir ci-dessous) et checks.ts
+  lib/
+    visibility.ts      règles anti-spoil : ce qui est visible au volume choisi
+    fog.ts, raster.ts  brouillard anti-spoil et ses calculs d'image
+    route.ts           géométrie du trajet de Klein
+    search.ts          recherche de lieux et de pays
+    svgTileLayer.ts    rendu du SVG en tuiles raster
+    coords.ts, markerIcons.ts, useCityRoute.ts, usePersistentState.ts
+  components/
+    map/               la carte Leaflet : fond, pays cliquables, trajet, contrôleurs
+    drawer/            la fiche latérale : en-tête, description, chronique
+    Brand, Breadcrumb, ControlPanel, SearchBar, VolumeSelector
+  styles/              une feuille par partie de l'interface, réunies par index.css
+scripts/
+  generate-map.mjs     carte du monde ; le détail est dans scripts/world/
+  generate-city-maps.mjs, trace-reference.py, trace-tingen.py
+  lib/                 outils partagés (hasard à graine fixe, géométrie)
+```
+
 ## Données
 
 | Fichier | Contenu |
 | --- | --- |
 | [`src/data/lotmLocations.ts`](src/data/lotmLocations.ts) | Lieux de la carte du monde et des plans de ville |
 | [`src/data/events.ts`](src/data/events.ts) | Chronique : événements du roman, rattachés à un ou plusieurs lieux |
-| [`src/data/countries.ts`](src/data/countries.ts) | Fiches des pays cliquables |
+| [`src/data/countries.ts`](src/data/countries.ts) | Fiches des pays et continents cliquables |
 | [`src/data/images.ts`](src/data/images.ts) | Illustrations des fiches, avec crédit et source |
 | [`src/data/regions.ts`](src/data/regions.ts) | Étiquettes de la carte du monde (pays, mers, reliefs…) |
 | [`src/data/cityMaps.ts`](src/data/cityMaps.ts) | Plans de ville : image, dimensions, étiquettes des quartiers |
 | [`src/data/volumes.ts`](src/data/volumes.ts) | Liste des volumes |
 | [`src/data/categories.ts`](src/data/categories.ts) | Catégories de lieux et icônes |
-| `src/data/country-shapes.json`, `src/data/fog-shape.json` | Contours des pays et du brouillard, écrits par `npm run generate:map` |
+| [`src/data/kleinRoute.ts`](src/data/kleinRoute.ts) | Étapes du trajet de Klein, volume par volume |
+| `src/data/country-shapes.json`, `src/data/fog-shape.json` | Contours des pays, des continents et du brouillard, écrits par `npm run generate:map` |
 
 **Règle anti-spoil.** Les descriptions des lieux et des pays s'en tiennent à la géographie, à la politique et à la culture : ni événements, ni mysticisme. L'intrigue va dans `events.ts`, où chaque événement porte le volume dans lequel il se produit. Les volumes et les chapitres sont vérifiés sur le wiki LotM (pages Volume 1 à 8, « Timeline of Major Events »). Les chapitres suivent la numérotation de la traduction anglaise : vol. I = 1-213, II = 214-482, III = 483-732, IV = 733-946, V = 947-1150, VI = 1151-1266, VII = 1267-1353, VIII = 1354-1394.
 

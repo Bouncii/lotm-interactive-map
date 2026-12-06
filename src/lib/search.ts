@@ -1,4 +1,4 @@
-import type { CountryInfo } from '../data/countries';
+import { countryKey, type CountryInfo } from '../data/countries';
 import type { LotmLocation } from '../data/types';
 
 const normalize = (s: string) =>
@@ -16,7 +16,7 @@ export interface SearchHit {
   matchedOn?: string;
 }
 
-export const targetKey = (t: SearchTarget) => (t.kind === 'location' ? t.location.id : `country:${t.country.id}`);
+export const targetKey = (t: SearchTarget) => (t.kind === 'location' ? t.location.id : countryKey(t.country.id));
 export const targetName = (t: SearchTarget) => (t.kind === 'location' ? t.location.name : t.country.name);
 
 /**

@@ -1,8 +1,8 @@
 import shapes from './country-shapes.json';
 
 /**
- * Pays du continent Nord, cliquables sur la carte du monde. Les contours viennent de
- * src/data/country-shapes.json (écrit par `npm run generate:map`), avec le même `id`.
+ * Pays du continent Nord et continents entiers, cliquables sur la carte du monde. Les contours
+ * viennent de src/data/country-shapes.json (écrit par `npm run generate:map`), avec le même `id`.
  *
  * Descriptions d'après le wiki LotM : géographie, politique et culture, sans événements
  * (guerres, intrigue) ni rien qui dévoile le mysticisme.
@@ -12,8 +12,6 @@ export interface CountryInfo {
   name: string;
   /** Pays (par défaut) ou continent entier (Terre abandonnée des dieux, continent Sud). */
   kind?: 'country' | 'continent';
-  /** Continent du pays ; par défaut le continent Nord. */
-  continent?: string;
   aliases?: string[];
   capital?: string;
   /** Titre de la page du wiki LotM. */
@@ -81,14 +79,10 @@ export const COUNTRIES: CountryInfo[] = [
     description:
       'A small country in the south of the Northern Continent, on the Fog Sea coast, once part of the Feynapotter Kingdom like Lenburg and Masin. Its people believe in the God of Knowledge and Wisdom.',
   },
-];
 
-/**
- * Continents cliquables, hors pays du continent Nord. La Terre abandonnée des dieux ne l'est
- * qu'une fois le brouillard levé (voir App.tsx). Le continent Sud n'a pas de frontière
- * intérieure : West Balam et East Balam ne sont décrits que dans sa fiche.
- */
-COUNTRIES.push(
+  // Continents entiers. La Terre abandonnée des dieux n'est cliquable qu'une fois le brouillard
+  // levé (voir src/lib/fog.ts). Le continent Sud n'a pas de frontière intérieure : West Balam
+  // et East Balam ne sont décrits que dans sa fiche.
   {
     id: 'south-continent',
     kind: 'continent',
@@ -107,9 +101,27 @@ COUNTRIES.push(
     description:
       'A continent at the far east of the world, also called the Eastern Continent. The Sea of Ruins cuts it off from the rest of the world, and the only known way in passes through the shadow of the Giant King’s Court, in the dream world of that sea.\n\nLightning clouds fill its dark sky: the only way to tell day from night is how often the lightning strikes. Darkness itself is the greatest danger there. People vanish in it and living beings degenerate into monsters, so light must be kept at all times. The land is rich in Beyonder materials that are rare elsewhere, and in lost history.\n\nFewer than ten human settlements remain; the best known are the City of Silver and Moon City. At its eastern end, a gray fog covering sky and earth forms a barrier that no living creature can cross.',
   },
-);
+];
 
 export const countryById = new Map(COUNTRIES.map((c) => [c.id, c]));
 
-/** Contours des pays ([x, y] en pixels de la carte du monde), indexés par id. */
-export const COUNTRY_SHAPES = shapes as { id: string; rings: [number, number][][] }[];
+/** « Country » ou « Continent », pour les fiches, les infobulles et la recherche. */
+export const countryKindLabel = (c: CountryInfo) => (c.kind === 'continent' ? 'Continent' : 'Country');
+
+/**
+ * Un pays partage l'espace des clés avec les lieux (sélection, événements, images) sous la
+ * forme `country:<id>`.
+ */
+const COUNTRY_PREFIX = 'country:';
+export const countryKey = (id: string) => COUNTRY_PREFIX + id;
+/** Pays désigné par une clé, ou undefined si la clé désigne un lieu. */
+export const countryFromKey = (key: string | null) =>
+  key?.startsWith(COUNTRY_PREFIX) ? countryById.get(key.slice(COUNTRY_PREFIX.length)) : undefined;
+
+/** Contour cliquable d'un pays ou d'un continent : anneaux de points [x, y] en pixels de la carte du monde. */
+export interface CountryShape {
+  id: string;
+  rings: [number, number][][];
+}
+
+export const COUNTRY_SHAPES = shapes as CountryShape[];

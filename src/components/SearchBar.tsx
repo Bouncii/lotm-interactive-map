@@ -1,7 +1,7 @@
 import { Flag, Search, X } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { categoryById } from '../data/categories';
-import type { CountryInfo } from '../data/countries';
+import { countryKindLabel, type CountryInfo } from '../data/countries';
 import type { LotmLocation } from '../data/types';
 import { searchAtlas, targetKey, targetName, type SearchTarget } from '../lib/search';
 
@@ -11,6 +11,10 @@ interface Props {
   onPick: (target: SearchTarget) => void;
 }
 
+/** Sous-titre d'un pays dans les résultats : « Country — capital Backlund » ou « Continent ». */
+const countryDetail = (c: CountryInfo) => countryKindLabel(c) + (c.capital ? ` — capital ${c.capital}` : '');
+
+/** Recherche de lieux et de pays, au clavier (flèches, Entrée, Échap) ou à la souris. */
 export function SearchBar({ locations, countries, onPick }: Props) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -75,12 +79,7 @@ export function SearchBar({ locations, countries, onPick }: Props) {
           {hits.length === 0 && <li className="search__empty">No trace in the archives…</li>}
           {hits.map(({ target, matchedOn }, i) => {
             const Icon = target.kind === 'location' ? categoryById[target.location.category].icon : Flag;
-            const detail =
-              target.kind === 'location'
-                ? target.location.region
-                : target.country.kind === 'continent'
-                  ? 'Continent'
-                  : `Country${target.country.capital ? ` — capital ${target.country.capital}` : ''}`;
+            const detail = target.kind === 'location' ? target.location.region : countryDetail(target.country);
             return (
               <li
                 key={targetKey(target)}

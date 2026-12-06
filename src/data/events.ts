@@ -25,7 +25,7 @@ export interface LoreEvent {
   wiki?: string;
 }
 
-export const EVENTS: LoreEvent[] = [
+const EVENTS: LoreEvent[] = [
   // ——— Volume 1 : Clown ———
   {
     id: 'transmigration',

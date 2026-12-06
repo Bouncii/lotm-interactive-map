@@ -1254,3 +1254,5 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
       'A bar in the docks district, by the Tussock.',
   },
 ];
+
+export const locationById = new Map(LOTM_LOCATIONS.map((l) => [l.id, l]));

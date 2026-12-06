@@ -1,5 +1,6 @@
 import fogShape from '../data/fog-shape.json';
 import type { MapImage, MapPoint, VolumeId } from '../data/types';
+import { boxBlur, smoothstep, valueNoise } from './raster';
 
 /**
  * Brouillard anti-spoil sur la carte du monde : il cache le Continent Ouest et les Terres
@@ -26,6 +27,11 @@ export const FOG = {
   visibleIds: ['city-of-silver', 'giant-kings-court', 'afternoon-town', 'true-creators-temple', 'sea-of-ruins'],
   /** Étiquettes affichées par-dessus le brouillard : la mer des Ruines, explorée dès le volume 3. */
   visibleLabels: ['ruins-sea'],
+  /**
+   * Pays et continents cachés : ni cliquables ni dans la recherche tant que le brouillard est là
+   * (la surbrillance au survol trahirait leur forme).
+   */
+  hiddenCountries: ['forsaken-land'],
   /** Nappes ajoutées à la main : [x, y, rayon x, rayon y] en px de carte. */
   extra: [
     [560, 1820, 620, 330], // l'Ouest descend plus bas, vers le sud
@@ -44,73 +50,8 @@ interface Field {
   alpha: Float32Array;
 }
 
-/** Bruit de valeur lissé, en octaves (de `big` px à 4 px de champ). */
-function makeNoise(w: number, h: number, big: number, seed: number) {
-  let s = seed;
-  const rand = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
-  const out = new Float32Array(w * h);
-  let total = 0;
-  for (let cell = big, amp = 1; cell >= 4; cell /= 2, amp *= 0.55) {
-    const gw = Math.ceil(w / cell) + 2;
-    const grid = Array.from({ length: gw * (Math.ceil(h / cell) + 2) }, rand);
-    for (let y = 0; y < h; y++) {
-      const gy = y / cell;
-      const y0 = Math.floor(gy);
-      const ty = gy - y0;
-      const sy = ty * ty * (3 - 2 * ty);
-      for (let x = 0; x < w; x++) {
-        const gx = x / cell;
-        const x0 = Math.floor(gx);
-        const tx = gx - x0;
-        const sx = tx * tx * (3 - 2 * tx);
-        const i = y0 * gw + x0;
-        const a = grid[i] + (grid[i + 1] - grid[i]) * sx;
-        const b = grid[i + gw] + (grid[i + gw + 1] - grid[i + gw]) * sx;
-        out[y * w + x] += (a + (b - a) * sy) * amp;
-      }
-    }
-    total += amp;
-  }
-  for (let i = 0; i < out.length; i++) out[i] /= total;
-  return out;
-}
-
-/** Flou par boîtes successives (≈ gaussien), sur place. */
-function blur(src: Float32Array, w: number, h: number, r: number) {
-  const tmp = new Float32Array(src.length);
-  for (let pass = 0; pass < 3; pass++) {
-    for (let y = 0; y < h; y++) {
-      let acc = 0;
-      for (let x = -r; x <= r; x++) acc += src[y * w + Math.min(w - 1, Math.max(0, x))];
-      for (let x = 0; x < w; x++) {
-        tmp[y * w + x] = acc / (2 * r + 1);
-        acc += src[y * w + Math.min(w - 1, x + r + 1)] - src[y * w + Math.max(0, x - r)];
-      }
-    }
-    for (let x = 0; x < w; x++) {
-      let acc = 0;
-      for (let y = -r; y <= r; y++) acc += tmp[Math.min(h - 1, Math.max(0, y)) * w + x];
-      for (let y = 0; y < h; y++) {
-        src[y * w + x] = acc / (2 * r + 1);
-        acc += tmp[Math.min(h - 1, y + r + 1) * w + x] - tmp[Math.max(0, y - r) * w + x];
-      }
-    }
-  }
-}
-
-const smooth = (a: number, b: number, v: number) => {
-  const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-};
-
-let field: Field | null = null;
-
-function fogField(image: MapImage): Field {
-  if (field) return field;
-  const w = Math.ceil(image.width / K);
-  const h = Math.ceil(image.height / K);
-
-  // 1. Terres cachées, débordées de `margin` (trait épais autour du remplissage).
+/** Terres cachées, débordées de `margin` (trait épais autour du remplissage) : 1 dedans, 0 dehors. */
+function hiddenLandMask(w: number, h: number): Float32Array {
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
@@ -134,18 +75,29 @@ function fogField(image: MapImage): Field {
   const px = ctx.getImageData(0, 0, w, h).data;
   const mask = new Float32Array(w * h);
   for (let i = 0; i < mask.length; i++) mask[i] = px[i * 4] / 255;
+  return mask;
+}
 
-  // 2. Flou, puis seuil déformé par un bruit à grandes ondulations : bord en volutes.
-  blur(mask, w, h, Math.round(FOG.blur / K / 2));
-  const warp = makeNoise(w, h, 48, 11);
+let field: Field | null = null;
+
+/** Opacité du brouillard en tout point, calculée une seule fois. */
+function fogField(image: MapImage): Field {
+  if (field) return field;
+  const w = Math.ceil(image.width / K);
+  const h = Math.ceil(image.height / K);
+  const mask = hiddenLandMask(w, h);
+
+  // Flou, puis seuil déformé par un bruit à grandes ondulations : bord en volutes.
+  boxBlur(mask, w, h, Math.round(FOG.blur / K / 2));
+  const warp = valueNoise(w, h, 48, 11);
   const { x: cx, y: cy } = fogShape.compass;
   const alpha = new Float32Array(w * h);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const i = y * w + x;
       const v = mask[i] + (warp[i] - 0.5) * 0.9;
-      const clear = smooth(FOG.compassClear, FOG.compassClear + 60, Math.hypot(x * K - cx, y * K - cy));
-      alpha[i] = smooth(0.22, 0.62, v) * clear;
+      const clear = smoothstep(FOG.compassClear, FOG.compassClear + 60, Math.hypot(x * K - cx, y * K - cy));
+      alpha[i] = smoothstep(0.22, 0.62, v) * clear;
     }
   }
   field = { w, h, alpha };
@@ -166,7 +118,7 @@ let texture: HTMLCanvasElement | null = null;
 export function fogCanvas(image: MapImage): HTMLCanvasElement {
   if (texture) return texture;
   const { w, h, alpha } = fogField(image);
-  const noise = makeNoise(w, h, 64, 7);
+  const noise = valueNoise(w, h, 64, 7);
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;

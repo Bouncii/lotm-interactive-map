@@ -1,5 +1,6 @@
 import { KLEIN_ROUTE } from '../data/kleinRoute';
-import type { LotmLocation, MapPoint, VolumeId } from '../data/types';
+import { locationById } from '../data/lotmLocations';
+import type { MapPoint, VolumeId } from '../data/types';
 
 export interface RouteSegment {
   key: string;
@@ -32,6 +33,7 @@ function arc(a: MapPoint, b: MapPoint, bend = 0.12, steps = 16): MapPoint[] {
   });
 }
 
+/** Point à mi-longueur d'une polyligne, et direction du tracé en ce point. */
 function midpoint(line: MapPoint[]): { mid: MapPoint; angle: number } {
   const len = (p: MapPoint, q: MapPoint) => Math.hypot(q[0] - p[0], q[1] - p[1]);
   const total = line.slice(1).reduce((s, p, i) => s + len(line[i], p), 0);
@@ -53,7 +55,7 @@ function midpoint(line: MapPoint[]): { mid: MapPoint; angle: number } {
 }
 
 /** Étapes du trajet de Klein jusqu'au volume choisi ; celles dont un lieu est inconnu sont ignorées. */
-export function kleinRoute(volume: VolumeId, locationById: Map<string, LotmLocation>): RouteSegment[] {
+export function kleinRoute(volume: VolumeId): RouteSegment[] {
   const resolve = (p: string | MapPoint) => (typeof p === 'string' ? locationById.get(p)?.coords : p);
   const segments: RouteSegment[] = [];
   KLEIN_ROUTE.forEach((leg, i) => {
