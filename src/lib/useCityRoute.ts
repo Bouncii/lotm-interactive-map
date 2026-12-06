@@ -4,7 +4,7 @@ const PREFIX = '#/city/';
 
 const read = () => (location.hash.startsWith(PREFIX) ? decodeURIComponent(location.hash.slice(PREFIX.length)) : null);
 
-/** Ville affichée, synchronisée avec l'URL (#/ville/<id>) : le bouton Retour du navigateur fonctionne. */
+/** Ville affichée, synchronisée avec l'URL (#/city/<id>) : le bouton Retour du navigateur fonctionne. */
 export function useCityRoute() {
   const [cityId, setCityId] = useState<string | null>(read);
 

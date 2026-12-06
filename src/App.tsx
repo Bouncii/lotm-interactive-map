@@ -35,10 +35,11 @@ if (import.meta.env.DEV) {
 }
 
 export default function App() {
-  // Progression de lecture : elle lève le brouillard anti-spoil (voir src/lib/fog.ts).
+  // Progression de lecture : elle lève le brouillard anti-spoil (voir src/lib/fog.ts), révèle
+  // les lieux qui sont des spoilers (`revealVolume`) et filtre la chronique des fiches.
   const [volume, setVolume] = usePersistentState<VolumeId>('lotm.volume', 1, isVolume);
   const fog = isFogActive(volume);
-  /** Lieux connus au tome choisi : ceux de la carte du monde sous le brouillard sont cachés. */
+  /** Lieux connus au tome choisi : pas encore révélés ou sous le brouillard = cachés. */
   const knownLocations = useMemo(
     () =>
       LOTM_LOCATIONS.filter((l) => !l.revealVolume || volume >= l.revealVolume).filter(

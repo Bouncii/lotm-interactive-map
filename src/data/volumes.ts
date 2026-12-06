@@ -18,4 +18,7 @@ export const VOLUMES: VolumeInfo[] = [
 
 export const MAX_VOLUME: VolumeId = 8;
 
-export const volumeLabel = (v: VolumeId) => `Vol. ${v} — ${VOLUMES[v - 1].title}`;
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+
+/** Numéro de volume en chiffres romains, ex. 4 → « IV ». */
+export const toRoman = (v: VolumeId) => ROMAN[v - 1];

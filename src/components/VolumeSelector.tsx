@@ -1,5 +1,5 @@
 import { BookOpen } from 'lucide-react';
-import { VOLUMES } from '../data/volumes';
+import { VOLUMES, toRoman } from '../data/volumes';
 import type { VolumeId } from '../data/types';
 
 interface Props {
@@ -36,6 +36,3 @@ export function VolumeSelector({ volume, onChange }: Props) {
     </div>
   );
 }
-
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
-const toRoman = (n: number) => ROMAN[n - 1];

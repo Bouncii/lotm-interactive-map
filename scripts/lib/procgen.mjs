@@ -55,10 +55,3 @@ export function roughenLine(points, seed, depth = 4, rough = 0.25) {
 export const fmt = (n) => n.toFixed(1);
 export const closedPath = (pts) => `M${pts.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join('L')}Z`;
 export const openPath = (pts) => `M${pts.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join('L')}`;
-
-export function ellipse(cx, cy, rx, ry, n = 9) {
-  return Array.from({ length: n }, (_, i) => {
-    const a = (i / n) * Math.PI * 2;
-    return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry];
-  });
-}

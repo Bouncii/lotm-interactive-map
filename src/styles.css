@@ -12,7 +12,6 @@
   --crimson: #8a1c1c;
   --crimson-bright: #b52a2a;
   --mist: #9aa0b4;
-  --spirit: #b9a7e6;
 
   --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
   --font-body: 'IM Fell English', Garamond, Georgia, serif;
@@ -25,14 +24,10 @@
   /* Couleurs par catégorie */
   --cat-capital: #e0574a;
   --cat-city: var(--gold);
-  --cat-landmark: #c9b48a;
-  --cat-occult: #9b7fd1;
   --cat-port: #5f8fb8;
   --cat-church: #b48ee0;
   --cat-poi: #6fc29a;
   --cat-country: #c5a059;
-  --cat-organization: var(--crimson-bright);
-  --cat-event: #d9822b;
 
   color-scheme: dark;
 }
@@ -72,14 +67,10 @@ button {
 
 .cat-capital { --cat: var(--cat-capital); }
 .cat-city { --cat: var(--cat-city); }
-.cat-landmark { --cat: var(--cat-landmark); }
-.cat-occult { --cat: var(--cat-occult); }
 .cat-port { --cat: var(--cat-port); }
 .cat-church { --cat: var(--cat-church); }
 .cat-poi { --cat: var(--cat-poi); }
 .cat-country { --cat: var(--cat-country); }
-.cat-organization { --cat: var(--cat-organization); }
-.cat-event { --cat: var(--cat-event); }
 
 /* ---------- Mise en page ---------- */
 .app {
@@ -501,15 +492,6 @@ button {
 
 .lotm-marker.is-selected {
   transform: scale(calc(var(--s) * 1.25));
-}
-
-.cat-event .lotm-marker__ring {
-  border-radius: 6px;
-  transform: rotate(45deg);
-}
-
-.cat-event .lotm-marker__ring::after {
-  border-radius: 8px;
 }
 
 /* Étiquettes de régions */

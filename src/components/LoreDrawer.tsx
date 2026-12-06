@@ -5,7 +5,7 @@ import type { CountryInfo } from '../data/countries';
 import { eventsFor, type LoreEvent } from '../data/events';
 import { PLACE_IMAGES, type LoreImage } from '../data/images';
 import type { LotmLocation, VolumeId } from '../data/types';
-import { VOLUMES } from '../data/volumes';
+import { VOLUMES, toRoman } from '../data/volumes';
 
 interface Props {
   location: LotmLocation | null;
@@ -83,8 +83,6 @@ export function LoreDrawer({ location, country, volume, onClose, onOpenCity }: P
     </aside>
   );
 }
-
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
 function DrawerContent({
   entry,
@@ -171,7 +169,7 @@ function DrawerContent({
               <li key={e.id} className="chronicle__event">
                 <p className="chronicle__meta">
                   <span className="chronicle__volume" title={`Volume ${e.volume} — ${VOLUMES[e.volume - 1].title}`}>
-                    Vol. {ROMAN[e.volume - 1]}
+                    Vol. {toRoman(e.volume)}
                   </span>
                   <span>Ch. {e.chapters}</span>
                   {e.date && <span>{e.date}</span>}
@@ -188,7 +186,7 @@ function DrawerContent({
           </ol>
         ) : (
           <p className="chronicle__empty">
-            No recorded events here up to Volume {ROMAN[volume - 1]} — {VOLUMES[volume - 1].title}.
+            No recorded events here up to Volume {toRoman(volume)} — {VOLUMES[volume - 1].title}.
           </p>
         )}
       </section>

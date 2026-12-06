@@ -6,8 +6,8 @@ import type { CityMap } from './types';
  *
  * Pour ajouter un plan : déposez l'image dans public/maps/cities/, ajoutez une entrée
  * ci-dessous avec ses dimensions en pixels, puis placez vos lieux avec `cityId`.
- * Les plans fournis sont schématiques : la disposition des quartiers suit ce que le
- * roman en dit quand c'est connu, et reste indicative sinon.
+ * Tingen suit la carte de l'édition hongkongaise ; Backlund est une interprétation d'après
+ * le roman et des cartes de fans (voir scripts/generate-city-maps.mjs).
  */
 export const CITY_MAPS: CityMap[] = [
   {

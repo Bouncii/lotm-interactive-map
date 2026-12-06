@@ -1,12 +1,16 @@
 /**
- * Génère les plans de ville schématiques : public/maps/cities/<ville>.svg
+ * Génère les plans de ville : public/maps/cities/<ville>.svg
  *
  *   npm run generate:cities
  *
+ * Deux sortes de plans :
+ *  - `base` : le fond est une image déjà dessinée (scripts/data/), intégrée dans le SVG ;
+ *    c'est le cas de Tingen, dessiné par scripts/trace-tingen.py d'après une carte du roman ;
+ *  - sinon, plan procédural à partir de quartiers, fleuve, routes et parcs (Backlund).
+ * Le script ajoute ensuite le cartouche et le cadre.
+ *
  * Coordonnées en pixels, origine en haut à gauche, en [x, y]. Attention : dans
  * src/data, les lieux et étiquettes sont en [y, x].
- * Les quartiers suivent ce que dit le roman quand c'est connu (Tussock, docks,
- * quartier universitaire…). Leur disposition exacte reste indicative.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

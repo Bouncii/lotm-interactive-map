@@ -23,6 +23,11 @@
  *  la carte 2.1 (阙憾空梦) ; ceux qu'elle ne montre pas, d'après la carte détaillée de 阿憾空城.
  *  Capitales : celles des pays des continents Nord et Sud (étoile jaune sur les cartes) ;
  *  les cités des îles et des Terres Abandonnées sont rangées avec les villes.
+ *
+ *  Plans de ville (`cityId`) : à Tingen, positions de la carte interactive du wiki
+ *  (Map:Tingen City) ; à Backlund, positions indicatives dans le bon quartier.
+ *  Les descriptions s'en tiennent à la géographie et à la culture, sans spoiler :
+ *  l'intrigue va dans src/data/events.ts, filtrée par volume.
  * ============================================================================
  */
 import type { LotmLocation } from './types';
@@ -678,7 +683,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
   {
     id: 'boklund-street',
     name: 'Böklund Street',
-    aliases: ['160 Böklund Street', '39 Böklund Street', 'Boklund Street', 'Bokland Street'],
+    aliases: ['160 Böklund Street', '39 Böklund Street'],
     category: 'poi',
     cityId: 'backlund',
     coords: [200, 1100],
