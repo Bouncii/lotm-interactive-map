@@ -1159,3 +1159,29 @@ button {
   font-size: 14px;
   color: #7a6748;
 }
+
+/* Illustration du lieu, entre la description et la chronique. */
+.dossier__figure {
+  margin: 22px 0 0;
+}
+
+.dossier__figure img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border: 1px solid rgba(107, 86, 52, 0.45);
+  box-shadow: 0 2px 8px rgba(40, 28, 10, 0.25);
+  filter: sepia(0.15);
+}
+
+.dossier__figure figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  font-style: italic;
+  color: #7a6748;
+}
+
+.dossier__figure figcaption a {
+  color: var(--crimson);
+}

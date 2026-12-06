@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { categoryById } from '../data/categories';
 import type { CountryInfo } from '../data/countries';
 import { eventsFor, type LoreEvent } from '../data/events';
+import { PLACE_IMAGES, type LoreImage } from '../data/images';
 import type { LotmLocation, VolumeId } from '../data/types';
 import { VOLUMES } from '../data/volumes';
 
@@ -73,6 +74,7 @@ export function LoreDrawer({ location, country, volume, onClose, onOpenCity }: P
           key={entry.key}
           entry={entry}
           events={eventsFor(entry.key, volume)}
+          image={PLACE_IMAGES[entry.key]}
           volume={volume}
           onClose={onClose}
           onOpenCity={location ? onOpenCity : undefined}
@@ -87,12 +89,14 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 function DrawerContent({
   entry,
   events,
+  image,
   volume,
   onClose,
   onOpenCity,
 }: {
   entry: Entry;
   events: LoreEvent[];
+  image?: LoreImage;
   volume: VolumeId;
   onClose: () => void;
   onOpenCity?: () => void;
@@ -144,6 +148,18 @@ function DrawerContent({
           </a>
         )}
       </section>
+
+      {image && (
+        <figure className="dossier__figure">
+          <img src={image.src} alt={image.alt} loading="lazy" />
+          <figcaption>
+            Image: {image.credit} —{' '}
+            <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">
+              source
+            </a>
+          </figcaption>
+        </figure>
+      )}
 
       <section className="dossier__section dossier__chronicle" aria-label="Chronicle">
         <h3 className="dossier__heading">
