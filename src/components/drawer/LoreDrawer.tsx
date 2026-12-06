@@ -4,6 +4,7 @@ import type { CountryInfo } from '../../data/countries';
 import { eventsFor } from '../../data/events';
 import { PLACE_IMAGES, type LoreImage } from '../../data/images';
 import type { LotmLocation, VolumeId } from '../../data/types';
+import { track } from '../../lib/analytics';
 import { Chronicle } from './Chronicle';
 import { countryEntry, locationEntry, wikiUrl, type Entry } from './entry';
 
@@ -87,7 +88,13 @@ function Description({ entry }: { entry: Entry }) {
         </p>
       ))}
       {entry.wiki && (
-        <a className="dossier__wiki" href={wikiUrl(entry.wiki)} target="_blank" rel="noopener noreferrer">
+        <a
+          className="dossier__wiki"
+          href={wikiUrl(entry.wiki)}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track('Wiki link', { page: entry.wiki! })}
+        >
           <ExternalLink size={14} /> More on the LotM Wiki
           {entry.wiki !== entry.name && <span className="dossier__wiki-page">{entry.wiki}</span>}
         </a>
