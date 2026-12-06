@@ -9,7 +9,8 @@
     "typecheck": "tsc -b",
     "preview": "vite preview",
     "generate:map": "node scripts/generate-map.mjs",
-    "generate:cities": "node scripts/generate-city-maps.mjs"
+    "generate:cities": "node scripts/generate-city-maps.mjs",
+    "release": "node scripts/release.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
