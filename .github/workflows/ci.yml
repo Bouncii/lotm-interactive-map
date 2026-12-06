@@ -35,10 +35,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # The production image (see Dockerfile) must build, and nginx must serve the atlas.
-      - run: docker build -t bounci-lotm .
+      - run: docker build -t lotm-interactive-map .
       - name: The container serves the atlas
         run: |
-          docker run -d --name lotm -p 8080:8080 bounci-lotm
+          docker run -d --name lotm -p 8080:8080 lotm-interactive-map
           sleep 2
           curl -fsS http://localhost:8080/ | grep -q '<div id="root">'
           curl -fsS -o /dev/null http://localhost:8080/maps/lotm-world.svg

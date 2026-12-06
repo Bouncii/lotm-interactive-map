@@ -21,17 +21,15 @@ Work happens on branches off `develop`, merged through pull requests; `main` onl
 
 The atlas is live at **https://lotm.bounci.fr**, deployed from `main` (each commit on it is a release).
 
-- [`Dockerfile`](Dockerfile): Node builds the site, then a non-root nginx serves `dist/` on port 8080 ([`deploy/nginx.conf`](deploy/nginx.conf): hashed assets cached for a year, everything else revalidated).
-- [`docker-compose.yml`](docker-compose.yml): container `bounci-lotm`, published on `127.0.0.1:3011` only.
-- On the server, Caddy terminates HTTPS and proxies `lotm.bounci.fr` to `127.0.0.1:3011`.
-
-To ship a new release, on the server:
+To host it yourself, with Docker:
 
 ```bash
-cd /root/bounci/lotm-interactive-map
-git pull
-docker compose up -d --build
+cp .env.example .env          # set LOTM_PORT, the port published on 127.0.0.1
+docker compose up -d --build  # also to deploy a new version, after git pull
 ```
+
+- [`Dockerfile`](Dockerfile): Node builds the site, then a non-root nginx serves `dist/` on port 8080 ([`deploy/nginx.conf`](deploy/nginx.conf): hashed assets cached for a year, everything else revalidated).
+- [`docker-compose.yml`](docker-compose.yml): publishes the container on `127.0.0.1` only; put a reverse proxy in front of it for HTTPS (with Caddy: `example.com { reverse_proxy 127.0.0.1:<LOTM_PORT> }`).
 
 ## Features
 
