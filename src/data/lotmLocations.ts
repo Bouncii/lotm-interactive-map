@@ -650,6 +650,8 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     id: 'giant-kings-court',
     name: "Giant King's Court",
     category: 'poi',
+    // Première mention importante au vol. 2 (ch. 466, citée par l'infobox du wiki).
+    revealVolume: 2,
     coords: [745, 3833],
     region: 'Forsaken Land of the Gods — west',
     wiki: "Giant King's Court",
