@@ -811,8 +811,8 @@ export const EVENTS: LoreEvent[] = [
     chapters: '938-945',
     date: 'June 30, 1350',
     title: 'The death of Ince Zangwill',
-    text: 'On Revival Square, in Cookawa City, Ince Zangwill comes hunting Anderson. Klein, Leonard and Daly Simone finally take their revenge for Tingen and kill him; Sealed Artifact 0-08 ends up in the hands of Adam, and Klein completes his ritual to reach Sequence 4.',
-    places: ['cookawa-city'],
+    text: 'In West Balam, near Behrens Harbor, Ince Zangwill comes hunting Anderson. Klein, Leonard and Daly Simone finally take their revenge for Tingen and kill him; Sealed Artifact 0-08 ends up in the hands of Adam, and Klein completes his ritual to reach Sequence 4.',
+    places: ['behrens-harbor'],
     wiki: 'Death of Ince Zangwill',
   },
   {
