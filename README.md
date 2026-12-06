@@ -15,10 +15,7 @@ npm run build      # production build in dist/
 
 ## Contributing
 
-- `main` is protected: never push to it directly.
-- Every change is made on a branch named after its type (`feat/…`, `fix/…`, `refactor/…`, `chore/…`, `docs/…`), then goes through a pull request.
-- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), written in French.
-- The CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) checks every pull request: typecheck, build, and up-to-date generated maps (a map edited by hand, or a generator changed without regenerating, makes it fail). It must pass before merging.
+Work happens on branches off `develop`, merged through pull requests; `main` only receives releases from `develop`. Commits and pull request titles follow Conventional Commits, in English. Branches, CI checks and the release process are described in [CONTRIBUTING.md](CONTRIBUTING.md); changes between versions are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Features
 
