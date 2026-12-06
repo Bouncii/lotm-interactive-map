@@ -882,4 +882,207 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     wiki: 'Backlund',
     description: 'A cemetery on the outskirts of the South Borough, run by the Church of the God of Steam and Machinery.',
   },
+
+  // ───────────────────────── Plan de Tingen ─────────────────────────
+  // Positions d'après la carte interactive du wiki (Map:Tingen City), sur la carte de l'édition hongkongaise.
+  {
+    id: 'saint-selena-cathedral',
+    name: 'Saint Selena Cathedral',
+    category: 'church',
+    cityId: 'tingen',
+    coords: [208, 757],
+    region: 'Tingen — North Borough',
+    wiki: 'Saint Selena Cathedral',
+    description:
+      'The headquarters of the Church of the Evernight Goddess in Tingen, on Red Moonlight Street. Tingen being an inland city, the Evernight Goddess is far more powerful here than the Lord of Storms.',
+  },
+  {
+    id: 'river-and-sea-cathedral',
+    name: 'River and Sea Cathedral',
+    category: 'church',
+    cityId: 'tingen',
+    coords: [283, 984],
+    region: 'Tingen — North Borough',
+    wiki: 'Tingen City',
+    description:
+      'The church of the Lord of Storms in North Tingen.',
+  },
+  {
+    id: 'holy-numerics-cathedral',
+    name: 'Holy Numerics Cathedral',
+    category: 'church',
+    cityId: 'tingen',
+    coords: [397, 1373],
+    region: 'Tingen — eastern suburbs',
+    wiki: 'Tingen City',
+    description:
+      'The church of the God of Steam and Machinery, in the eastern suburbs, beyond the university district.',
+  },
+  {
+    id: 'blackthorn-security-company',
+    name: 'Blackthorn Security Company',
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [210, 804],
+    region: 'Tingen — North Borough',
+    wiki: 'Blackthorn Security Company',
+    description:
+      'A security company on Zouteland Street, just behind Red Moonlight Street and Saint Selena Cathedral.',
+  },
+  {
+    id: 'raphael-cemetery',
+    name: 'Raphael Cemetery',
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [80, 653],
+    region: 'Tingen — northern edge of the city',
+    wiki: 'Tingen City',
+    description:
+      'The cemetery of Tingen, on the northern edge of the city.',
+  },
+  {
+    id: 'tingen-railway-station',
+    name: 'Tingen Steam Railway Station',
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [85, 790],
+    region: 'Tingen — North Borough',
+    wiki: 'Tingen City',
+    description:
+      'The steam railway station, on the northern edge of the city, from which trains leave for Backlund.',
+  },
+  {
+    id: 'divination-club',
+    name: 'Divination Club',
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [310, 614],
+    region: 'Tingen — North Borough',
+    wiki: 'Divination Club',
+    description:
+      'A club for divination enthusiasts on the second floor of 13 Howes Street. Members and visitors can ask for a divination, for a fee.',
+  },
+  {
+    id: 'iron-cross-street',
+    name: 'Iron Cross Street',
+    aliases: ["Mr. Franky's Apartment", 'Smyrin Bakery'],
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [530, 617],
+    region: 'Tingen — West Borough',
+    wiki: "Mr. Franky's Apartment",
+    description:
+      'A working-class street of the West Borough. Mr. Franky rents out small apartments there, and old Mrs. Smyrin has sold bread, lemon cakes and Tingen biscuits at her bakery for as long as anyone can remember.',
+  },
+  {
+    id: 'daffodil-street',
+    name: 'Unit 2 Daffodil Street',
+    aliases: ['Daffodil Street'],
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [482, 720],
+    region: 'Tingen',
+    wiki: 'Unit 2 Daffodil Street',
+    description:
+      'A grayish-blue terraced house with a hipped roof, rented for twelve soli a week: living room, dining room, kitchen, a cellar and two bedrooms upstairs.',
+  },
+  {
+    id: 'civic-square',
+    name: 'Civic Square',
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [421, 923],
+    region: 'Tingen — Golden Indus Borough',
+    wiki: 'Tingen City',
+    description:
+      'The central square of Tingen, from which the main avenues radiate. The City Hall, the Opera House and the City Library stand nearby.',
+  },
+  {
+    id: 'deweyville-library',
+    name: 'Deweyville Library',
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [340, 866],
+    region: 'Tingen — Golden Indus Borough',
+    wiki: 'Tingen City',
+    description:
+      'A public library donated by Sir Deweyville, whose companies (ceramics, white lead, trust) are among the largest in the city.',
+  },
+  {
+    id: 'woods-mansion',
+    name: "Wood's Mansion",
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [210, 1060],
+    region: 'Tingen — North Borough',
+    wiki: 'Tingen City',
+    description:
+      'The residence of the Wood family, in the north-east of the city.',
+  },
+  {
+    id: 'khoy-university',
+    name: 'Khoy University',
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [508, 1205],
+    region: 'Tingen — University District, East Borough',
+    wiki: 'Tingen City',
+    description:
+      'One of the two universities that earned Tingen its nickname of City of Universities, on the banks of the Khoy River. Among its faculties is a history department.',
+  },
+  {
+    id: 'tingen-university',
+    name: 'Tingen University',
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [481, 1312],
+    region: 'Tingen — University District, East Borough',
+    wiki: 'Tingen City',
+    description:
+      'The other great university of Tingen, east of Khoy University across the river.',
+  },
+  {
+    id: 'lawson-herb-store',
+    name: "Lawson's Folk Herb Store",
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [499, 1029],
+    region: 'Tingen — East Borough',
+    wiki: 'Tingen City',
+    description:
+      'A folk herb store at 18 Vlad Street, in the East Borough.',
+  },
+  {
+    id: 'greenhill-asylum',
+    name: 'Greenhill Asylum',
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [334, 431],
+    region: 'Tingen — western outskirts',
+    wiki: 'Tingen City',
+    description:
+      'The mental asylum of Tingen, on the western edge of the city, near the park.',
+  },
+  {
+    id: 'zouteland-shooting-club',
+    name: 'Zouteland Street Shooting Club',
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [276, 784],
+    region: 'Tingen — North Borough',
+    wiki: 'Tingen City',
+    description:
+      'A shooting club on Zouteland Street, a few steps from the Blackthorn Security Company.',
+  },
+  {
+    id: 'evil-dragon-bar',
+    name: 'Evil Dragon Bar',
+    category: 'poi',
+    cityId: 'tingen',
+    coords: [698, 937],
+    region: 'Tingen — Docks District',
+    wiki: 'Tingen City',
+    description:
+      'A bar in the docks district, by the Tussock.',
+  },
 ];
