@@ -139,6 +139,16 @@ export const EVENTS: LoreEvent[] = [
     places: ['tingen', 'greenhill-asylum'],
   },
 
+  {
+    id: 'philips-store',
+    volume: 1,
+    chapters: '152-153',
+    date: 'August 22, 1349',
+    title: 'A meeting at Philip’s',
+    text: 'Audrey Hall meets Xio Derecha at Philip’s Department Store and hires her and Fors Wall to look into the appearance of Qilangos in Backlund.',
+    places: ['backlund', 'philips-department-store'],
+  },
+
   // ——— Volume 2 : Faceless ———
   {
     id: 'sherlock-moriarty',
@@ -147,7 +157,7 @@ export const EVENTS: LoreEvent[] = [
     date: 'September 16, 1349',
     title: 'Sherlock Moriarty, private detective',
     text: 'Klein arrives in Backlund and settles on Minsk Street under the identity of the private detective Sherlock Moriarty.',
-    places: ['backlund'],
+    places: ['backlund', 'minsk-street'],
   },
   {
     id: 'rosago',
@@ -174,7 +184,7 @@ export const EVENTS: LoreEvent[] = [
     date: 'October 8, 1349',
     title: 'The death of Lanevus',
     text: 'Tracked down through Miss Justice, Lanevus — one of the culprits of the Tingen tragedy, now a vessel for the True Creator — is cornered at the Dock Union and killed. Klein completes the first part of his revenge, and the churches learn for the first time of a mysterious Tarot organisation.',
-    places: ['backlund'],
+    places: ['backlund', 'east-balam-dock'],
     wiki: 'Death of Lanevus',
   },
   {
@@ -184,7 +194,7 @@ export const EVENTS: LoreEvent[] = [
     date: 'October 16, 1349',
     title: 'The Roselle Memorial Exhibition',
     text: 'Klein steals the Black Emperor card, one of the Cards of Blasphemy, from the Roselle Memorial Exhibition.',
-    places: ['backlund'],
+    places: ['backlund', 'royal-museum'],
   },
   {
     id: 'hero-bandit',
@@ -203,7 +213,7 @@ export const EVENTS: LoreEvent[] = [
     date: 'December 28, 1349',
     title: 'The Great Smog of Backlund',
     text: 'A deadly yellow smog settles over East Borough, the docks and the factory district. More than 21,000 people die before the Church of the Lord of Storms blows it away, and the plague that follows kills nearly 40,000 more. Officially, it is air pollution. In its wake, the King accepts sweeping reforms: a minimum wage, limits on working hours and pollution laws.',
-    places: ['backlund'],
+    places: ['backlund', 'east-balam-dock'],
     wiki: 'Great Smog of Backlund',
   },
   {
@@ -234,6 +244,44 @@ export const EVENTS: LoreEvent[] = [
     title: 'Gehrman Sparrow sets out',
     text: 'Under a new identity, the adventurer Gehrman Sparrow, Klein leaves Backlund for Pritz Harbor, gateway to the Sonia Sea, in search of mermaids for his next potion.',
     places: ['backlund', 'pritz-harbor'],
+  },
+
+  {
+    id: 'bravehearts-bar',
+    volume: 2,
+    chapters: '232-241',
+    date: 'September 23-24, 1349',
+    title: 'The Bravehearts Bar',
+    text: 'Klein buys a gun at the Bravehearts Bar on Iron Grate Street. The next day, he attends Old Mister Eye of Wisdom’s Beyonder gathering nearby, where he sells Meursault’s Beyonder characteristic.',
+    places: ['backlund', 'bravehearts-bar'],
+  },
+  {
+    id: 'quelaag-club',
+    volume: 2,
+    chapters: '325-332',
+    date: 'October 18, 1349',
+    title: 'The Quelaag Club',
+    text: 'At the Quelaag Club, Aaron Ceres asks Klein to rid him of a string of bad luck.',
+    places: ['backlund', 'quelaag-club'],
+    wiki: 'Quelaag Club',
+  },
+  {
+    id: 'emlyn-harvest',
+    volume: 2,
+    chapters: '367-372',
+    date: 'October 30-31, 1349',
+    title: 'Emlyn White at the Harvest Church',
+    text: 'Searching for the missing Emlyn White on behalf of his family, Klein finds him at the Harvest Church, where he has been held since stealing blood from a hospital, and obtains his release. Emlyn comes to Minsk Street the next day in his brown clerical robes.',
+    places: ['backlund', 'harvest-church', 'minsk-street'],
+  },
+  {
+    id: 'grimm-cemetery',
+    volume: 2,
+    chapters: '402-406',
+    date: 'November 6, 1349',
+    title: 'Grimm Cemetery',
+    text: 'Klein and Aaron Ceres find the body of Will Auceptin in Grimm Cemetery. The same day, Fors Wall meets her teacher Lawrence there for the last time.',
+    places: ['backlund', 'grimm-cemetery'],
   },
 
   // ——— Volume 3 : Traveler ———
@@ -352,7 +400,7 @@ export const EVENTS: LoreEvent[] = [
     date: 'April 30, 1350',
     title: 'Dwayne Dantès',
     text: 'Klein returns to Backlund as the wealthy gentleman Dwayne Dantès, aiming to steal the Antigonus Family’s Notebook kept in Saint Samuel Cathedral.',
-    places: ['backlund'],
+    places: ['backlund', 'saint-samuel-cathedral'],
   },
 
   // ——— Volume 4 : Undying ———
@@ -372,7 +420,7 @@ export const EVENTS: LoreEvent[] = [
     date: 'June 6, 1350',
     title: 'Beyond the Chanis Gate',
     text: 'Klein sneaks into the Chanis Gate beneath Saint Samuel Cathedral. Sealed Artifact 0-17 sends him to Foggy Town, from which he escapes under the gaze of the Evernight Goddess.',
-    places: ['backlund'],
+    places: ['backlund', 'saint-samuel-cathedral'],
   },
   {
     id: 'amon-backlund',
@@ -524,7 +572,7 @@ export const EVENTS: LoreEvent[] = [
     date: 'December 3, 1350',
     title: 'Caught by Amon',
     text: 'Fleeing the mausoleum, Klein gets back to his hotel near Backlund Bridge — where Amon is waiting for him.',
-    places: ['backlund'],
+    places: ['backlund', 'backlund-bridge'],
   },
 
   // ——— Volume 6 : Lightseeker ———
@@ -806,7 +854,7 @@ export const EVENTS: LoreEvent[] = [
     date: 'December 1349',
     title: 'The murder of Duke Negan',
     text: 'Jason Beria assassinates Duke Pallas Negan after luring the guards away from the Holy Wind Cathedral. Leonard chases him into the sewers, only to find him already dead at the hands of the Hero Bandit Black Emperor.',
-    places: ['backlund'],
+    places: ['backlund', 'holy-wind-cathedral'],
   },
   {
     id: 'silver-time-loop',
@@ -897,7 +945,7 @@ export const EVENTS: LoreEvent[] = [
     date: 'December 7, 1350',
     title: 'Out of the Chanis Gate',
     text: 'Leonard frees Emlyn White, held behind the Chanis Gate of Saint Samuel Cathedral.',
-    places: ['backlund'],
+    places: ['backlund', 'saint-samuel-cathedral'],
   },
   {
     id: 'pallez-amon',
@@ -924,7 +972,7 @@ export const EVENTS: LoreEvent[] = [
     date: 'February 1352',
     title: 'The Harvest Church reopens',
     text: 'The Harvest Church in Backlund reopens, and the Sanguines join the faith of the Earth Mother.',
-    places: ['backlund'],
+    places: ['backlund', 'harvest-church'],
   },
   {
     id: 'audrey-visit',
