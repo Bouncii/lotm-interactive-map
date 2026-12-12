@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useMap, useMapEvents } from 'react-leaflet';
+import { ZOOM } from '../../config/map';
 import type { MapImage, MapPoint } from '../../data/types';
 import { toLatLng, toMapPoint } from '../../lib/coords';
 
@@ -35,6 +36,8 @@ export function LabelScaler() {
       style.setProperty('--label-scale', Math.min(1.6, Math.max(0.6, 1 + z * 0.3)).toFixed(2));
       // Marqueurs plus petits en vue d'ensemble, pour limiter les chevauchements.
       style.setProperty('--marker-scale', Math.min(1, Math.max(0.5, 1 + z * 0.22)).toFixed(2));
+      // Comtés : seulement de près, sinon ils encombrent la vue d'ensemble.
+      map.getContainer().classList.toggle('show-counties', z >= ZOOM.counties);
     };
     update();
     // En fin de zoom seulement : changer la taille du texte pendant l'animation force une remise en page à chaque image.
@@ -47,7 +50,7 @@ export function LabelScaler() {
 }
 
 /** Ordre de priorité des étiquettes : les premières sont placées d'abord et gardées. */
-const LABEL_PRIORITY = ['continent', 'country', 'sea', 'mountain', 'river', 'district', 'parallel'];
+const LABEL_PRIORITY = ['continent', 'country', 'sea', 'mountain', 'river', 'district', 'county', 'parallel'];
 /** Marge autour de chaque étiquette, en pixels écran. */
 const LABEL_GAP = 4;
 
@@ -77,6 +80,7 @@ export function LabelDeclutter({ deps }: { deps: unknown[] }) {
           const span = el.firstElementChild;
           if (!span) continue;
           const r = span.getBoundingClientRect();
+          if (!r.width) continue; // étiquette masquée par le zoom (comtés) : elle ne gêne personne
           const hit = placed.some((p) => overlaps(r, p));
           el.classList.toggle('is-hidden', hit);
           if (!hit) placed.push(r);

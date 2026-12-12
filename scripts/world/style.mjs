@@ -23,13 +23,14 @@ export const LAND_FILL = {
 /**
  * Parallèles (y en pixels de la carte 1, mise à l'échelle par le script). Leurs noms sont des
  * étiquettes de src/data/regions.ts : le SVG ne contient aucun texte, coûteux à rastériser en tuiles.
+ * Seul l'équateur est nommé : le roman ne nomme ni les tropiques ni les cercles polaires.
  */
 export const PARALLELS = [
-  { y: 76.7, name: 'Cercle Arctique' },
-  { y: 194, name: 'Tropique du Cancer' },
+  { y: 76.7 },
+  { y: 194 },
   { y: 257, name: 'Équateur', equator: true },
-  { y: 319.6, name: 'Tropique du Capricorne' },
-  { y: 438, name: 'Cercle Antarctique' },
+  { y: 319.6 },
+  { y: 438 },
 ];
 
 /** Boussole, dans l'océan au sud-est. Le brouillard anti-spoil la laisse dégagée. */

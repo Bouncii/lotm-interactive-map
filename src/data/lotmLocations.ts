@@ -81,7 +81,6 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
   {
     id: 'azshara',
     name: 'Azshara',
-    aliases: ['Aisara'],
     category: 'capital',
     coords: [745, 2465],
     region: 'Lenburg — capital',
@@ -130,10 +129,10 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Enmat'],
     category: 'port',
     coords: [724, 2699],
-    region: 'Loen Kingdom — east coast, east of Tingen',
+    region: 'Loen Kingdom — East Tucker County',
     wiki: 'Loen Kingdom',
     description:
-      'A merchant port on the east coast of the Loen Kingdom, the closest harbour to Tingen. A sea route along the coast links it to Pritz Harbor, from where ships go up to Backlund or out to the islands of the Sonia Sea.\n\nOn the coast, the Church of the Lord of Storms, patron of sailors, has more weight than inland.',
+      'A merchant port of East Tucker County, on the east coast of the Loen Kingdom, east of Tingen and the closest harbour to it. It is one of the most famous seaports of the kingdom’s central coast. A sea route along the coast links it to Pritz Harbor, from where ships go up to Backlund or out to the islands of the Sonia Sea.\n\nOn the coast, the Church of the Lord of Storms, patron of sailors, has more weight than inland.',
   },
   {
     id: 'pritz-harbor',
@@ -152,10 +151,10 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Rolls'],
     category: 'port',
     coords: [557, 2703],
-    region: 'Loen Kingdom — north-east coast',
-    wiki: 'Loen Kingdom',
+    region: 'Feysac Empire — east coast',
+    wiki: 'Feysac Empire',
     description:
-      'A port on the north-east coast of the Loen Kingdom, beyond the Amantha Mountains, facing Sonia Island, which belongs to the Feysac Empire. This coast faces a rival’s stronghold across the water.',
+      'A port city on the east coast of the Feysac Empire, facing Sonia Island, one of the empire’s colonies in the Sonia Sea. Canned wolf-fish is popular there.',
   },
   {
     id: 'conant-city',
@@ -523,7 +522,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Nois'],
     category: 'city',
     coords: [561, 3844],
-    region: 'Forsaken Land of the Gods — Nation of Gold',
+    region: 'Forsaken Land of the Gods',
     wiki: 'Nois City',
     description:
       'An abandoned city in the north-west of the Forsaken Land of the Gods.',
@@ -534,7 +533,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Silver City'],
     category: 'city',
     coords: [740, 3915],
-    region: 'Forsaken Land of the Gods — Kingdom of Silver',
+    region: 'Forsaken Land of the Gods',
     wiki: 'City of Silver',
     description:
       'Once the Kingdom of Silver, the City of Silver stands in the Forsaken Land of the Gods, under an endless storm of lightning: day is when the lightning is most active, night when it slows down. At the end of a desolate moor, it is a pitch-black city overgrown with weeds.\n\nIts people call themselves the People of the Dark and speak Jotun. This city-state, the last light of human civilisation in the darkness, has held out for 2,582 years; its six-member council sends elite troops into the dark to look for other survivors and resources.',
