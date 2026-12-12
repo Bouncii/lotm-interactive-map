@@ -46,4 +46,4 @@ export function countryEntry(c: CountryInfo): Entry {
 
 /** Lien vers une page du wiki LotM. */
 export const wikiUrl = (page: string) =>
-  `https://lordofthemysteries.fandom.com/wiki/${encodeURIComponent(page.replace(/ /g, '_')).replace(/%2F/g, '/')}`;
+  `https://lordofmysteries.wiki.gg/wiki/${encodeURIComponent(page.replace(/ /g, '_')).replace(/%2F/g, '/')}`;
