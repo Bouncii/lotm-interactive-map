@@ -81,7 +81,6 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
   {
     id: 'azshara',
     name: 'Azshara',
-    aliases: ['Aisara'],
     category: 'capital',
     coords: [745, 2465],
     region: 'Lenburg — capital',
@@ -152,10 +151,10 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Rolls'],
     category: 'port',
     coords: [557, 2703],
-    region: 'Loen Kingdom — north-east coast',
-    wiki: 'Loen Kingdom',
+    region: 'Feysac Empire — east coast',
+    wiki: 'Feysac Empire',
     description:
-      'A port on the north-east coast of the Loen Kingdom, beyond the Amantha Mountains, facing Sonia Island, which belongs to the Feysac Empire. This coast faces a rival’s stronghold across the water.',
+      'A port city on the east coast of the Feysac Empire, facing Sonia Island, one of the empire’s colonies in the Sonia Sea. Canned wolf-fish is popular there.',
   },
   {
     id: 'conant-city',
