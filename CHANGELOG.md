@@ -2,6 +2,13 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/); each section is prepared by `npm run release` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
+## [0.3.1] - 2026-12-12
+
+### Bug fixes
+
+- **seo:** show the site as LotM Interactive Map in Google (#18) (16c6fd2)
+- **map:** apply review feedback and wiki fact-check (#17) (5b26458)
+
 ## [0.3.0] - 2026-12-06
 
 ### Features
