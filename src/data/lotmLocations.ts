@@ -523,7 +523,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Nois'],
     category: 'city',
     coords: [561, 3844],
-    region: 'Forsaken Land of the Gods — Nation of Gold',
+    region: 'Forsaken Land of the Gods',
     wiki: 'Nois City',
     description:
       'An abandoned city in the north-west of the Forsaken Land of the Gods.',

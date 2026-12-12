@@ -42,7 +42,6 @@ export const REGION_LABELS: RegionLabel[] = [
   // Mers et archipels
   { id: 'north-sea', name: 'North Sea', kind: 'sea', coords: [300, 3125] },
   { id: 'fog-sea', name: 'Fog Sea', kind: 'sea', coords: [1225, 1625] },
-  { id: 'polar-sea', name: 'Polar Sea', kind: 'sea', coords: [2050, 2850] },
   // Étirée du nord au sud, entre l'archipel de Gargas et la côte de la Terre abandonnée des dieux.
   { id: 'ruins-sea', name: 'Sea of Ruins', kind: 'sea', coords: [1010, 3470], angle: 90, spacing: 1.1 },
   { id: 'beluga', name: 'Sea of Beluga Whales', kind: 'sea', coords: [880, 3300] },
@@ -53,13 +52,10 @@ export const REGION_LABELS: RegionLabel[] = [
   { id: 'rorsted', name: 'Rorsted Archipelago', kind: 'sea', coords: [950, 2950] },
   // Terres Abandonnées des Dieux
   { id: 'forsaken-land', name: 'Forsaken Land of the Gods', kind: 'continent', coords: [900, 4350] },
-  { id: 'nation-gold', name: 'Nation of Gold', kind: 'country', coords: [647, 3801] },
   { id: 'kingdom-silver', name: 'Kingdom of Silver', kind: 'country', coords: [721, 3996] },
   { id: 'west-continent', name: 'Western Continent', kind: 'continent', coords: [625, 375] },
   // Parallèles (les lignes sont dessinées dans la carte, voir scripts/generate-map.mjs)
   { id: 'arctic-circle', name: 'Arctic Circle', kind: 'parallel', coords: [356, 1560] },
-  { id: 'tropic-cancer', name: 'Tropic of Cancer', kind: 'parallel', coords: [942, 1560] },
   { id: 'equator', name: 'Equator', kind: 'parallel', coords: [1257, 1560] },
-  { id: 'tropic-capricorn', name: 'Tropic of Capricorn', kind: 'parallel', coords: [1570, 1560] },
   { id: 'antarctic-circle', name: 'Antarctic Circle', kind: 'parallel', coords: [2162, 1560] },
 ];
