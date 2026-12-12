@@ -6,7 +6,7 @@ import type { HtmlTagDescriptor, Plugin } from 'vite';
  * moteurs avant le JavaScript sont, eux, directement dans index.html.
  *
  * - avec SITE_URL : URL canonique, image d'aperçu des réseaux sociaux, données structurées
- *   (JSON-LD) et sitemap.xml, déclaré dans robots.txt ;
+ *   (JSON-LD : nom du site pour Google, puis l'application) et sitemap.xml, déclaré dans robots.txt ;
  * - sans : seulement un robots.txt qui autorise l'exploration.
  */
 export function seo(siteUrl: string | undefined): Plugin {
@@ -16,13 +16,23 @@ export function seo(siteUrl: string | undefined): Plugin {
 
     transformIndexHtml(html) {
       if (!url) return;
-      const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '';
+      const description = /<meta\s+name="description"\s+content="([^"]*)"/.exec(html)?.[1] ?? '';
       const image = `${url}og-image.jpg`;
       const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: 'meta', attrs, injectTo: 'head' });
-      const jsonLd = {
-        '@context': 'https://schema.org',
+      const name = 'LotM Interactive Map';
+      // WebSite donne à Google le nom du site affiché au-dessus du résultat (sinon : le domaine,
+      // « bounci.fr ») ; WebApplication décrit l'atlas lui-même.
+      const webSite = {
+        '@type': 'WebSite',
+        '@id': `${url}#website`,
+        name,
+        alternateName: ['LotM Map', 'Lord of the Mysteries Interactive Map'],
+        url,
+        inLanguage: 'en',
+      };
+      const webApp = {
         '@type': 'WebApplication',
-        name: 'LotM Interactive Map',
+        name,
         alternateName: ['Lord of the Mysteries Interactive Map', 'Lord of the Mysteries World Atlas'],
         url,
         description,
@@ -37,7 +47,9 @@ export function seo(siteUrl: string | undefined): Plugin {
           name: 'Lord of the Mysteries',
           author: { '@type': 'Person', name: 'Cuttlefish That Loves Diving' },
         },
+        isPartOf: { '@id': webSite['@id'] },
       };
+      const jsonLd = { '@context': 'https://schema.org', '@graph': [webSite, webApp] };
       return [
         { tag: 'link', attrs: { rel: 'canonical', href: url }, injectTo: 'head' },
         meta({ property: 'og:url', content: url }),
