@@ -28,8 +28,6 @@ export const FOG = {
   visibleIds: ['city-of-silver', 'giant-kings-court', 'afternoon-town', 'true-creators-temple', 'sea-of-ruins'],
   /** Étiquettes affichées par-dessus le brouillard : la mer des Ruines, explorée dès le volume 3. */
   visibleLabels: ['ruins-sea'],
-  /** Parallèles cachés : les cercles polaires, dont les noms trahiraient l'Arctique et l'Antarctique. */
-  hiddenLabels: ['arctic-circle', 'antarctic-circle'],
   /**
    * Pays et continents cachés : ni cliquables ni dans la recherche tant que le brouillard est là
    * (la surbrillance au survol trahirait leur forme).
@@ -43,13 +41,15 @@ export const FOG = {
     [4980, 800, 160, 650], // bord droit de la carte, au nord
     [4900, 1800, 420, 560], // bord droit de la carte, au sud, jusqu'à la banquise
     [4600, 1290, 260, 200], // trouée entre les Terres Abandonnées et le bord sud-est
+    [180, 2090, 480, 190], // trouée au bord gauche, entre l'Ouest et la bande antarctique
   ] as [number, number, number, number][],
   /**
    * Bandes polaires, sur toute la largeur : [y haut, y bas] en px de carte. Elles couvrent les
-   * banquises sans déborder (l'Arctique s'arrête avant la côte nord du Feysac).
+   * banquises sans déborder (l'Arctique, tassé par scripts/world/decor.mjs, s'arrête bien avant
+   * la côte nord du Feysac).
    */
   polar: [
-    [0, 215], // Arctique
+    [0, 180], // Arctique
     [2180, 2570], // Antarctique
   ] as [number, number][],
 };

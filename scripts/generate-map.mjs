@@ -14,7 +14,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { extraIslets } from './world/decor.mjs';
+import { extraIslets, shrinkArctic } from './world/decor.mjs';
 import { clickableShapes, fogShape } from './world/shapes.mjs';
 import { worldSvg } from './world/svg.mjs';
 
@@ -27,6 +27,7 @@ const OUT = {
 
 const geo = JSON.parse(readFileSync(resolve(here, 'data/world-geometry.json'), 'utf8'));
 geo.land.push({ kind: 'island', rings: extraIslets() });
+geo.ice = shrinkArctic(geo.ice, geo.height);
 
 const svg = worldSvg(geo);
 mkdirSync(dirname(OUT.svg), { recursive: true });
