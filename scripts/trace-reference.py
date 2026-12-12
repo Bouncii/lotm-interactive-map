@@ -94,7 +94,7 @@ ANCHORS = {
     },
     1: {
         'silver-city': (783, 151), 'l-kingdom-silver': (828, 147),
-        'l-forsaken': (870, 178), 'l-west': (75, 125), 'l-ruins-sea': (700, 220),
+        'l-forsaken': (870, 178), 'l-west': (75, 125), 'l-ruins-sea': (700, 220), 'l-polar-sea': (550, 410),
         'primitive-island': (282, 148),
     },
 }

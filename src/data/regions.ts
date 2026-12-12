@@ -42,6 +42,8 @@ export const REGION_LABELS: RegionLabel[] = [
   // Mers et archipels
   { id: 'north-sea', name: 'North Sea', kind: 'sea', coords: [300, 3125] },
   { id: 'fog-sea', name: 'Fog Sea', kind: 'sea', coords: [1225, 1625] },
+  // Au sud du continent Sud (page « Map of the World » du wiki).
+  { id: 'polar-sea', name: 'Polar Sea', kind: 'sea', coords: [2050, 2850] },
   // Étirée du nord au sud, entre l'archipel de Gargas et la côte de la Terre abandonnée des dieux.
   { id: 'ruins-sea', name: 'Sea of Ruins', kind: 'sea', coords: [1010, 3470], angle: 90, spacing: 1.1 },
   { id: 'beluga', name: 'Sea of Beluga Whales', kind: 'sea', coords: [880, 3300] },
