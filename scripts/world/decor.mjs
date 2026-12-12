@@ -73,3 +73,19 @@ export function compass(cx, cy, r) {
     <path d="${northGlyph(cx, cy - r * 1.42, r * 0.32)}" fill="none" stroke="#c5a059" stroke-width="${fmt(r * 0.06)}" stroke-linejoin="miter" />
   </g>`;
 }
+
+/** Part de sa hauteur que garde la banquise arctique, tassée vers le haut de la carte. */
+const ARCTIC_SCALE = 0.55;
+
+/**
+ * Banquise arctique réduite : ses glaçons, collés à la côte nord du Feysac, sont retirés, et la
+ * calotte est tassée vers le haut. Elle s'arrête ainsi bien avant le Feysac, et le brouillard
+ * anti-spoil (src/lib/fog.ts) la couvre sans toucher la côte. La banquise antarctique est gardée.
+ */
+export function shrinkArctic(ice, height) {
+  const top = ice.filter((ring) => ring.every(([, y]) => y < height / 2));
+  const cap = top.reduce((a, b) => (b.length > a.length ? b : a));
+  const y0 = Math.min(...cap.map(([, y]) => y));
+  const shrunk = cap.map(([x, y]) => [x, +(y0 + (y - y0) * ARCTIC_SCALE).toFixed(1)]);
+  return [shrunk, ...ice.filter((ring) => !top.includes(ring))];
+}

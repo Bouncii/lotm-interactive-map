@@ -93,7 +93,7 @@ ANCHORS = {
         'l-berserk': (560, 1080), 'l-sonia-sea': (1000, 640), 'l-north-sea': (450, 130), 'l-fog-sea': (110, 650),
     },
     1: {
-        'silver-city': (783, 151), 'l-nation-gold': (790, 128), 'l-kingdom-silver': (828, 147),
+        'silver-city': (783, 151),
         'l-forsaken': (870, 178), 'l-west': (75, 125), 'l-ruins-sea': (700, 220), 'l-polar-sea': (550, 410),
         'primitive-island': (282, 148),
     },

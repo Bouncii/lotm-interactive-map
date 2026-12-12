@@ -26,10 +26,19 @@ export const REGION_LABELS: RegionLabel[] = [
   // Fleuves : noms posés le long du cours, inclinés comme lui (Srenzo et Ryan d'après la carte 2.1)
   { id: 'river-tussock', name: 'Tussock River', kind: 'river', coords: [754, 2648], angle: 72 },
   { id: 'river-khoy', name: 'Khoy River', kind: 'river', coords: [684, 2646], angle: -86 },
-  { id: 'river-stratford', name: 'Stratford', kind: 'river', coords: [795, 2614], angle: 22 },
+  { id: 'river-stratford', name: 'Stratford River', kind: 'river', coords: [795, 2614], angle: 22 },
   { id: 'river-srenzo', name: 'Srenzo River', kind: 'river', coords: [672, 2306], angle: -82 },
   { id: 'river-ryan', name: 'Ryan River', kind: 'river', coords: [786, 2257], angle: -64 },
   { id: 'desi-bay', name: 'Desi Bay', kind: 'sea', coords: [975, 2560] },
+  // Comtés du Loen, affichés seulement de près (ZOOM.counties). Aucune carte n'en trace les limites :
+  // chaque nom est posé près des villes que le wiki y situe (Southville, sans ville connue, est omis).
+  { id: 'winter-county', name: 'Winter County', kind: 'county', coords: [600, 2655] }, // Amantha, Cathedral of Serenity
+  { id: 'midseashire-county', name: 'Midseashire County', kind: 'county', coords: [715, 2500] }, // Constant, Belltaine, Limon
+  { id: 'awwa-county', name: 'Awwa County', kind: 'county', coords: [748, 2590] }, // Tingen, Lamud
+  { id: 'east-chester-county', name: 'East Chester County', kind: 'county', coords: [668, 2662] }, // Stoen, Hartlarkh
+  { id: 'east-tucker-county', name: 'East Tucker County', kind: 'county', coords: [742, 2688] }, // Enmat Harbor
+  { id: 'desi-county', name: 'Desi County', kind: 'county', coords: [872, 2560] }, // Conant City
+  { id: 'sivellaus-county', name: 'Sivellaus County', kind: 'county', coords: [805, 2488] }, // à l'ouest, face à l'Intis
   // Continent Sud
   { id: 'south-continent', name: 'South Continent', kind: 'continent', coords: [1790, 2850] },
   { id: 'west-balam', name: 'West Balam', kind: 'country', coords: [1563, 2598] },
@@ -42,6 +51,7 @@ export const REGION_LABELS: RegionLabel[] = [
   // Mers et archipels
   { id: 'north-sea', name: 'North Sea', kind: 'sea', coords: [300, 3125] },
   { id: 'fog-sea', name: 'Fog Sea', kind: 'sea', coords: [1225, 1625] },
+  // Au sud du continent Sud (page « Map of the World » du wiki).
   { id: 'polar-sea', name: 'Polar Sea', kind: 'sea', coords: [2050, 2850] },
   // Étirée du nord au sud, entre l'archipel de Gargas et la côte de la Terre abandonnée des dieux.
   { id: 'ruins-sea', name: 'Sea of Ruins', kind: 'sea', coords: [1010, 3470], angle: 90, spacing: 1.1 },
@@ -53,13 +63,7 @@ export const REGION_LABELS: RegionLabel[] = [
   { id: 'rorsted', name: 'Rorsted Archipelago', kind: 'sea', coords: [950, 2950] },
   // Terres Abandonnées des Dieux
   { id: 'forsaken-land', name: 'Forsaken Land of the Gods', kind: 'continent', coords: [900, 4350] },
-  { id: 'nation-gold', name: 'Nation of Gold', kind: 'country', coords: [647, 3801] },
-  { id: 'kingdom-silver', name: 'Kingdom of Silver', kind: 'country', coords: [721, 3996] },
   { id: 'west-continent', name: 'Western Continent', kind: 'continent', coords: [625, 375] },
   // Parallèles (les lignes sont dessinées dans la carte, voir scripts/generate-map.mjs)
-  { id: 'arctic-circle', name: 'Arctic Circle', kind: 'parallel', coords: [356, 1560] },
-  { id: 'tropic-cancer', name: 'Tropic of Cancer', kind: 'parallel', coords: [942, 1560] },
   { id: 'equator', name: 'Equator', kind: 'parallel', coords: [1257, 1560] },
-  { id: 'tropic-capricorn', name: 'Tropic of Capricorn', kind: 'parallel', coords: [1570, 1560] },
-  { id: 'antarctic-circle', name: 'Antarctic Circle', kind: 'parallel', coords: [2162, 1560] },
 ];
