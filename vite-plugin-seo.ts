@@ -16,7 +16,7 @@ export function seo(siteUrl: string | undefined): Plugin {
 
     transformIndexHtml(html) {
       if (!url) return;
-      const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '';
+      const description = /<meta\s+name="description"\s+content="([^"]*)"/.exec(html)?.[1] ?? '';
       const image = `${url}og-image.jpg`;
       const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: 'meta', attrs, injectTo: 'head' });
       const name = 'LotM Interactive Map';
