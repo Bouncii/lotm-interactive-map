@@ -3,8 +3,9 @@ import type { MapImage, MapPoint, VolumeId } from '../data/types';
 import { boxBlur, smoothstep, valueNoise } from './raster';
 
 /**
- * Brouillard anti-spoil sur la carte du monde : il cache le Continent Ouest et les Terres
- * Abandonnées des Dieux (avec leurs îles) jusqu'au tome indiqué.
+ * Brouillard anti-spoil sur la carte du monde : il cache le Continent Ouest, les Terres
+ * Abandonnées des Dieux (avec leurs îles) et les banquises arctique et antarctique jusqu'au tome
+ * indiqué.
  *
  * Les terres à cacher (src/data/fog-shape.json, écrit par `npm run generate:map`) sont
  * largement débordées puis floutées, et le bord est déformé par du bruit : le brouillard
@@ -27,6 +28,8 @@ export const FOG = {
   visibleIds: ['city-of-silver', 'giant-kings-court', 'afternoon-town', 'true-creators-temple', 'sea-of-ruins'],
   /** Étiquettes affichées par-dessus le brouillard : la mer des Ruines, explorée dès le volume 3. */
   visibleLabels: ['ruins-sea'],
+  /** Parallèles cachés : les cercles polaires, dont les noms trahiraient l'Arctique et l'Antarctique. */
+  hiddenLabels: ['arctic-circle', 'antarctic-circle'],
   /**
    * Pays et continents cachés : ni cliquables ni dans la recherche tant que le brouillard est là
    * (la surbrillance au survol trahirait leur forme).
@@ -41,6 +44,14 @@ export const FOG = {
     [4900, 1800, 420, 560], // bord droit de la carte, au sud, jusqu'à la banquise
     [4600, 1290, 260, 200], // trouée entre les Terres Abandonnées et le bord sud-est
   ] as [number, number, number, number][],
+  /**
+   * Bandes polaires, sur toute la largeur : [y haut, y bas] en px de carte. Elles couvrent les
+   * banquises sans déborder (l'Arctique s'arrête avant la côte nord du Feysac).
+   */
+  polar: [
+    [0, 215], // Arctique
+    [2180, 2570], // Antarctique
+  ] as [number, number][],
 };
 
 export const isFogActive = (volume: VolumeId) => volume < FOG.revealVolume;
@@ -77,6 +88,7 @@ function hiddenLandMask(w: number, h: number): Float32Array {
     ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
     ctx.fill();
   }
+  for (const [top, bottom] of FOG.polar) ctx.fillRect(0, top, w * K, bottom - top);
   const px = ctx.getImageData(0, 0, w, h).data;
   const mask = new Float32Array(w * h);
   for (let i = 0; i < mask.length; i++) mask[i] = px[i * 4] / 255;
