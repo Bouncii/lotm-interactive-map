@@ -129,10 +129,10 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Enmat'],
     category: 'port',
     coords: [724, 2699],
-    region: 'Loen Kingdom — east coast, east of Tingen',
+    region: 'Loen Kingdom — East Tucker County',
     wiki: 'Loen Kingdom',
     description:
-      'A merchant port on the east coast of the Loen Kingdom, the closest harbour to Tingen. A sea route along the coast links it to Pritz Harbor, from where ships go up to Backlund or out to the islands of the Sonia Sea.\n\nOn the coast, the Church of the Lord of Storms, patron of sailors, has more weight than inland.',
+      'A merchant port of East Tucker County, on the east coast of the Loen Kingdom, east of Tingen and the closest harbour to it. It is one of the most famous seaports of the kingdom’s central coast. A sea route along the coast links it to Pritz Harbor, from where ships go up to Backlund or out to the islands of the Sonia Sea.\n\nOn the coast, the Church of the Lord of Storms, patron of sailors, has more weight than inland.',
   },
   {
     id: 'pritz-harbor',
