@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/); each section is prepared by `npm run release` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
+## [0.3.2] - 2026-12-12
+
+### Bug fixes
+
+- **seo:** name the subdomain root as the site for Google (#21) (8cd2c0f)
+
 ## [0.3.1] - 2026-12-12
 
 ### Bug fixes

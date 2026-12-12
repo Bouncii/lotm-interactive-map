@@ -21,13 +21,16 @@ export function seo(siteUrl: string | undefined): Plugin {
       const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: 'meta', attrs, injectTo: 'head' });
       const name = 'LotM Interactive Map';
       // WebSite donne à Google le nom du site affiché au-dessus du résultat (sinon : le domaine,
-      // « bounci.fr ») ; WebApplication décrit l'atlas lui-même.
+      // « bounci.fr ») ; WebApplication décrit l'atlas lui-même. Google n'accepte ce nom que pour
+      // la racine d'un domaine ou sous-domaine, pas pour un sous-dossier : le site est donc la
+      // racine, même quand l'atlas est servi plus bas (/interactive-map/, où la racine redirige).
+      const siteRoot = new URL('/', url).href;
       const webSite = {
         '@type': 'WebSite',
-        '@id': `${url}#website`,
+        '@id': `${siteRoot}#website`,
         name,
         alternateName: ['LotM Map', 'Lord of the Mysteries Interactive Map'],
-        url,
+        url: siteRoot,
         inLanguage: 'en',
       };
       const webApp = {
