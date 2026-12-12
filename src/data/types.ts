@@ -42,7 +42,7 @@ export interface RegionLabel {
   id: string;
   name: string;
   coords: MapPoint;
-  kind: 'continent' | 'country' | 'sea' | 'district' | 'mountain' | 'river' | 'parallel';
+  kind: 'continent' | 'country' | 'county' | 'sea' | 'district' | 'mountain' | 'river' | 'parallel';
   /** Inclinaison du texte en degrés, dans le sens horaire (noms de fleuves). */
   angle?: number;
   /** Espacement des lettres en em, pour étirer un nom le long d'une mer allongée. */

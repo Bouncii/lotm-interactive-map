@@ -30,6 +30,15 @@ export const REGION_LABELS: RegionLabel[] = [
   { id: 'river-srenzo', name: 'Srenzo River', kind: 'river', coords: [672, 2306], angle: -82 },
   { id: 'river-ryan', name: 'Ryan River', kind: 'river', coords: [786, 2257], angle: -64 },
   { id: 'desi-bay', name: 'Desi Bay', kind: 'sea', coords: [975, 2560] },
+  // Comtés du Loen, affichés seulement de près (ZOOM.counties). Aucune carte n'en trace les limites :
+  // chaque nom est posé près des villes que le wiki y situe (Southville, sans ville connue, est omis).
+  { id: 'winter-county', name: 'Winter County', kind: 'county', coords: [600, 2655] }, // Amantha, Cathedral of Serenity
+  { id: 'midseashire-county', name: 'Midseashire County', kind: 'county', coords: [715, 2500] }, // Constant, Belltaine, Limon
+  { id: 'awwa-county', name: 'Awwa County', kind: 'county', coords: [748, 2590] }, // Tingen, Lamud
+  { id: 'east-chester-county', name: 'East Chester County', kind: 'county', coords: [668, 2662] }, // Stoen, Hartlarkh
+  { id: 'east-tucker-county', name: 'East Tucker County', kind: 'county', coords: [742, 2688] }, // Enmat Harbor
+  { id: 'desi-county', name: 'Desi County', kind: 'county', coords: [872, 2560] }, // Conant City
+  { id: 'sivellaus-county', name: 'Sivellaus County', kind: 'county', coords: [805, 2488] }, // à l'ouest, face à l'Intis
   // Continent Sud
   { id: 'south-continent', name: 'South Continent', kind: 'continent', coords: [1790, 2850] },
   { id: 'west-balam', name: 'West Balam', kind: 'country', coords: [1563, 2598] },

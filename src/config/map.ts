@@ -28,4 +28,6 @@ export const ZOOM = {
   focus: 0.5,
   /** Zoom utilisé pour recentrer sur un pays : plus large, pour le voir en entier. */
   country: -0.5,
+  /** Zoom à partir duquel les comtés du Loen sont nommés : celui du recentrage sur un pays. */
+  counties: -0.5,
 } as const;

@@ -212,6 +212,24 @@
   letter-spacing: 0.25em;
 }
 
+.region-label--county {
+  display: none;
+}
+
+.show-counties .region-label--county {
+  display: block;
+}
+
+.region-label--county span {
+  font-family: var(--font-body);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.08em;
+  font-size: calc(10px * var(--label-scale, 1));
+  color: var(--gold);
+  opacity: 0.6;
+}
+
 .region-label--sea span {
   font-family: var(--font-body);
   font-style: italic;
