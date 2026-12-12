@@ -26,7 +26,7 @@ export const REGION_LABELS: RegionLabel[] = [
   // Fleuves : noms posés le long du cours, inclinés comme lui (Srenzo et Ryan d'après la carte 2.1)
   { id: 'river-tussock', name: 'Tussock River', kind: 'river', coords: [754, 2648], angle: 72 },
   { id: 'river-khoy', name: 'Khoy River', kind: 'river', coords: [684, 2646], angle: -86 },
-  { id: 'river-stratford', name: 'Stratford', kind: 'river', coords: [795, 2614], angle: 22 },
+  { id: 'river-stratford', name: 'Stratford River', kind: 'river', coords: [795, 2614], angle: 22 },
   { id: 'river-srenzo', name: 'Srenzo River', kind: 'river', coords: [672, 2306], angle: -82 },
   { id: 'river-ryan', name: 'Ryan River', kind: 'river', coords: [786, 2257], angle: -64 },
   { id: 'desi-bay', name: 'Desi Bay', kind: 'sea', coords: [975, 2560] },
