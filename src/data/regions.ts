@@ -55,7 +55,5 @@ export const REGION_LABELS: RegionLabel[] = [
   { id: 'kingdom-silver', name: 'Kingdom of Silver', kind: 'country', coords: [721, 3996] },
   { id: 'west-continent', name: 'Western Continent', kind: 'continent', coords: [625, 375] },
   // Parallèles (les lignes sont dessinées dans la carte, voir scripts/generate-map.mjs)
-  { id: 'arctic-circle', name: 'Arctic Circle', kind: 'parallel', coords: [356, 1560] },
   { id: 'equator', name: 'Equator', kind: 'parallel', coords: [1257, 1560] },
-  { id: 'antarctic-circle', name: 'Antarctic Circle', kind: 'parallel', coords: [2162, 1560] },
 ];

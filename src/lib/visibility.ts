@@ -21,16 +21,11 @@ export function knownLocations(volume: VolumeId) {
   );
 }
 
-/**
- * Étiquettes de la carte du monde : les parallèles traversent le brouillard (sauf les cercles
- * polaires), le reste s'y cache.
- */
+/** Étiquettes de la carte du monde : les parallèles traversent le brouillard, le reste s'y cache. */
 export function worldLabels(volume: VolumeId) {
   if (!isFogActive(volume)) return REGION_LABELS;
   return REGION_LABELS.filter(
-    (r) =>
-      !FOG.hiddenLabels.includes(r.id) &&
-      (r.kind === 'parallel' || FOG.visibleLabels.includes(r.id) || !isUnderFog(r.coords, WORLD_MAP)),
+    (r) => r.kind === 'parallel' || FOG.visibleLabels.includes(r.id) || !isUnderFog(r.coords, WORLD_MAP),
   );
 }
 
