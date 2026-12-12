@@ -533,7 +533,7 @@ export const LOTM_LOCATIONS: LotmLocation[] = [
     aliases: ['Silver City'],
     category: 'city',
     coords: [740, 3915],
-    region: 'Forsaken Land of the Gods — Kingdom of Silver',
+    region: 'Forsaken Land of the Gods',
     wiki: 'City of Silver',
     description:
       'Once the Kingdom of Silver, the City of Silver stands in the Forsaken Land of the Gods, under an endless storm of lightning: day is when the lightning is most active, night when it slows down. At the end of a desolate moor, it is a pitch-black city overgrown with weeds.\n\nIts people call themselves the People of the Dark and speak Jotun. This city-state, the last light of human civilisation in the darkness, has held out for 2,582 years; its six-member council sends elite troops into the dark to look for other survivors and resources.',
