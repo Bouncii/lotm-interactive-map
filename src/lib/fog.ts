@@ -49,7 +49,7 @@ export const FOG = {
    * la côte nord du Feysac).
    */
   polar: [
-    [0, 180], // Arctique
+    [0, 195], // Arctique
     [2180, 2570], // Antarctique
   ] as [number, number][],
 };
